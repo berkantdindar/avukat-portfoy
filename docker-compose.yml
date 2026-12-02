@@ -1,0 +1,26 @@
+# Yerel geliştirme veritabanı. Başlatmak için: docker compose up -d
+# Kullanıcı adı / şifre / veritabanı adı .env dosyasındaki POSTGRES_* değişkenlerinden okunur.
+name: avukat-portfoy
+
+services:
+  postgres:
+    image: postgres:16
+    container_name: avukat-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: ${POSTGRES_DB}
+    ports:
+      # 5432 başka projelerde kullanıldığı için 5433
+      - '127.0.0.1:5433:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  pgdata:

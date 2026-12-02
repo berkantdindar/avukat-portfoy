@@ -1,0 +1,172 @@
+import type { GlobalConfig } from 'payload'
+
+import { revalidateGlobal } from '../hooks/revalidateSite'
+
+export const SiteSettings: GlobalConfig = {
+  slug: 'site-settings',
+  label: 'Site ayarları',
+  hooks: { afterChange: [revalidateGlobal] },
+  admin: {
+    group: 'Ayarlar',
+  },
+  access: {
+    read: () => true,
+  },
+  fields: [
+    {
+      type: 'tabs',
+      tabs: [
+        {
+          label: 'Kimlik',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'firstName',
+                  type: 'text',
+                  label: 'Ad',
+                  required: true,
+                  admin: { placeholder: 'Berkay Dinçer' },
+                },
+                {
+                  name: 'lastName',
+                  type: 'text',
+                  label: 'Soyad',
+                  required: true,
+                  admin: {
+                    placeholder: 'Şenyol',
+                    description: 'Sitede otomatik olarak büyük harfle yazılır.',
+                  },
+                },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                { name: 'bar', type: 'text', label: 'Kayıtlı olduğu baro' },
+                { name: 'registrationNo', type: 'text', label: 'Baro sicil no' },
+              ],
+            },
+            { name: 'city', type: 'text', label: 'Şehir', admin: { placeholder: 'Bursa' } },
+          ],
+        },
+        {
+          label: 'Ana sayfa',
+          fields: [
+            {
+              name: 'heroText',
+              type: 'textarea',
+              label: 'İsim altındaki tanıtım metni',
+              maxLength: 280,
+            },
+            {
+              name: 'statement',
+              type: 'textarea',
+              label: 'Yaklaşım metni',
+              maxLength: 400,
+              admin: {
+                description: 'Ana sayfada büyük puntoyla gösterilen, çalışma anlayışınızı anlatan kısa metin.',
+              },
+            },
+            {
+              name: 'principles',
+              type: 'array',
+              label: 'İlkeler',
+              labels: { singular: 'İlke', plural: 'İlkeler' },
+              maxRows: 4,
+              fields: [
+                { name: 'title', type: 'text', label: 'Başlık', required: true },
+                { name: 'text', type: 'textarea', label: 'Açıklama', maxLength: 200 },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Hakkımda',
+          fields: [
+            {
+              name: 'photo',
+              type: 'upload',
+              relationTo: 'media',
+              label: 'Portre fotoğrafı',
+              admin: { description: 'Dikey (portre) bir fotoğraf en iyi sonucu verir.' },
+            },
+            {
+              name: 'aboutShort',
+              type: 'textarea',
+              label: 'Kısa tanıtım',
+              maxLength: 500,
+              admin: { description: 'Ana sayfadaki "Hakkımda" bölümünde görünür.' },
+            },
+            { name: 'about', type: 'richText', label: 'Hakkımda sayfası metni' },
+            {
+              name: 'career',
+              type: 'array',
+              label: 'Eğitim ve kariyer',
+              labels: { singular: 'Satır', plural: 'Satırlar' },
+              fields: [
+                {
+                  type: 'row',
+                  fields: [
+                    { name: 'year', type: 'text', label: 'Yıl', admin: { width: '25%' } },
+                    { name: 'description', type: 'text', label: 'Açıklama', required: true },
+                  ],
+                },
+              ],
+            },
+          ],
+        },
+        {
+          label: 'İletişim',
+          fields: [
+            {
+              type: 'row',
+              fields: [
+                { name: 'phone', type: 'text', label: 'Telefon' },
+                { name: 'email', type: 'email', label: 'E-posta' },
+              ],
+            },
+            {
+              type: 'row',
+              fields: [
+                {
+                  name: 'whatsapp',
+                  type: 'text',
+                  label: 'WhatsApp numarası',
+                  admin: {
+                    placeholder: '90 532 000 00 00',
+                    description: 'Ülke koduyla birlikte. Boş bırakılırsa WhatsApp butonu gizlenir.',
+                  },
+                },
+                {
+                  name: 'whatsappMessage',
+                  type: 'text',
+                  label: 'WhatsApp hazır mesajı',
+                  defaultValue: 'Merhaba, randevu almak istiyorum.',
+                  admin: { description: 'Ziyaretçi butona bastığında mesaj kutusunda hazır gelir.' },
+                },
+              ],
+            },
+            { name: 'address', type: 'textarea', label: 'Adres' },
+            { name: 'mapUrl', type: 'text', label: 'Google Haritalar linki' },
+            {
+              name: 'workingHours',
+              type: 'text',
+              label: 'Çalışma saatleri',
+              admin: { placeholder: 'Hafta içi 09:00 – 18:00' },
+            },
+          ],
+        },
+        {
+          label: 'Sosyal medya',
+          fields: [
+            { name: 'linkedin', type: 'text', label: 'LinkedIn' },
+            { name: 'instagram', type: 'text', label: 'Instagram' },
+            { name: 'x', type: 'text', label: 'X (Twitter)' },
+          ],
+        },
+      ],
+    },
+  ],
+}

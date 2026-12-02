@@ -1,0 +1,94 @@
+import { slugField, type CollectionConfig } from 'payload'
+
+import { revalidateHooks } from '../hooks/revalidateSite'
+import { slugifyTurkish } from '../utilities/slugify'
+
+export const POST_TYPES = [
+  { label: 'Blog', value: 'blog' },
+  { label: 'Haber', value: 'news' },
+  { label: 'Makale', value: 'article' },
+] as const
+
+export type PostType = (typeof POST_TYPES)[number]['value']
+
+export const Posts: CollectionConfig = {
+  slug: 'posts',
+  labels: { singular: 'Yazı', plural: 'Yazılar' },
+  hooks: revalidateHooks,
+  admin: {
+    useAsTitle: 'title',
+    defaultColumns: ['title', 'type', 'category', 'publishedAt', '_status'],
+    listSearchableFields: ['title', 'excerpt'],
+    group: 'İçerik',
+  },
+  access: {
+    // visitors only see published posts, logged-in users also see drafts
+    read: ({ req: { user } }) => (user ? true : { _status: { equals: 'published' } }),
+  },
+  versions: {
+    drafts: true,
+    maxPerDoc: 10,
+  },
+  defaultSort: '-publishedAt',
+  fields: [
+    { name: 'title', type: 'text', label: 'Başlık', required: true },
+    slugField({ useAsSlug: 'title', slugify: slugifyTurkish }),
+    {
+      name: 'excerpt',
+      type: 'textarea',
+      label: 'Özet',
+      maxLength: 300,
+      admin: { description: 'Listelerde ve paylaşımlarda görünen kısa açıklama.' },
+    },
+    { name: 'coverImage', type: 'upload', relationTo: 'media', label: 'Kapak görseli' },
+    { name: 'content', type: 'richText', label: 'İçerik', required: true },
+    {
+      name: 'type',
+      type: 'select',
+      label: 'Tür',
+      required: true,
+      defaultValue: 'blog',
+      options: [...POST_TYPES],
+      index: true,
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'category',
+      type: 'relationship',
+      relationTo: 'categories',
+      label: 'Kategori',
+      admin: { position: 'sidebar' },
+    },
+    {
+      name: 'publishedAt',
+      type: 'date',
+      label: 'Yayın tarihi',
+      index: true,
+      defaultValue: () => new Date().toISOString(),
+      admin: {
+        position: 'sidebar',
+        date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy HH:mm' },
+      },
+    },
+    {
+      name: 'seo',
+      type: 'group',
+      label: 'SEO',
+      fields: [
+        {
+          name: 'title',
+          type: 'text',
+          label: 'SEO başlığı',
+          admin: { description: 'Boş bırakılırsa yazının başlığı kullanılır.' },
+        },
+        {
+          name: 'description',
+          type: 'textarea',
+          label: 'SEO açıklaması',
+          maxLength: 160,
+          admin: { description: 'Google sonuçlarında görünen açıklama (en fazla 160 karakter).' },
+        },
+      ],
+    },
+  ],
+}
