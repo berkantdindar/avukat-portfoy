@@ -1,7 +1,7 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 
 import type { SiteSetting } from '@/payload-types'
-import { telHref } from '@/lib/payload'
+import { mapsPlaceUrl, officeArea, telHref } from '@/lib/payload'
 
 import { Brand } from './Brand'
 import { HeaderShell } from './Nav'
@@ -9,13 +9,14 @@ import { InstagramIcon, LinkedinIcon, XIcon } from './SocialIcons'
 
 /** Thin top banner (social links, hours / phone, e-mail), then the sticky header. */
 export function Header({ settings }: { settings: SiteSetting }) {
-  const { phone, email, workingHours, address, mapUrl, linkedin, instagram, x } = settings
+  const { phone, email, workingHours, address, linkedin, instagram, x } = settings
   const socials = [
     { href: linkedin, label: 'LinkedIn', Icon: LinkedinIcon },
     { href: instagram, label: 'Instagram', Icon: InstagramIcon },
     { href: x, label: 'X', Icon: XIcon },
   ].filter((s) => s.href)
-  const city = address?.split('\n').pop()
+  const city = officeArea(address)
+  const mapUrl = mapsPlaceUrl(settings)
 
   return (
     <>

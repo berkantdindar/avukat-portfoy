@@ -3,10 +3,10 @@ import { slugField, type CollectionConfig } from 'payload'
 import { revalidateHooks } from '../hooks/revalidateSite'
 import { slugifyTurkish } from '../utilities/slugify'
 
+// News coverage lives in the separate "press" collection (Basında), not here.
 export const POST_TYPES = [
-  { label: 'Blog', value: 'blog' },
-  { label: 'Haber', value: 'news' },
   { label: 'Makale', value: 'article' },
+  { label: 'Blog', value: 'blog' },
 ] as const
 
 export type PostType = (typeof POST_TYPES)[number]['value']

@@ -67,28 +67,25 @@ export function PostCard({ post }: { post: Post }) {
 }
 
 /** Practice-area card: icon medallion, gold corner brackets, navy fill on hover. */
-export function PracticeAreaCard({ area, index }: { area: PracticeArea; index: number }) {
+export function PracticeAreaCard({ area }: { area: PracticeArea }) {
   const Icon = practiceAreaIcon(area.icon)
   return (
     <article className="area">
-      <span className="area__corners" aria-hidden="true" />
-      <div className="area__top">
-        <span className="area__icon">
-          <Icon size={28} strokeWidth={1.5} aria-hidden="true" />
-        </span>
-        <span className="area__num" aria-hidden="true">
-          {String(index + 1).padStart(2, '0')}
-        </span>
-      </div>
+      {/* large faint copy of the icon in the corner */}
+      <Icon className="area__bg-icon" size={190} strokeWidth={0.8} aria-hidden="true" />
+      <span className="area__icon" aria-hidden="true">
+        <Icon size={28} strokeWidth={1.4} />
+      </span>
       <h3>
         <Link href={`/calisma-alanlari/${area.slug}`}>{area.title}</Link>
       </h3>
+      <span className="area__rule" aria-hidden="true">
+        <i />
+      </span>
       {area.summary && <p>{area.summary}</p>}
-      <div className="area__foot">
-        <span className="text-link" aria-hidden="true">
-          Detaylı bilgi <ArrowRight size={15} />
-        </span>
-      </div>
+      <span className="area__more" aria-hidden="true">
+        Detaylı bilgi <ArrowRight size={15} />
+      </span>
     </article>
   )
 }
@@ -96,8 +93,8 @@ export function PracticeAreaCard({ area, index }: { area: PracticeArea; index: n
 export function PracticeAreaGrid({ areas }: { areas: PracticeArea[] }) {
   return (
     <div className="areas">
-      {areas.map((area, i) => (
-        <PracticeAreaCard key={area.id} area={area} index={i} />
+      {areas.map((area) => (
+        <PracticeAreaCard key={area.id} area={area} />
       ))}
     </div>
   )

@@ -157,6 +157,47 @@ export const formatDate = (iso?: string | null) =>
 
 export const telHref = (phone: string) => `tel:${phone.replace(/[^\d+]/g, '')}`
 
+/* ---------- address & Google Maps ---------- */
+
+type AddressFields = Pick<SiteSetting, 'address' | 'mapQuery' | 'mapUrl'>
+
+/**
+ * District / city from the address: the last line, then its last comma-separated part,
+ * without the postal code. "…, 16080 Osmangazi/Bursa" → "Osmangazi/Bursa"
+ */
+export const officeArea = (address?: string | null) =>
+  address
+    ?.trim()
+    .split('\n')
+    .pop()
+    ?.split(',')
+    .pop()
+    ?.replace(/^\s*\d{5}\s*/, '')
+    .trim() || null
+
+/** Text Google Maps searches for: the explicit map query, otherwise the address on one line. */
+const mapSearchText = (s: AddressFields) =>
+  s.mapQuery?.trim() || s.address?.trim().split('\n').join(', ') || null
+
+/** Link that opens the office on Google Maps (panel override wins). */
+export const mapsPlaceUrl = (s: AddressFields) => {
+  if (s.mapUrl?.trim()) return s.mapUrl.trim()
+  const q = mapSearchText(s)
+  return q ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(q)}` : null
+}
+
+/** Link that opens turn-by-turn directions to the office from the visitor's location. */
+export const mapsDirectionsUrl = (s: AddressFields) => {
+  const q = mapSearchText(s)
+  return q ? `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(q)}` : null
+}
+
+/** Keyless Google Maps embed URL for an iframe. */
+export const mapsEmbedUrl = (s: AddressFields) => {
+  const q = mapSearchText(s)
+  return q ? `https://www.google.com/maps?q=${encodeURIComponent(q)}&hl=tr&z=17&output=embed` : null
+}
+
 /** "90 532 000 00 00" + message → https://wa.me/905320000000?text=... (null if no usable number) */
 export const whatsappHref = (number?: string | null, message?: string | null) => {
   const digits = (number ?? '').replace(/\D/g, '')

@@ -31,9 +31,11 @@ export default async function PracticeAreasPage() {
           ) : (
             <p className="empty">Çalışma alanları yakında eklenecek.</p>
           )}
-          <div className="appt-wrap">
-            <AppointmentStrip settings={settings} />
-          </div>
+        </div>
+      </section>
+      <section className="section section--paper section--flush-top">
+        <div className="container">
+          <AppointmentStrip settings={settings} />
         </div>
       </section>
       <ContactBand settings={settings} />

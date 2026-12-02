@@ -155,7 +155,7 @@ const posts = [
   },
   {
     title: 'Resmi Gazete’de yayımlanan yeni düzenlemeler',
-    type: 'news' as const,
+    type: 'article' as const,
     category: 'Mevzuat',
     excerpt: 'Bu ay yürürlüğe giren mevzuat değişikliklerinin kısa bir özeti.',
     publishedAt: daysAgo(20),
@@ -305,7 +305,14 @@ await payload.updateGlobal({
     email: 'iletisim@example.com',
     whatsapp: '90 532 000 00 00', // placeholder
     whatsappMessage: 'Merhaba, randevu almak istiyorum.',
-    address: 'Örnek Mah. Adalet Cad. No: 1 Kat: 2\nOsmangazi / Bursa',
+    // exactly as given by the owner (only the stray combining dot in "Osmangazi" removed)
+    address:
+      'Opet Benzin İstasyonu yanı; Plaza Turizm üstü, Kükürtlü, Oulu Cd. Selva Apt No:31-33 K:2 D:4, 16080 Osmangazi/Bursa',
+    addressNote: '',
+    // Google Business listing: the short link opens the listing; the query makes the embed and
+    // directions resolve to the same listing (pin at 40.21033, 29.01966)
+    mapUrl: 'https://maps.app.goo.gl/jSKA68EsaLVnyCbN7',
+    mapQuery: 'AVUKAT BERKAY DİNÇER ŞENYOL - HUKUK & DANIŞMANLIK, Oulu Cd. No:31, Osmangazi/Bursa',
     workingHours: 'Hafta içi 09:00 – 18:00',
     // placeholder profile links — replace with the real accounts
     linkedin: 'https://www.linkedin.com/',

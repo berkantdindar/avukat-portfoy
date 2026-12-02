@@ -2,13 +2,15 @@ import { CalendarCheck, Mail, MapPin, Phone } from 'lucide-react'
 import Link from 'next/link'
 
 import type { SiteSetting } from '@/payload-types'
-import { telHref } from '@/lib/payload'
+import { mapsDirectionsUrl, officeArea, telHref } from '@/lib/payload'
 
 import { LadyJustice, Ornament } from './Ornaments'
 
 /** Centered navy contact block shown at the bottom of most pages. */
 export function ContactBand({ settings }: { settings: SiteSetting }) {
-  const { phone, email, address, mapUrl } = settings
+  const { phone, email, address } = settings
+  // the office card opens turn-by-turn directions
+  const mapUrl = mapsDirectionsUrl(settings)
 
   return (
     <section className="cta">
@@ -40,14 +42,14 @@ export function ContactBand({ settings }: { settings: SiteSetting }) {
               (mapUrl ? (
                 <a className="cta__item" href={mapUrl} target="_blank" rel="noopener noreferrer">
                   <MapPin size={24} strokeWidth={1.5} aria-hidden="true" />
-                  <small>Ofis</small>
-                  <strong>{address.split('\n').pop()}</strong>
+                  <small>Ofis · Yol tarifi</small>
+                  <strong>{officeArea(address)}</strong>
                 </a>
               ) : (
                 <div className="cta__item">
                   <MapPin size={24} strokeWidth={1.5} aria-hidden="true" />
                   <small>Ofis</small>
-                  <strong>{address.split('\n').pop()}</strong>
+                  <strong>{officeArea(address)}</strong>
                 </div>
               ))}
           </div>

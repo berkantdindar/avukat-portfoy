@@ -8,18 +8,19 @@ import { getPosts } from '@/lib/payload'
 
 export const metadata: Metadata = {
   title: 'Yayınlar',
-  description: 'Hukuki gelişmeler, duyurular ve bilgilendirici makaleler.',
+  description: 'Hukuki gelişmeler ve mevzuat üzerine makale ve blog yazıları.',
 }
 
 type Props = { searchParams: Promise<{ tur?: string; sayfa?: string }> }
 
-/** Turkish query values in the URL (?tur=haber) map to the English values stored in the DB. */
-const TYPE_PARAM: Record<string, PostType> = { blog: 'blog', haber: 'news', makale: 'article' }
-const PARAM_FOR_TYPE: Record<PostType, string> = { blog: 'blog', news: 'haber', article: 'makale' }
+/** Turkish query values in the URL (?tur=makale) map to the English values stored in the DB. */
+const TYPE_PARAM: Record<string, PostType> = { blog: 'blog', makale: 'article' }
+const PARAM_FOR_TYPE: Record<PostType, string> = { blog: 'blog', article: 'makale' }
 
 export default async function BlogPage({ searchParams }: Props) {
   const params = await searchParams
-  const type = params.tur ? TYPE_PARAM[params.tur] : undefined
+  // unknown values (e.g. old ?tur=haber links) fall back to showing everything
+  const type = params.tur && Object.hasOwn(TYPE_PARAM, params.tur) ? TYPE_PARAM[params.tur] : undefined
   const page = Math.max(1, Number(params.sayfa) || 1)
 
   const result = await getPosts({ type, page, limit: 9 })
@@ -36,7 +37,7 @@ export default async function BlogPage({ searchParams }: Props) {
     <>
       <PageHero
         label="Yayınlar"
-        title="Makale ve duyurular"
+        title="Makale ve yazılar"
         description="Hukuki gelişmeler, mevzuat değişiklikleri ve bilgilendirici yazılar."
         crumbs={[{ label: 'Yayınlar' }]}
       />

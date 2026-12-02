@@ -2,11 +2,11 @@ import { CalendarCheck, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import Link from 'next/link'
 
 import type { PracticeArea, SiteSetting } from '@/payload-types'
-import { lawyerTitle, telHref } from '@/lib/payload'
+import { lawyerTitle, mapsPlaceUrl, telHref } from '@/lib/payload'
 
 import { Brand } from './Brand'
 import { NAV_LINKS } from './navigation'
-import { LadyJustice } from './Ornaments'
+import { Scales } from './Ornaments'
 import { InstagramIcon, LinkedinIcon, XIcon } from './SocialIcons'
 
 type Props = { settings: SiteSetting; practiceAreas: PracticeArea[] }
@@ -18,11 +18,13 @@ export function Footer({ settings, practiceAreas }: Props) {
     { href: instagram, label: 'Instagram', Icon: InstagramIcon },
     { href: x, label: 'X', Icon: XIcon },
   ].filter((s) => s.href)
+  const mapUrl = mapsPlaceUrl(settings)
 
   return (
     <footer className="footer">
-      <LadyJustice className="footer__watermark" />
       <div className="container footer__top">
+        {/* anchored to the bottom of this block, i.e. it stands on the copyright bar */}
+        <Scales className="footer__watermark" />
         <div>
           <Brand settings={settings} />
           {settings.aboutShort && (
@@ -73,7 +75,19 @@ export function Footer({ settings, practiceAreas }: Props) {
             {address && (
               <li>
                 <MapPin size={15} aria-hidden="true" />
-                <span style={{ whiteSpace: 'pre-line' }}>{address}</span>
+                {mapUrl ? (
+                  <a
+                    href={mapUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ whiteSpace: 'pre-line' }}
+                    title="Google Haritalar'da aç"
+                  >
+                    {address}
+                  </a>
+                ) : (
+                  <span style={{ whiteSpace: 'pre-line' }}>{address}</span>
+                )}
               </li>
             )}
             {phone && (

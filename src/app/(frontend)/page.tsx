@@ -22,6 +22,8 @@ import {
   getPracticeAreas,
   getSiteSettings,
   lawyerTitle,
+  mapsPlaceUrl,
+  officeArea,
   resolveImage,
   telHref,
   upperTR,
@@ -41,7 +43,8 @@ export default async function HomePage() {
 
   const principles = settings.principles ?? []
   const career = settings.career?.slice(0, 4) ?? []
-  const officeCity = settings.address?.split('\n').pop()
+  const officeCity = officeArea(settings.address)
+  const mapUrl = mapsPlaceUrl(settings)
   const hasPhoto = Boolean(resolveImage(settings.photo))
 
   return (
@@ -73,8 +76,8 @@ export default async function HomePage() {
                 {officeCity && (
                   <li>
                     <MapPin size={16} aria-hidden="true" />
-                    {settings.mapUrl ? (
-                      <a href={settings.mapUrl} target="_blank" rel="noopener noreferrer">
+                    {mapUrl ? (
+                      <a href={mapUrl} target="_blank" rel="noopener noreferrer">
                         {officeCity}
                       </a>
                     ) : (
@@ -108,18 +111,18 @@ export default async function HomePage() {
               <span className="overline">Çalışma alanları</span>
               <h2 className="section-title">Hukuki hizmet alanları</h2>
               <Ornament center />
-              <p className="section-lead">
-                Bireysel ve kurumsal müvekkillere danışmanlık ve dava takibi hizmeti verdiğim
-                başlıca hukuk alanları.
-              </p>
             </div>
             <PracticeAreaGrid areas={practiceAreas.slice(0, 6)} />
-            <div className="appt-wrap">
-              <AppointmentStrip settings={settings} />
-            </div>
           </div>
         </section>
       )}
+
+      {/* appointment strip: its own band so the practice-area section fits one screen */}
+      <section className="section section--paper section--flush-top">
+        <div className="container">
+          <AppointmentStrip settings={settings} />
+        </div>
+      </section>
 
       {/* -------------------------------------------------------------- About */}
       {(settings.aboutShort || career.length > 0) && (
@@ -196,7 +199,7 @@ export default async function HomePage() {
             <div className="section-head">
               <div>
                 <span className="overline">Yayınlar</span>
-                <h2 className="section-title">Makale ve duyurular</h2>
+                <h2 className="section-title">Makale ve yazılar</h2>
               </div>
               <Link href="/blog" className="text-link">
                 Tüm yayınlar <ArrowRight size={15} aria-hidden="true" />

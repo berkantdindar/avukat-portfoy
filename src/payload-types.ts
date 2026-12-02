@@ -163,7 +163,7 @@ export interface Post {
     };
     [k: string]: unknown;
   };
-  type: 'blog' | 'news' | 'article';
+  type: 'article' | 'blog';
   category?: (number | null) | Category;
   publishedAt?: string | null;
   seo?: {
@@ -740,7 +740,18 @@ export interface SiteSetting {
    * Ziyaretçi butona bastığında mesaj kutusunda hazır gelir.
    */
   whatsappMessage?: string | null;
+  /**
+   * Son satıra posta kodu ve ilçe / il yazın (ör. 16080 Osmangazi / Bursa).
+   */
   address?: string | null;
+  addressNote?: string | null;
+  /**
+   * İsteğe bağlı. Haritanın doğru noktayı göstermesi için sade bir adres veya koordinat (ör. 40.2105, 29.0090). Boş bırakılırsa adres kullanılır.
+   */
+  mapQuery?: string | null;
+  /**
+   * İsteğe bağlı. Boş bırakılırsa adresten otomatik oluşturulur.
+   */
   mapUrl?: string | null;
   workingHours?: string | null;
   linkedin?: string | null;
@@ -783,6 +794,8 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   whatsapp?: T;
   whatsappMessage?: T;
   address?: T;
+  addressNote?: T;
+  mapQuery?: T;
   mapUrl?: T;
   workingHours?: T;
   linkedin?: T;

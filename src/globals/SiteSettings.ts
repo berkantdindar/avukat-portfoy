@@ -148,8 +148,37 @@ export const SiteSettings: GlobalConfig = {
                 },
               ],
             },
-            { name: 'address', type: 'textarea', label: 'Adres' },
-            { name: 'mapUrl', type: 'text', label: 'Google Haritalar linki' },
+            {
+              name: 'address',
+              type: 'textarea',
+              label: 'Adres',
+              admin: {
+                description: 'Son satıra posta kodu ve ilçe / il yazın (ör. 16080 Osmangazi / Bursa).',
+              },
+            },
+            {
+              name: 'addressNote',
+              type: 'text',
+              label: 'Adres tarifi',
+              admin: { placeholder: 'Opet Benzin İstasyonu yanı, Plaza Turizm üstü' },
+            },
+            {
+              name: 'mapQuery',
+              type: 'text',
+              label: 'Harita konumu',
+              admin: {
+                description:
+                  'İsteğe bağlı. Haritanın doğru noktayı göstermesi için sade bir adres veya koordinat (ör. 40.2105, 29.0090). Boş bırakılırsa adres kullanılır.',
+              },
+            },
+            {
+              name: 'mapUrl',
+              type: 'text',
+              label: 'Google Haritalar linki',
+              admin: {
+                description: 'İsteğe bağlı. Boş bırakılırsa adresten otomatik oluşturulur.',
+              },
+            },
             {
               name: 'workingHours',
               type: 'text',
