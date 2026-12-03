@@ -9,7 +9,7 @@ export const Categories: CollectionConfig = {
   hooks: revalidateHooks,
   admin: {
     useAsTitle: 'name',
-    group: 'İçerik',
+    group: 'Yayınlar',
   },
   access: {
     read: () => true,

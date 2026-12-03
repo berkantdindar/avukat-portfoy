@@ -10,7 +10,7 @@ export const PracticeAreas: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'order'],
-    group: 'İçerik',
+    group: 'Site içeriği',
   },
   access: {
     read: () => true,

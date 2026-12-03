@@ -7,7 +7,7 @@ export const Media: CollectionConfig = {
   labels: { singular: 'Görsel', plural: 'Medya' },
   hooks: revalidateHooks,
   admin: {
-    group: 'İçerik',
+    group: 'Site içeriği',
   },
   access: {
     read: () => true,

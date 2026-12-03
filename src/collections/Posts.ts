@@ -19,7 +19,7 @@ export const Posts: CollectionConfig = {
     useAsTitle: 'title',
     defaultColumns: ['title', 'type', 'category', 'publishedAt', '_status'],
     listSearchableFields: ['title', 'excerpt'],
-    group: 'İçerik',
+    group: 'Yayınlar',
   },
   access: {
     // visitors only see published posts, logged-in users also see drafts

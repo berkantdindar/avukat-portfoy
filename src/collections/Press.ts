@@ -10,7 +10,7 @@ export const Press: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'outlet', 'publishedAt'],
-    group: 'İçerik',
+    group: 'Yayınlar',
     description: 'Hakkınızda basında çıkan haberler. Her kayıt haberin kendi sitesine bağlantı verir.',
   },
   access: {

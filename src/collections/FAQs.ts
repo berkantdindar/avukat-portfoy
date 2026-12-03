@@ -9,7 +9,7 @@ export const FAQs: CollectionConfig = {
   admin: {
     useAsTitle: 'question',
     defaultColumns: ['question', 'practiceArea', 'order'],
-    group: 'İçerik',
+    group: 'Site içeriği',
   },
   access: {
     read: () => true,
