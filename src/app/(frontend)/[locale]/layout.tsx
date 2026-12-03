@@ -42,6 +42,14 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
     title: { default: `${name} | ${getT().meta.roleSuffix}`, template: `%s | ${name}` },
     description: settings.heroText || settings.aboutShort || undefined,
     openGraph: { locale: OG_LOCALE[locale], siteName: name },
+    // generated from src/lib/favicon.ts (scripts/generate-icons.mjs)
+    icons: {
+      icon: [
+        { url: '/icon.svg', type: 'image/svg+xml' },
+        { url: '/icon.png', type: 'image/png', sizes: '48x48' },
+      ],
+      apple: { url: '/apple-touch-icon.png', sizes: '180x180' },
+    },
     ...(process.env.NEXT_PUBLIC_SITE_URL && {
       metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL),
     }),

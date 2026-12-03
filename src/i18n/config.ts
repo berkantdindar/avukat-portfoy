@@ -22,6 +22,8 @@ const SEGMENTS: Partial<Record<Locale, Record<string, string>>> = {
     basinda: 'press',
     sss: 'faq',
     iletisim: 'contact',
+    kvkk: 'privacy-notice',
+    'cerez-politikasi': 'cookie-policy',
   },
 }
 

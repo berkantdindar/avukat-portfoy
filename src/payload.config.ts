@@ -14,11 +14,11 @@ import { Posts } from './collections/Posts'
 import { PracticeAreas } from './collections/PracticeAreas'
 import { Press } from './collections/Press'
 import { Users } from './collections/Users'
+import { FAVICON_SVG, svgDataUri } from './lib/favicon'
 import { SiteSettings } from './globals/SiteSettings'
 
-/** Browser tab icon of the panel: gold scales on navy (inline, the panel host serves no static files). */
-const PANEL_FAVICON =
-  'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2215.5%22%20fill%3D%22%230b1a2e%22%2F%3E%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%2214%22%20fill%3D%22none%22%20stroke%3D%22%23b8955a%22%20stroke-width%3D%221%22%2F%3E%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2218%22%20height%3D%2218%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23d4b984%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%20x%3D%227%22%20y%3D%227%22%3E%3Cpath%20d%3D%22M12%203v18%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m19%208%203%208a5%205%200%200%201-6%200zV7%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M3%207h1a17%2017%200%200%200%208-2%2017%2017%200%200%200%208%202h1%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22m5%208%203%208a5%205%200%200%201-6%200zV7%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M7%2021h10%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E%3C%2Fsvg%3E'
+/** Browser tab icon of the panel (inline: the panel host serves no static files). */
+const PANEL_FAVICON = svgDataUri(FAVICON_SVG)
 
 const filename = fileURLToPath(import.meta.url)
 const dirname = path.dirname(filename)

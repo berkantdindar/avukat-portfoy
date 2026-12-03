@@ -29,13 +29,14 @@ export function Footer({ settings, practiceAreas }: Props) {
         <Scales className="footer__watermark" />
         <div>
           <Brand settings={settings} />
-          {settings.aboutShort && (
-            <p className="footer__about">
-              {settings.aboutShort.length > 170
-                ? `${settings.aboutShort.slice(0, 170).trimEnd()}…`
-                : settings.aboutShort}
-            </p>
-          )}
+          <ul className="footer__links footer__legal" aria-label={t.legal.label}>
+            <li>
+              <Link href={href('/kvkk')}>{t.legal.privacy.title}</Link>
+            </li>
+            <li>
+              <Link href={href('/cerez-politikasi')}>{t.legal.cookies.title}</Link>
+            </li>
+          </ul>
           {socials.length > 0 && (
             <div className="footer__social">
               {socials.map(({ href, label, Icon }) => (
