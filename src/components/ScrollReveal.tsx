@@ -27,7 +27,6 @@ const BLOCKS = [
   '.cta .ornament',
   '.cta .container > p',
   '.cta__actions',
-  '.steps__actions',
   '.empty',
 ]
 // items revealed one after another
@@ -38,7 +37,6 @@ const GROUPS = [
   '.faq > *',
   '.press-list > *',
   '.press-headlines > *',
-  '.steps > li',
   '.cta__items > *',
   '.timeline > li',
   '.career-table > li',

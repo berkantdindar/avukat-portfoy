@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, ExternalLink, Mail, MapPin, Navigation, Phone, Send, Signpost } from 'lucide-react'
+import { ArrowUpRight, Clock, ExternalLink, Mail, MapPin, Navigation, Phone, Signpost } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
@@ -118,10 +118,12 @@ export default async function ContactPage({ params }: Props) {
                     </dt>
                     <dd>
                       {officeCity}
-                      {embedUrl && (
+                      {placeUrl && (
                         <>
                           {' · '}
-                          <a href="#konum">{t.contact.showOnMap}</a>
+                          <a href={placeUrl} target="_blank" rel="noopener noreferrer">
+                            {t.contact.showOnMap}
+                          </a>
                         </>
                       )}
                     </dd>
@@ -148,35 +150,6 @@ export default async function ContactPage({ params }: Props) {
               emailSubject={t.contact.emailSubject}
               privacyHref={href('/kvkk')}
             />
-          )}
-        </div>
-      </section>
-
-      {/* ------------------------------------------------- appointment steps */}
-      <section id="randevu" className="section section--paper">
-        <div className="container">
-          <div className="section-head section-head--center">
-            <span className="overline">{t.contact.stepsOverline}</span>
-            <h2 className="section-title">{t.contact.stepsTitle}</h2>
-            <Ornament center />
-          </div>
-          <ol className="steps">
-            {t.contact.steps.map((step, i) => (
-              <li key={step.title}>
-                <span className="steps__num">
-                  <span>{['I', 'II', 'III'][i]}</span>
-                </span>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </li>
-            ))}
-          </ol>
-          {hasForm && (
-            <div className="steps__actions">
-              <a href="#mesaj" className="btn btn--gold">
-                <Send size={16} aria-hidden="true" /> {t.contact.stepsCta}
-              </a>
-            </div>
           )}
         </div>
       </section>

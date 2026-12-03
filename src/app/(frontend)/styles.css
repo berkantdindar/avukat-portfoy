@@ -3242,11 +3242,15 @@ fieldset.field {
   width: 100%;
   height: calc(100% + var(--map-crop));
   border: 0;
-  /* muted, warm map so it sits with the navy + gold palette */
-  filter: grayscale(0.85) sepia(0.18) contrast(1.02);
+  /* Google draws the embed light or dark from the colour scheme it inherits; always ask for
+     light so the filters below (warm grey, or inverted for the dark theme) give the same result */
+  color-scheme: light;
+  /* natural colours, only slightly muted so the map does not shout next to the navy card */
+  filter: saturate(0.7) contrast(1.02);
 }
+/* dark map: inverted, with hues turned back so parks stay green and water blue; muted like the light one */
 :root[data-theme='dark'] .map-band__map {
-  filter: invert(0.92) hue-rotate(180deg) grayscale(0.55) brightness(0.92) contrast(0.92);
+  filter: invert(0.9) hue-rotate(180deg) saturate(0.7) brightness(0.95) contrast(0.92);
 }
 /* soft navy fade behind the card; clicks still reach the map */
 .map-band::before {
@@ -3351,55 +3355,6 @@ fieldset.field {
   .map-card {
     max-width: none;
   }
-}
-
-/* Appointment steps (contact page) */
-.steps {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
-  gap: 24px;
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  counter-reset: none;
-}
-.steps li {
-  position: relative;
-  padding: 40px 32px 34px;
-  background: var(--surface);
-  border: 1px solid var(--border);
-  text-align: center;
-}
-.steps__num {
-  display: grid;
-  place-items: center;
-  width: 56px;
-  height: 56px;
-  margin: 0 auto 20px;
-  border: 1px solid var(--gold);
-  transform: rotate(45deg);
-  font-family: var(--font-display), serif;
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--gold-deep);
-}
-.steps__num > span {
-  transform: rotate(-45deg);
-}
-.steps h3 {
-  font-size: 25px;
-}
-.steps p {
-  margin-top: 8px;
-  font-size: 15px;
-  color: var(--muted);
-}
-.steps__actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 14px;
-  margin-top: 48px;
 }
 
 /* --------------------------------------------------------------------------
