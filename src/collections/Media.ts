@@ -16,6 +16,7 @@ export const Media: CollectionConfig = {
     {
       name: 'alt',
       type: 'text',
+      localized: true,
       label: 'Alternatif metin',
       required: true,
       admin: { description: 'Görseli kısaca tarif edin. Erişilebilirlik ve SEO için kullanılır.' },

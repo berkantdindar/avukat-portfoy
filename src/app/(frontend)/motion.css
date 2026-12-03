@@ -1,0 +1,199 @@
+/* ==========================================================================
+   Motion
+   Quiet, slow-settling movement: things rise a few pixels and fade in, gold
+   rules draw themselves. Everything here is skipped for visitors who ask the
+   OS for reduced motion. Animations use the individual `translate` / `scale`
+   properties so they never fight the `transform` used by hover effects.
+   ========================================================================== */
+
+@keyframes m-rise {
+  from {
+    opacity: 0;
+    translate: 0 24px;
+  }
+}
+@keyframes m-rise-soft {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(6px);
+  }
+}
+@keyframes m-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes m-draw {
+  from {
+    scale: 0 1;
+  }
+}
+@keyframes m-grow-y {
+  from {
+    scale: 1 0;
+  }
+}
+@keyframes m-pop {
+  from {
+    opacity: 0;
+    scale: 0;
+  }
+}
+@keyframes m-zoom-out {
+  from {
+    scale: 1.08;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---------------------------------------------------- shared helpers */
+  .ornament::before {
+    transform-origin: right center;
+  }
+  .ornament::after {
+    transform-origin: left center;
+  }
+
+  /* ------------------------------------------- home hero: entrance on load */
+  .hero::before {
+    animation: m-fade 1.34s var(--ease) 0.09s backwards;
+  }
+  .hero__watermark {
+    animation: m-fade 2s var(--ease) 0.25s backwards;
+  }
+  .hero__content > .overline {
+    animation: m-rise 0.75s var(--ease) 0.09s backwards;
+  }
+  .hero h1 {
+    animation: m-rise-soft 0.91s var(--ease) 0.16s backwards;
+  }
+  .hero .ornament::before,
+  .hero .ornament::after {
+    animation: m-draw 0.84s var(--ease) 0.41s backwards;
+  }
+  .hero .ornament i {
+    animation: m-pop 0.5s var(--ease) 0.38s backwards;
+  }
+  .hero__text {
+    animation: m-rise 0.75s var(--ease) 0.41s backwards;
+  }
+  .hero__actions {
+    animation: m-rise 0.75s var(--ease) 0.51s backwards;
+  }
+  .hero__info {
+    animation: m-rise 0.75s var(--ease) 0.61s backwards;
+  }
+  .hero__divider {
+    animation: m-grow-y 1.09s var(--ease) 0.25s backwards;
+  }
+  .hero__divider i {
+    animation: m-pop 0.5s var(--ease) 0.91s backwards;
+  }
+  .hero-portrait {
+    animation: m-rise 1s var(--ease) 0.29s backwards;
+  }
+  .hero-portrait__frame img {
+    animation: m-zoom-out 2.34s var(--ease) 0.29s backwards;
+  }
+
+  /* -------------------------------------------- inner page hero: entrance */
+  .page-hero__watermark {
+    animation: m-fade 1.66s var(--ease) 0.16s backwards;
+  }
+  .page-hero .breadcrumb {
+    animation: m-fade 0.66s var(--ease) 0.04s backwards;
+  }
+  .page-hero .overline {
+    animation: m-rise 0.75s var(--ease) 0.1s backwards;
+  }
+  .page-hero h1 {
+    animation: m-rise-soft 0.84s var(--ease) 0.16s backwards;
+  }
+  .page-hero .ornament::before,
+  .page-hero .ornament::after {
+    animation: m-draw 0.84s var(--ease) 0.38s backwards;
+  }
+  .page-hero .ornament i {
+    animation: m-pop 0.5s var(--ease) 0.34s backwards;
+  }
+  .page-hero__desc {
+    animation: m-rise 0.75s var(--ease) 0.38s backwards;
+  }
+
+  /* ------------------------------- scroll reveal (see ScrollReveal.tsx) */
+  [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+  }
+  [data-reveal].is-revealed {
+    animation: m-rise 0.75s var(--ease) var(--reveal-delay, 0ms) backwards;
+  }
+  [data-reveal].is-revealed .ornament::before,
+  [data-reveal].is-revealed .ornament::after,
+  [data-reveal].is-revealed.ornament::before,
+  [data-reveal].is-revealed.ornament::after {
+    animation: m-draw 0.84s var(--ease) calc(var(--reveal-delay, 0ms) + 0.25s) backwards;
+  }
+  [data-reveal].is-revealed .ornament i,
+  [data-reveal].is-revealed.ornament i {
+    animation: m-pop 0.5s var(--ease) calc(var(--reveal-delay, 0ms) + 0.21s) backwards;
+  }
+  /* medallions on practice-area cards settle in after the card */
+  [data-reveal].is-revealed .area__icon {
+    animation: m-pop 0.59s var(--ease) calc(var(--reveal-delay, 0ms) + 0.21s) backwards;
+  }
+
+  /* ------------------------------------------------ micro-interactions */
+
+  /* light sweep across gold buttons */
+  .btn--gold {
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .btn--gold::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      110deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.5) 50%,
+      transparent 70%
+    );
+    translate: -120% 0;
+    pointer-events: none;
+  }
+  .btn--gold:hover::after,
+  .btn--gold:focus-visible::after {
+    translate: 120% 0;
+    transition: translate 0.75s var(--ease);
+  }
+
+  /* arrows nudge forward */
+  .btn .lucide-arrow-right,
+  .area__more svg,
+  .post-card .lucide-arrow-right {
+    transition: translate 0.29s var(--ease);
+  }
+  .btn:hover .lucide-arrow-right,
+  .area:hover .area__more svg,
+  .post-card:hover .lucide-arrow-right {
+    translate: 4px 0;
+  }
+
+  /* answers slide open */
+  .faq__item[open] .faq__answer {
+    animation: m-rise 0.41s var(--ease) backwards;
+  }
+
+  /* header gains depth once the page scrolls under it */
+  .header {
+    transition: box-shadow 0.34s var(--ease), background-color 0.34s var(--ease);
+  }
+}
+
+.header[data-scrolled='true'] {
+  background: rgba(9, 21, 38, 0.98);
+  box-shadow: 0 12px 32px rgba(3, 10, 20, 0.35);
+}

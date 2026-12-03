@@ -5,29 +5,37 @@ import { AppointmentStrip } from '@/components/AppointmentStrip'
 import { ContactBand } from '@/components/ContactBand'
 import { PageHero } from '@/components/PageHero'
 import { PressList } from '@/components/PressList'
+import { alternates, getT, href, resolveLocale } from '@/i18n/server'
 import { getPress, getSiteSettings } from '@/lib/payload'
 
 export const revalidate = 3600
 
-export const metadata: Metadata = {
-  title: 'Basında',
-  description: 'Basında yer alan haber ve röportajlar.',
+type Props = {
+  params: Promise<{ locale: string }>
+  searchParams: Promise<Record<string, string | undefined>>
 }
 
-type Props = { searchParams: Promise<{ sayfa?: string }> }
+export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
+  await resolveLocale(params)
+  const t = getT()
+  return { title: t.press.metaTitle, description: t.press.metaDescription, alternates: alternates('/basinda') }
+}
 
-export default async function PressPage({ searchParams }: Props) {
-  const { sayfa } = await searchParams
-  const page = Math.max(1, Number(sayfa) || 1)
+export default async function PressPage({ params, searchParams }: Props) {
+  await resolveLocale(params)
+  const t = getT()
+  const query = await searchParams
+  const page = Math.max(1, Number(query[t.press.pageParam]) || 1)
   const [press, settings] = await Promise.all([getPress({ page, limit: 12 }), getSiteSettings()])
+  const pageHref = (p: number) => href(p === 1 ? '/basinda' : `/basinda?${t.press.pageParam}=${p}`)
 
   return (
     <>
       <PageHero
-        label="Basında"
-        title="Basında yer alan haberler"
-        description="Hakkımda çıkan haber, röportaj ve görüş yazıları."
-        crumbs={[{ label: 'Basında' }]}
+        label={t.press.label}
+        title={t.press.title}
+        description={t.press.description}
+        crumbs={[{ label: t.press.label }]}
       />
 
       <section className="section">
@@ -35,18 +43,18 @@ export default async function PressPage({ searchParams }: Props) {
           {press.docs.length > 0 ? (
             <PressList items={press.docs} />
           ) : (
-            <p className="empty">Basında yer alan haberler yakında eklenecek.</p>
+            <p className="empty">{t.press.empty}</p>
           )}
 
           {press.totalPages > 1 && (
-            <nav className="pagination" aria-label="Sayfalar">
+            <nav className="pagination" aria-label={t.common.pagination}>
               {Array.from({ length: press.totalPages }, (_, i) => i + 1).map((p) =>
                 p === press.page ? (
                   <span key={p} aria-current="page">
                     {p}
                   </span>
                 ) : (
-                  <Link key={p} href={p === 1 ? '/basinda' : `/basinda?sayfa=${p}`}>
+                  <Link key={p} href={pageHref(p)}>
                     {p}
                   </Link>
                 ),

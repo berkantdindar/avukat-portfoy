@@ -31,17 +31,18 @@ export const Posts: CollectionConfig = {
   },
   defaultSort: '-publishedAt',
   fields: [
-    { name: 'title', type: 'text', label: 'Başlık', required: true },
-    slugField({ useAsSlug: 'title', slugify: slugifyTurkish }),
+    { name: 'title', type: 'text', localized: true, label: 'Başlık', required: true },
+    slugField({ useAsSlug: 'title', slugify: slugifyTurkish, localized: true }),
     {
       name: 'excerpt',
       type: 'textarea',
+      localized: true,
       label: 'Özet',
       maxLength: 300,
       admin: { description: 'Listelerde ve paylaşımlarda görünen kısa açıklama.' },
     },
     { name: 'coverImage', type: 'upload', relationTo: 'media', label: 'Kapak görseli' },
-    { name: 'content', type: 'richText', label: 'İçerik', required: true },
+    { name: 'content', type: 'richText', localized: true, label: 'İçerik', required: true },
     {
       name: 'type',
       type: 'select',
@@ -78,12 +79,14 @@ export const Posts: CollectionConfig = {
         {
           name: 'title',
           type: 'text',
+          localized: true,
           label: 'SEO başlığı',
           admin: { description: 'Boş bırakılırsa yazının başlığı kullanılır.' },
         },
         {
           name: 'description',
           type: 'textarea',
+          localized: true,
           label: 'SEO açıklaması',
           maxLength: 160,
           admin: { description: 'Google sonuçlarında görünen açıklama (en fazla 160 karakter).' },

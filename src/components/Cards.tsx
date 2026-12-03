@@ -2,21 +2,22 @@ import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
 
+import { DATE_LOCALE } from '@/i18n/config'
+import { getLocale, getT, href } from '@/i18n/server'
 import type { Category, Post, PracticeArea } from '@/payload-types'
-import { POST_TYPES } from '@/collections/Posts'
 import { resolveImage } from '@/lib/payload'
 
 import { LadyJustice } from './Ornaments'
 import { practiceAreaIcon } from './practiceAreaIcons'
 
-export const postTypeLabel = (type: Post['type']) =>
-  POST_TYPES.find((t) => t.value === type)?.label ?? type
+export const postTypeLabel = (type: Post['type']) => getT().publications.types[type] ?? type
 
 const dayMonth = (iso: string) => {
   const d = new Date(iso)
+  const locale = DATE_LOCALE[getLocale()]
   return {
-    day: new Intl.DateTimeFormat('tr-TR', { day: '2-digit' }).format(d),
-    month: new Intl.DateTimeFormat('tr-TR', { month: 'short' }).format(d).replace('.', ''),
+    day: new Intl.DateTimeFormat(locale, { day: '2-digit' }).format(d),
+    month: new Intl.DateTimeFormat(locale, { month: 'short' }).format(d).replace('.', ''),
     year: d.getFullYear(),
   }
 }
@@ -27,7 +28,7 @@ export function PostCard({ post }: { post: Post }) {
   const date = post.publishedAt ? dayMonth(post.publishedAt) : null
 
   return (
-    <Link href={`/blog/${post.slug}`} className="post-card">
+    <Link href={href(`/blog/${post.slug}`)} className="post-card">
       <div className={`post-card__media${date ? ' post-card__media--badge' : ''}`}>
         <div className="post-card__clip">
           {image ? (
@@ -60,7 +61,7 @@ export function PostCard({ post }: { post: Post }) {
         </div>
         <h3>{post.title}</h3>
         {post.excerpt && <p>{post.excerpt}</p>}
-        <span className="post-card__more">Devamını oku →</span>
+        <span className="post-card__more">{getT().common.readMore}</span>
       </div>
     </Link>
   )
@@ -77,14 +78,14 @@ export function PracticeAreaCard({ area }: { area: PracticeArea }) {
         <Icon size={28} strokeWidth={1.4} />
       </span>
       <h3>
-        <Link href={`/calisma-alanlari/${area.slug}`}>{area.title}</Link>
+        <Link href={href(`/calisma-alanlari/${area.slug}`)}>{area.title}</Link>
       </h3>
       <span className="area__rule" aria-hidden="true">
         <i />
       </span>
       {area.summary && <p>{area.summary}</p>}
       <span className="area__more" aria-hidden="true">
-        Detaylı bilgi <ArrowRight size={15} />
+        {getT().common.learnMore} <ArrowRight size={15} />
       </span>
     </article>
   )

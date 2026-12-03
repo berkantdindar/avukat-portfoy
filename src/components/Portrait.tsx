@@ -1,5 +1,6 @@
 import Image from 'next/image'
 
+import { getT } from '@/i18n/server'
 import type { SiteSetting } from '@/payload-types'
 import { lawyerTitle, resolveImage } from '@/lib/payload'
 
@@ -49,7 +50,7 @@ export function FramedPortrait({ settings, priority, badge = true }: Props) {
       {badge && (
         <div className="framed__badge">
           <strong>{lawyerTitle(settings)}</strong>
-          <span>{settings.bar || 'Avukat'}</span>
+          <span>{settings.bar || getT().common.lawyer}</span>
         </div>
       )}
     </div>

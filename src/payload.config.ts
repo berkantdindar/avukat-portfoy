@@ -33,6 +33,15 @@ export default buildConfig({
     supportedLanguages: { tr },
     fallbackLanguage: 'tr',
   },
+  // content is entered per language in the panel; missing translations fall back to Turkish
+  localization: {
+    locales: [
+      { label: 'Türkçe', code: 'tr' },
+      { label: 'English', code: 'en' },
+    ],
+    defaultLocale: 'tr',
+    fallback: true,
+  },
   collections: [Posts, Press, Categories, PracticeAreas, FAQs, Media, Users],
   globals: [SiteSettings],
   editor: lexicalEditor(),

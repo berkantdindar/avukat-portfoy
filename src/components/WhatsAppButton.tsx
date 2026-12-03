@@ -1,3 +1,4 @@
+import { getT } from '@/i18n/server'
 import type { SiteSetting } from '@/payload-types'
 import { whatsappHref } from '@/lib/payload'
 
@@ -5,6 +6,7 @@ import { whatsappHref } from '@/lib/payload'
 export function WhatsAppButton({ settings }: { settings: SiteSetting }) {
   const href = whatsappHref(settings.whatsapp, settings.whatsappMessage)
   if (!href) return null
+  const t = getT()
 
   return (
     <a
@@ -12,10 +14,10 @@ export function WhatsAppButton({ settings }: { settings: SiteSetting }) {
       className="wa-float"
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="WhatsApp ile yazın (yeni sekmede açılır)"
+      aria-label={`${t.common.whatsapp} ${t.common.opensInNewTab}`}
     >
       <span className="wa-float__label" aria-hidden="true">
-        WhatsApp ile yazın
+        {t.common.whatsapp}
       </span>
       <span className="wa-float__icon" aria-hidden="true">
         {/* simplified WhatsApp glyph: speech bubble + handset */}

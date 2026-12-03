@@ -1,11 +1,12 @@
 import { CalendarCheck, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import Link from 'next/link'
 
+import { getT, href } from '@/i18n/server'
 import type { PracticeArea, SiteSetting } from '@/payload-types'
 import { lawyerTitle, mapsPlaceUrl, telHref } from '@/lib/payload'
 
 import { Brand } from './Brand'
-import { NAV_LINKS } from './navigation'
+import { navLinks } from './navigation'
 import { Scales } from './Ornaments'
 import { InstagramIcon, LinkedinIcon, XIcon } from './SocialIcons'
 
@@ -19,6 +20,7 @@ export function Footer({ settings, practiceAreas }: Props) {
     { href: x, label: 'X', Icon: XIcon },
   ].filter((s) => s.href)
   const mapUrl = mapsPlaceUrl(settings)
+  const t = getT()
 
   return (
     <footer className="footer">
@@ -46,9 +48,9 @@ export function Footer({ settings, practiceAreas }: Props) {
         </div>
 
         <div>
-          <h3>Sayfalar</h3>
+          <h3>{t.footer.pages}</h3>
           <ul className="footer__links">
-            {NAV_LINKS.map((link) => (
+            {navLinks(t, href).map((link) => (
               <li key={link.href}>
                 <Link href={link.href}>{link.label}</Link>
               </li>
@@ -58,11 +60,11 @@ export function Footer({ settings, practiceAreas }: Props) {
 
         {practiceAreas.length > 0 && (
           <div>
-            <h3>Çalışma alanları</h3>
+            <h3>{t.footer.areas}</h3>
             <ul className="footer__links">
               {practiceAreas.slice(0, 7).map((area) => (
                 <li key={area.id}>
-                  <Link href={`/calisma-alanlari/${area.slug}`}>{area.title}</Link>
+                  <Link href={href(`/calisma-alanlari/${area.slug}`)}>{area.title}</Link>
                 </li>
               ))}
             </ul>
@@ -70,7 +72,7 @@ export function Footer({ settings, practiceAreas }: Props) {
         )}
 
         <div>
-          <h3>İletişim</h3>
+          <h3>{t.footer.contact}</h3>
           <ul className="footer__contact">
             {address && (
               <li>
@@ -81,7 +83,7 @@ export function Footer({ settings, practiceAreas }: Props) {
                     target="_blank"
                     rel="noopener noreferrer"
                     style={{ whiteSpace: 'pre-line' }}
-                    title="Google Haritalar'da aç"
+                    title={t.common.openInMaps}
                   >
                     {address}
                   </a>
@@ -109,8 +111,8 @@ export function Footer({ settings, practiceAreas }: Props) {
               </li>
             )}
           </ul>
-          <Link href="/iletisim" className="btn btn--outline-gold btn--sm">
-            <CalendarCheck size={15} aria-hidden="true" /> Randevu talebi
+          <Link href={href('/iletisim')} className="btn btn--outline-gold btn--sm">
+            <CalendarCheck size={15} aria-hidden="true" /> {t.common.appointment}
           </Link>
         </div>
       </div>
@@ -120,9 +122,9 @@ export function Footer({ settings, practiceAreas }: Props) {
           <span>
             © {new Date().getFullYear()} {lawyerTitle(settings)}
             {settings.bar ? ` · ${settings.bar}` : ''}
-            {settings.registrationNo ? ` · Sicil No ${settings.registrationNo}` : ''}
+            {settings.registrationNo ? ` · ${t.common.registrationNo} ${settings.registrationNo}` : ''}
           </span>
-          <span>Bu sitedeki içerikler genel bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez.</span>
+          <span>{t.footer.disclaimer}</span>
         </div>
       </div>
     </footer>

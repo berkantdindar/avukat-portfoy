@@ -96,14 +96,14 @@ export interface Config {
   db: {
     defaultIDType: number;
   };
-  fallbackLocale: null;
+  fallbackLocale: ('false' | 'none' | 'null') | false | null | ('tr' | 'en') | ('tr' | 'en')[];
   globals: {
     'site-settings': SiteSetting;
   };
   globalsSelect: {
     'site-settings': SiteSettingsSelect<false> | SiteSettingsSelect<true>;
   };
-  locale: null;
+  locale: 'tr' | 'en';
   widgets: {
     collections: CollectionsWidget;
   };
@@ -689,8 +689,9 @@ export interface SiteSetting {
   registrationNo?: string | null;
   city?: string | null;
   heroText?: string | null;
+  approachTitle?: string | null;
   /**
-   * Ana sayfada büyük puntoyla gösterilen, çalışma anlayışınızı anlatan kısa metin.
+   * Ana sayfadaki "Çalışma anlayışı" bölümünde başlığın altında yer alır. Alıntı gibi değil, genel bir dille yazılması önerilir.
    */
   statement?: string | null;
   principles?:
@@ -771,6 +772,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   registrationNo?: T;
   city?: T;
   heroText?: T;
+  approachTitle?: T;
   statement?: T;
   principles?:
     | T

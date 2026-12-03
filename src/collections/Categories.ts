@@ -15,7 +15,7 @@ export const Categories: CollectionConfig = {
     read: () => true,
   },
   fields: [
-    { name: 'name', type: 'text', label: 'Kategori adı', required: true },
+    { name: 'name', type: 'text', localized: true, label: 'Kategori adı', required: true },
     slugField({ useAsSlug: 'name', slugify: slugifyTurkish }),
   ],
 }

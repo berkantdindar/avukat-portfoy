@@ -7,6 +7,10 @@
 import path from 'path'
 import { getPayload } from 'payload'
 
+import { APPROACH } from './content/approach'
+import { doc, h, p, ul } from './content/lexical'
+import { PRACTICE_AREAS, PRACTICE_AREAS_EN } from './content/practiceAreas'
+import { PROFILE } from './content/profile'
 import config from './payload.config'
 import { toSlug } from './utilities/slugify'
 
@@ -16,123 +20,51 @@ if (!/@(127\.0\.0\.1|localhost)[:/]/.test(dbUrl)) {
   process.exit(1)
 }
 
-/* ---------- minimal Lexical rich text builders ---------- */
-
-const text = (value: string) => ({
-  type: 'text',
-  text: value,
-  format: 0,
-  detail: 0,
-  mode: 'normal',
-  style: '',
-  version: 1,
-})
-const block = { format: '', indent: 0, version: 1, direction: 'ltr' as const }
-const p = (value: string) => ({ ...block, type: 'paragraph', textFormat: 0, children: [text(value)] })
-const h = (tag: 'h2' | 'h3', value: string) => ({ ...block, type: 'heading', tag, children: [text(value)] })
-const ul = (items: string[]) => ({
-  ...block,
-  type: 'list',
-  listType: 'bullet',
-  tag: 'ul',
-  start: 1,
-  children: items.map((item, i) => ({ ...block, type: 'listitem', value: i + 1, children: [text(item)] })),
-})
-const doc = (...children: object[]) => ({ root: { ...block, type: 'root', children } }) as any
-
 /* ---------- sample content ---------- */
-
-const practiceAreas = [
-  {
-    title: 'Aile Hukuku',
-    summary: 'Boşanma, velayet, nafaka ve mal rejimi davalarında danışmanlık ve dava takibi.',
-    content: doc(
-      p('Aile hukuku; evlilik birliğinin kurulması, sürdürülmesi ve sona ermesiyle ilgili tüm hukuki ilişkileri kapsar.'),
-      h('h2', 'Hizmet verdiğimiz konular'),
-      ul(['Anlaşmalı ve çekişmeli boşanma', 'Velayet ve kişisel ilişki tesisi', 'Nafaka davaları', 'Mal rejiminin tasfiyesi']),
-    ),
-  },
-  {
-    title: 'İş Hukuku',
-    summary: 'İşçi ve işveren uyuşmazlıklarında arabuluculuk ve dava süreçlerinin yürütülmesi.',
-    content: doc(
-      p('İş hukuku, işçi ile işveren arasındaki ilişkileri düzenleyen kurallar bütünüdür.'),
-      h('h2', 'Hizmet verdiğimiz konular'),
-      ul(['Kıdem ve ihbar tazminatı', 'İşe iade davaları', 'Fazla mesai ve ücret alacakları', 'İş sözleşmelerinin hazırlanması']),
-    ),
-  },
-  {
-    title: 'Ceza Hukuku',
-    summary: 'Soruşturma ve kovuşturma aşamalarında müdafilik ve mağdur vekilliği.',
-    content: doc(
-      p('Ceza yargılamasının her aşamasında hukuki destek sunulmaktadır.'),
-      ul(['Soruşturma aşamasında müdafilik', 'Kovuşturma aşamasında savunma', 'Mağdur ve katılan vekilliği']),
-    ),
-  },
-  {
-    title: 'Kira ve Gayrimenkul Hukuku',
-    summary: 'Kira sözleşmeleri, tahliye, kira tespiti ve tapu uyuşmazlıkları.',
-    content: doc(
-      p('Kira ve gayrimenkul hukuku, taşınmazlara ilişkin hak ve yükümlülükleri düzenler.'),
-      ul(['Kira tespit ve uyarlama davaları', 'Tahliye davaları', 'Tapu iptali ve tescil', 'Ortaklığın giderilmesi']),
-    ),
-  },
-  {
-    title: 'Ticaret Hukuku',
-    summary: 'Şirket kuruluşu, ticari sözleşmeler ve ticari alacakların takibi.',
-    content: doc(
-      p('Ticari hayatın gerektirdiği sözleşme ve uyuşmazlık süreçlerinde danışmanlık verilmektedir.'),
-      ul(['Şirket kuruluşu ve ana sözleşmeler', 'Ticari sözleşmelerin hazırlanması', 'Alacak takibi ve icra']),
-    ),
-  },
-  {
-    title: 'Miras Hukuku',
-    summary: 'Mirasçılık belgesi, vasiyetname, tenkis ve miras paylaşımı davaları.',
-    content: doc(
-      p('Miras hukuku, kişinin ölümüyle birlikte malvarlığının mirasçılarına geçişini düzenler.'),
-      ul(['Mirasçılık belgesi alınması', 'Vasiyetname düzenlenmesi', 'Tenkis ve muris muvazaası davaları']),
-    ),
-  },
-]
-
-const AREA_ICONS: Record<string, 'family' | 'briefcase' | 'gavel' | 'house' | 'landmark' | 'scroll' | 'scale'> = {
-  'Aile Hukuku': 'family',
-  'İş Hukuku': 'briefcase',
-  'Ceza Hukuku': 'gavel',
-  'Kira ve Gayrimenkul Hukuku': 'house',
-  'Ticaret Hukuku': 'landmark',
-  'Miras Hukuku': 'scroll',
-}
 
 const faqs = [
   {
     question: 'İlk görüşme nasıl gerçekleşiyor?',
+    questionEn: 'How does the first meeting work?',
+    answerEn: 'In the first meeting your situation is heard, the relevant documents are reviewed and you are informed about the legal options available. The meeting can take place at the office or online.',
     answer: 'İlk görüşmede durumunuz dinlenir, gerekli belgeler değerlendirilir ve izlenecek hukuki yol hakkında bilgi verilir. Görüşme ofiste veya çevrim içi yapılabilir.',
     area: null,
   },
   {
     question: 'Görüşmeye hangi belgelerle gelmeliyim?',
+    questionEn: 'Which documents should I bring?',
+    answerEn: 'Bringing related contracts, correspondence, official notifications and your ID makes the assessment easier.',
     answer: 'Konuyla ilgili sözleşmeler, yazışmalar, tebligatlar ve kimlik belgenizi getirmeniz değerlendirmeyi kolaylaştırır.',
     area: null,
   },
   {
     question: 'Anlaşmalı boşanma ne kadar sürer?',
+    questionEn: 'How long does an uncontested divorce take?',
+    answerEn: 'When the parties agree on all matters, the case is usually concluded at a single hearing. The duration may vary with the court’s workload.',
     answer: 'Tarafların tüm konularda anlaştığı durumlarda dava genellikle tek duruşmada sonuçlanır. Süre, mahkemenin iş yüküne göre değişebilir.',
     area: 'Aile Hukuku',
   },
   {
     question: 'İşten çıkarıldım, ne yapmalıyım?',
+    questionEn: 'I have been dismissed. What should I do?',
+    answerEn: 'Applying to a mediator is mandatory before filing a reinstatement or receivables claim. As the deadlines for this application are short, it is advisable to seek legal support without delay.',
     answer: 'İşe iade veya alacak davası açmadan önce arabulucuya başvuru zorunludur. Bu başvurunun süreleri kısa olduğundan vakit kaybetmeden hukuki destek almanız önerilir.',
     area: 'İş Hukuku',
   },
   {
     question: 'Kiracı kira bedelini ödemezse ne olur?',
+    questionEn: 'What happens if a tenant does not pay the rent?',
+    answerEn: 'If rent is not paid, remedies such as a formal notice, enforcement proceedings and an eviction case are available. Which one is appropriate depends on the terms of the lease.',
     answer: 'Kira bedelinin ödenmemesi halinde ihtarname, icra takibi ve tahliye davası gibi yollara başvurulabilir. Hangi yolun uygun olduğu sözleşmenin içeriğine göre belirlenir.',
     area: 'Kira ve Gayrimenkul Hukuku',
   },
 ]
 
-const categories = ['Kira Hukuku', 'İş Hukuku', 'Mevzuat']
+const categories = [
+  { tr: 'Kira Hukuku', en: 'Tenancy Law' },
+  { tr: 'İş Hukuku', en: 'Employment Law' },
+  { tr: 'Mevzuat', en: 'Legislation' },
+]
 
 const daysAgo = (n: number) => new Date(Date.now() - n * 86_400_000).toISOString()
 
@@ -189,14 +121,17 @@ for (const collection of ['faqs', 'posts', 'press', 'practice-areas', 'categorie
   await payload.delete({ collection, where: { id: { exists: true } } })
 }
 
+// every record is created in Turkish, then its English translation is added (locale: 'en')
 const areaIds = new Map<string, number>()
-for (const [i, area] of practiceAreas.entries()) {
-  const created = await payload.create({ collection: 'practice-areas', data: { ...area, slug: toSlug(area.title), icon: AREA_ICONS[area.title] ?? 'scale', order: i } })
+for (const [i, area] of PRACTICE_AREAS.entries()) {
+  const created = await payload.create({ collection: 'practice-areas', data: { ...area, slug: toSlug(area.title), order: i } })
+  const en = PRACTICE_AREAS_EN[i]
+  await payload.update({ collection: 'practice-areas', id: created.id, locale: 'en', data: { ...en, slug: toSlug(en.title) } })
   areaIds.set(area.title, created.id)
 }
 
 for (const [i, faq] of faqs.entries()) {
-  await payload.create({
+  const created = await payload.create({
     collection: 'faqs',
     data: {
       question: faq.question,
@@ -205,12 +140,19 @@ for (const [i, faq] of faqs.entries()) {
       order: i,
     },
   })
+  await payload.update({
+    collection: 'faqs',
+    id: created.id,
+    locale: 'en',
+    data: { question: faq.questionEn, answer: doc(p(faq.answerEn)) },
+  })
 }
 
 const categoryIds = new Map<string, number>()
 for (const name of categories) {
-  const created = await payload.create({ collection: 'categories', data: { name, slug: toSlug(name) } })
-  categoryIds.set(name, created.id)
+  const created = await payload.create({ collection: 'categories', data: { name: name.tr, slug: toSlug(name.tr) } })
+  await payload.update({ collection: 'categories', id: created.id, locale: 'en', data: { name: name.en } })
+  categoryIds.set(name.tr, created.id)
 }
 
 for (const post of posts) {
@@ -230,6 +172,7 @@ for (const post of posts) {
   })
 }
 
+// Sample posts and press items are Turkish only: the English site lists only translated ones.
 // Sample press mentions — placeholder outlets and links, replace in the panel
 const pressItems = [
   {
@@ -268,6 +211,12 @@ const portrait =
     data: { alt: 'Av. Berkay Dinçer Şenyol ofisinde, çalışma masasında' },
     filePath: path.resolve(process.cwd(), 'seed-assets', PORTRAIT_FILE),
   }))
+await payload.update({
+  collection: 'media',
+  id: portrait.id,
+  locale: 'en',
+  data: { alt: 'Attorney Berkay Dinçer Şenyol at his desk in the office' },
+})
 
 await payload.updateGlobal({
   slug: 'site-settings',
@@ -279,22 +228,8 @@ await payload.updateGlobal({
     bar: 'Bursa Barosu',
     registrationNo: '00000',
     city: 'Bursa',
-    heroText:
-      'Bireysel ve kurumsal müvekkillere, hukuki süreçlerin her aşamasında açık, titiz ve ulaşılabilir bir danışmanlık sunuyorum.',
-    statement:
-      'Her dosya kendine özgü bir hikâyedir. Süreci açık ve anlaşılır biçimde yürütmek, müvekkilin her aşamada ne olduğunu bilmesini sağlamak çalışma biçimimin temelidir.',
-    principles: [
-      { title: 'Şeffaflık', text: 'Sürecin her adımı, olası sonuçları ve maliyetleriyle birlikte açıkça paylaşılır.' },
-      { title: 'Özen', text: 'Her dosya, ayrıntılarına inilerek ve güncel içtihatlar takip edilerek hazırlanır.' },
-      { title: 'Ulaşılabilirlik', text: 'Sorularınız yanıtsız kalmaz; dosyanızın durumu hakkında düzenli bilgi verilir.' },
-    ],
-    aboutShort:
-      'Hukuk fakültesinden mezun olduktan sonra avukatlık stajını tamamlayarak mesleğe başladı. Aile, iş ve kira hukuku başta olmak üzere danışmanlık ve dava takibi hizmeti vermektedir.',
-    about: doc(
-      p('Hukuk fakültesinden mezun olduktan sonra avukatlık stajını tamamlayarak mesleğe başladı.'),
-      p('Aile, iş ve kira hukuku başta olmak üzere bireysel ve kurumsal müvekkillere danışmanlık ve dava takibi hizmeti vermektedir. Çalışmalarında müvekkillerini sürecin her aşamasında bilgilendirmeyi esas alır.'),
-      p('Mesleki gelişimini seminerler ve güncel içtihat takibiyle sürdürmektedir.'),
-    ),
+    ...PROFILE.tr,
+    ...APPROACH.tr,
     career: [
       { year: '2016', description: 'Hukuk Fakültesi, lisans' },
       { year: '2017', description: 'Avukatlık stajı' },
@@ -318,6 +253,26 @@ await payload.updateGlobal({
     linkedin: 'https://www.linkedin.com/',
     instagram: 'https://www.instagram.com/',
     x: 'https://x.com/',
+  },
+})
+
+// English translations of the settings; array rows are matched by id
+const saved = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+const CAREER_EN = ['Faculty of Law, LL.B.', 'Legal internship', 'Admitted to the bar', 'Independent practice']
+await payload.updateGlobal({
+  slug: 'site-settings',
+  locale: 'en',
+  data: {
+    bar: 'Bursa Bar Association',
+    heroText: PROFILE.en.heroText,
+    aboutShort: PROFILE.en.aboutShort,
+    about: PROFILE.en.about,
+    approachTitle: APPROACH.en.approachTitle,
+    statement: APPROACH.en.statement,
+    principles: (saved.principles ?? []).map((row, i) => ({ ...row, ...APPROACH.en.principles[i] })),
+    career: (saved.career ?? []).map((row, i) => ({ ...row, description: CAREER_EN[i] ?? row.description })),
+    whatsappMessage: 'Hello, I would like to book an appointment.',
+    workingHours: 'Weekdays 09:00 – 18:00',
   },
 })
 

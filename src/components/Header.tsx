@@ -1,11 +1,15 @@
 import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 
+import { getLocale, getT, href } from '@/i18n/server'
 import type { SiteSetting } from '@/payload-types'
 import { mapsPlaceUrl, officeArea, telHref } from '@/lib/payload'
 
 import { Brand } from './Brand'
+import { LanguageSwitcher } from './LanguageSwitcher'
 import { HeaderShell } from './Nav'
+import { navLinks } from './navigation'
 import { InstagramIcon, LinkedinIcon, XIcon } from './SocialIcons'
+import { ThemeToggle } from './ThemeToggle'
 
 /** Thin top banner (social links, hours / phone, e-mail), then the sticky header. */
 export function Header({ settings }: { settings: SiteSetting }) {
@@ -17,6 +21,7 @@ export function Header({ settings }: { settings: SiteSetting }) {
   ].filter((s) => s.href)
   const city = officeArea(address)
   const mapUrl = mapsPlaceUrl(settings)
+  const t = getT()
 
   return (
     <>
@@ -58,10 +63,26 @@ export function Header({ settings }: { settings: SiteSetting }) {
                 {email}
               </a>
             )}
+            <span className="topbar__tools">
+              <LanguageSwitcher current={getLocale()} label={t.language.label} />
+              <ThemeToggle labels={t.theme} />
+            </span>
           </div>
         </div>
       </div>
-      <HeaderShell brand={<Brand settings={settings} showName={false} />} />
+      <HeaderShell
+        brand={<Brand settings={settings} showName={false} />}
+        links={navLinks(t, href)}
+        homeHref={href('/')}
+        appointmentHref={href('/iletisim')}
+        labels={{
+          appointment: t.common.appointment,
+          main: t.nav.main,
+          mobile: t.nav.mobile,
+          open: t.nav.open,
+          close: t.nav.close,
+        }}
+      />
     </>
   )
 }

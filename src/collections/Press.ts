@@ -18,7 +18,7 @@ export const Press: CollectionConfig = {
   },
   defaultSort: '-publishedAt',
   fields: [
-    { name: 'title', type: 'text', label: 'Haber başlığı', required: true },
+    { name: 'title', type: 'text', localized: true, label: 'Haber başlığı', required: true },
     {
       type: 'row',
       fields: [
@@ -52,6 +52,7 @@ export const Press: CollectionConfig = {
     {
       name: 'excerpt',
       type: 'textarea',
+      localized: true,
       label: 'Kısa özet',
       maxLength: 300,
       admin: { description: 'Haberden kısa bir alıntı veya özet (isteğe bağlı).' },

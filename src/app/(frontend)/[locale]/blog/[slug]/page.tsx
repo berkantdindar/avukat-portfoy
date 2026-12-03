@@ -2,29 +2,44 @@ import { ArrowLeft, Calendar, Info } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
-import { PostCard, postTypeLabel } from '@/components/Cards'
 import { AppointmentStrip } from '@/components/AppointmentStrip'
+import { PostCard, postTypeLabel } from '@/components/Cards'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
+import { alternates, getT, href, resolveLocale } from '@/i18n/server'
 import type { Category } from '@/payload-types'
-import { formatDate, getPost, getPosts, getSiteSettings, initials, lawyerTitle, resolveImage } from '@/lib/payload'
+import {
+  findSlugInCurrentLocale,
+  formatDate,
+  getPost,
+  getPosts,
+  getSiteSettings,
+  getSlugsByLocale,
+  initials,
+  lawyerTitle,
+  resolveImage,
+} from '@/lib/payload'
 
 export const revalidate = 3600
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ locale: string; slug: string }> }
+
+const pathFor = (slug: string) => `/blog/${slug}`
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params
-  const post = await getPost(slug)
+  await resolveLocale(params)
+  const post = await getPost(decodeURIComponent((await params).slug))
   if (!post) return {}
   const image = resolveImage(post.coverImage, 'wide')
   const title = post.seo?.title || post.title
   const description = post.seo?.description || post.excerpt || undefined
+  const slugs = await getSlugsByLocale('posts', post.id)
   return {
     title,
     description,
+    alternates: alternates(Object.fromEntries(Object.entries(slugs).map(([l, s]) => [l, pathFor(s)]))),
     openGraph: {
       type: 'article',
       title,
@@ -36,9 +51,16 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function PostPage({ params }: Props) {
-  const { slug } = await params
+  await resolveLocale(params)
+  const t = getT()
+  const slug = decodeURIComponent((await params).slug)
   const post = await getPost(slug)
-  if (!post) notFound()
+  if (!post) {
+    // slug from the other language: go to this language's version if it exists
+    const translated = await findSlugInCurrentLocale('posts', slug)
+    if (translated) permanentRedirect(href(pathFor(translated)))
+    notFound()
+  }
 
   const [settings, related] = await Promise.all([
     getSiteSettings(),
@@ -49,7 +71,10 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
-      <PageHero title={post.title} crumbs={[{ href: '/blog', label: 'Yayınlar' }, { label: post.title }]}>
+      <PageHero
+        title={post.title}
+        crumbs={[{ href: href('/blog'), label: t.publications.label }, { label: post.title }]}
+      >
         <div className="article-meta">
           <span className="article-meta__type">{postTypeLabel(post.type)}</span>
           {post.publishedAt && (
@@ -85,29 +110,26 @@ export default async function PostPage({ params }: Props) {
             </span>
             <div>
               <strong>{lawyerTitle(settings)}</strong>
-              <span>{['Avukat', settings.bar].filter(Boolean).join(' · ')}</span>
+              <span>{[t.common.lawyer, settings.bar].filter(Boolean).join(' · ')}</span>
             </div>
           </div>
 
           <aside className="notice">
             <Info size={18} aria-hidden="true" />
-            <p>
-              Bu yazı genel bilgilendirme amacıyla hazırlanmıştır ve hukuki danışmanlık niteliği
-              taşımaz. Somut durumunuz için bir avukata danışmanız önerilir.
-            </p>
+            <p>{t.publications.disclaimer}</p>
           </aside>
 
           <div style={{ marginTop: 48 }}>
             <AppointmentStrip
               settings={settings}
-              title="Benzer bir durumla mı karşılaştınız?"
-              text="Somut durumunuzu değerlendirmek için ön görüşme planlayabilirsiniz."
+              title={t.appointmentStrip.postTitle}
+              text={t.appointmentStrip.postText}
             />
           </div>
 
           <div style={{ marginTop: 40 }}>
-            <Link href="/blog" className="text-link">
-              <ArrowLeft size={15} aria-hidden="true" /> Tüm yayınlar
+            <Link href={href('/blog')} className="text-link">
+              <ArrowLeft size={15} aria-hidden="true" /> {t.home.allPublications}
             </Link>
           </div>
         </div>
@@ -118,8 +140,8 @@ export default async function PostPage({ params }: Props) {
           <div className="container">
             <div className="section-head">
               <div>
-                <span className="overline">Diğer yayınlar</span>
-                <h2 className="section-title">İlgili yazılar</h2>
+                <span className="overline">{t.publications.relatedOverline}</span>
+                <h2 className="section-title">{t.publications.relatedTitle}</h2>
               </div>
             </div>
             <div className="grid grid--3">

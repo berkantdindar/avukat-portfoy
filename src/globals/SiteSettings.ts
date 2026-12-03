@@ -44,7 +44,7 @@ export const SiteSettings: GlobalConfig = {
             {
               type: 'row',
               fields: [
-                { name: 'bar', type: 'text', label: 'Kayıtlı olduğu baro' },
+                { name: 'bar', type: 'text', localized: true, label: 'Kayıtlı olduğu baro' },
                 { name: 'registrationNo', type: 'text', label: 'Baro sicil no' },
               ],
             },
@@ -57,16 +57,27 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'heroText',
               type: 'textarea',
+              localized: true,
               label: 'İsim altındaki tanıtım metni',
               maxLength: 280,
             },
             {
+              name: 'approachTitle',
+              type: 'text',
+              localized: true,
+              label: 'Çalışma anlayışı başlığı',
+              maxLength: 80,
+              admin: { placeholder: 'Analitik strateji, şeffaf temsil' },
+            },
+            {
               name: 'statement',
               type: 'textarea',
-              label: 'Yaklaşım metni',
+              localized: true,
+              label: 'Çalışma anlayışı metni',
               maxLength: 400,
               admin: {
-                description: 'Ana sayfada büyük puntoyla gösterilen, çalışma anlayışınızı anlatan kısa metin.',
+                description:
+                  'Ana sayfadaki "Çalışma anlayışı" bölümünde başlığın altında yer alır. Alıntı gibi değil, genel bir dille yazılması önerilir.',
               },
             },
             {
@@ -76,8 +87,8 @@ export const SiteSettings: GlobalConfig = {
               labels: { singular: 'İlke', plural: 'İlkeler' },
               maxRows: 4,
               fields: [
-                { name: 'title', type: 'text', label: 'Başlık', required: true },
-                { name: 'text', type: 'textarea', label: 'Açıklama', maxLength: 200 },
+                { name: 'title', type: 'text', localized: true, label: 'Başlık', required: true },
+                { name: 'text', type: 'textarea', localized: true, label: 'Açıklama', maxLength: 200 },
               ],
             },
           ],
@@ -95,11 +106,12 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'aboutShort',
               type: 'textarea',
+              localized: true,
               label: 'Kısa tanıtım',
               maxLength: 500,
               admin: { description: 'Ana sayfadaki "Hakkımda" bölümünde görünür.' },
             },
-            { name: 'about', type: 'richText', label: 'Hakkımda sayfası metni' },
+            { name: 'about', type: 'richText', localized: true, label: 'Hakkımda sayfası metni' },
             {
               name: 'career',
               type: 'array',
@@ -110,7 +122,7 @@ export const SiteSettings: GlobalConfig = {
                   type: 'row',
                   fields: [
                     { name: 'year', type: 'text', label: 'Yıl', admin: { width: '25%' } },
-                    { name: 'description', type: 'text', label: 'Açıklama', required: true },
+                    { name: 'description', type: 'text', localized: true, label: 'Açıklama', required: true },
                   ],
                 },
               ],
@@ -142,6 +154,7 @@ export const SiteSettings: GlobalConfig = {
                 {
                   name: 'whatsappMessage',
                   type: 'text',
+                  localized: true,
                   label: 'WhatsApp hazır mesajı',
                   defaultValue: 'Merhaba, randevu almak istiyorum.',
                   admin: { description: 'Ziyaretçi butona bastığında mesaj kutusunda hazır gelir.' },
@@ -159,6 +172,7 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'addressNote',
               type: 'text',
+              localized: true,
               label: 'Adres tarifi',
               admin: { placeholder: 'Opet Benzin İstasyonu yanı, Plaza Turizm üstü' },
             },
@@ -182,6 +196,7 @@ export const SiteSettings: GlobalConfig = {
             {
               name: 'workingHours',
               type: 'text',
+              localized: true,
               label: 'Çalışma saatleri',
               admin: { placeholder: 'Hafta içi 09:00 – 18:00' },
             },

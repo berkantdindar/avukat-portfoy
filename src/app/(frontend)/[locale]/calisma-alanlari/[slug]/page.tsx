@@ -1,28 +1,52 @@
 import { CalendarCheck, Mail, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound } from 'next/navigation'
+import { notFound, permanentRedirect } from 'next/navigation'
 
 import { FaqJsonLd, FaqList } from '@/components/FaqList'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
-import { getFaqs, getPracticeArea, getPracticeAreas, getSiteSettings, telHref } from '@/lib/payload'
+import { alternates, getT, href, resolveLocale } from '@/i18n/server'
+import {
+  findSlugInCurrentLocale,
+  getFaqs,
+  getPracticeArea,
+  getPracticeAreas,
+  getSiteSettings,
+  getSlugsByLocale,
+  telHref,
+} from '@/lib/payload'
 
 export const revalidate = 3600
 
-type Props = { params: Promise<{ slug: string }> }
+type Props = { params: Promise<{ locale: string; slug: string }> }
+
+const pathFor = (slug: string) => `/calisma-alanlari/${slug}`
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  await resolveLocale(params)
   const { slug } = await params
-  const area = await getPracticeArea(slug)
+  const area = await getPracticeArea(decodeURIComponent(slug))
   if (!area) return {}
-  return { title: area.title, description: area.summary || undefined }
+  const slugs = await getSlugsByLocale('practice-areas', area.id)
+  return {
+    title: area.title,
+    description: area.summary || undefined,
+    alternates: alternates(Object.fromEntries(Object.entries(slugs).map(([l, s]) => [l, pathFor(s)]))),
+  }
 }
 
 export default async function PracticeAreaPage({ params }: Props) {
-  const { slug } = await params
+  await resolveLocale(params)
+  const t = getT()
+  const slug = decodeURIComponent((await params).slug)
   const area = await getPracticeArea(slug)
-  if (!area) notFound()
+  if (!area) {
+    // slug from the other language (e.g. via the language switcher): go to this language's slug
+    const translated = await findSlugInCurrentLocale('practice-areas', slug)
+    if (translated) permanentRedirect(href(pathFor(translated)))
+    notFound()
+  }
 
   const [faqs, areas, settings] = await Promise.all([
     getFaqs({ practiceAreaId: area.id }),
@@ -33,26 +57,22 @@ export default async function PracticeAreaPage({ params }: Props) {
   return (
     <>
       <PageHero
-        label="Çalışma alanı"
+        label={t.areas.detailLabel}
         title={area.title}
         description={area.summary}
-        crumbs={[{ href: '/calisma-alanlari', label: 'Çalışma alanları' }, { label: area.title }]}
+        crumbs={[{ href: href('/calisma-alanlari'), label: t.areas.title }, { label: area.title }]}
       />
 
       <section className="section">
         <div className="container with-aside">
           <div>
-            {area.content ? (
-              <RichText data={area.content} />
-            ) : (
-              <p className="empty">Bu alanın detaylı açıklaması yakında eklenecek.</p>
-            )}
+            {area.content ? <RichText data={area.content} /> : <p className="empty">{t.areas.contentSoon}</p>}
 
             {faqs.length > 0 && (
               <div style={{ marginTop: 72 }}>
-                <span className="overline">Sıkça sorulan sorular</span>
+                <span className="overline">{t.areas.faqOverline}</span>
                 <h2 className="section-title" style={{ marginBottom: 28 }}>
-                  {area.title} hakkında sorular
+                  {t.areas.faqTitle(area.title)}
                 </h2>
                 <FaqList faqs={faqs} />
                 <FaqJsonLd faqs={faqs} />
@@ -62,8 +82,8 @@ export default async function PracticeAreaPage({ params }: Props) {
 
           <aside className="aside">
             <div className="aside-card">
-              <h3>Görüşme talebi</h3>
-              <p>Dosyanızla ilgili ön değerlendirme için iletişime geçebilirsiniz.</p>
+              <h3>{t.areas.asideTitle}</h3>
+              <p>{t.areas.asideText}</p>
               {(settings.phone || settings.email) && (
                 <ul>
                   {settings.phone && (
@@ -80,21 +100,18 @@ export default async function PracticeAreaPage({ params }: Props) {
                   )}
                 </ul>
               )}
-              <Link href="/iletisim" className="btn btn--gold">
-                <CalendarCheck size={16} aria-hidden="true" /> Randevu talebi
+              <Link href={href('/iletisim')} className="btn btn--gold">
+                <CalendarCheck size={16} aria-hidden="true" /> {t.common.appointment}
               </Link>
             </div>
 
             {areas.length > 1 && (
-              <nav className="aside-nav" aria-label="Çalışma alanları">
-                <h4>Çalışma alanları</h4>
+              <nav className="aside-nav" aria-label={t.areas.title}>
+                <h4>{t.areas.title}</h4>
                 <ul>
                   {areas.map((a) => (
                     <li key={a.id}>
-                      <Link
-                        href={`/calisma-alanlari/${a.slug}`}
-                        aria-current={a.id === area.id ? 'page' : undefined}
-                      >
+                      <Link href={href(pathFor(a.slug!))} aria-current={a.id === area.id ? 'page' : undefined}>
                         {a.title}
                       </Link>
                     </li>

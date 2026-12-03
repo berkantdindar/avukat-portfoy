@@ -17,11 +17,12 @@ export const PracticeAreas: CollectionConfig = {
   },
   defaultSort: 'order',
   fields: [
-    { name: 'title', type: 'text', label: 'Başlık', required: true },
-    slugField({ useAsSlug: 'title', slugify: slugifyTurkish }),
+    { name: 'title', type: 'text', localized: true, label: 'Başlık', required: true },
+    slugField({ useAsSlug: 'title', slugify: slugifyTurkish, localized: true }),
     {
       name: 'summary',
       type: 'textarea',
+      localized: true,
       label: 'Kısa açıklama',
       maxLength: 200,
       admin: { description: 'Ana sayfadaki kartlarda görünür.' },
@@ -51,7 +52,7 @@ export const PracticeAreas: CollectionConfig = {
       ],
       admin: { position: 'sidebar', description: 'Kartlarda gösterilen simge.' },
     },
-    { name: 'content', type: 'richText', label: 'Detaylı açıklama' },
+    { name: 'content', type: 'richText', localized: true, label: 'Detaylı açıklama' },
     { name: 'image', type: 'upload', relationTo: 'media', label: 'Görsel' },
     {
       name: 'order',

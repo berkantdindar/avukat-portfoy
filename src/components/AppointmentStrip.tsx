@@ -1,6 +1,7 @@
 import { CalendarCheck, Phone } from 'lucide-react'
 import Link from 'next/link'
 
+import { getT, href } from '@/i18n/server'
 import type { SiteSetting } from '@/payload-types'
 import { telHref } from '@/lib/payload'
 
@@ -13,11 +14,10 @@ type Props = {
 }
 
 /** Compact navy appointment call-to-action, reused across pages. */
-export function AppointmentStrip({
-  settings,
-  title = 'Ön görüşme için randevu alın',
-  text = 'Dosyanızı birlikte değerlendirmek için size uygun bir zaman belirleyelim.',
-}: Props) {
+export function AppointmentStrip({ settings, title, text }: Props) {
+  const t = getT()
+  title ??= t.appointmentStrip.title
+  text ??= t.appointmentStrip.text
   return (
     <aside className="appt">
       <LadyJustice className="appt__watermark" />
@@ -29,12 +29,12 @@ export function AppointmentStrip({
         <p>{text}</p>
       </div>
       <div className="appt__actions">
-        <Link href="/iletisim" className="btn btn--gold">
-          <CalendarCheck size={16} aria-hidden="true" /> Randevu talebi
+        <Link href={href('/iletisim')} className="btn btn--gold">
+          <CalendarCheck size={16} aria-hidden="true" /> {t.common.appointment}
         </Link>
         {settings.phone && (
           <a href={telHref(settings.phone)} className="btn btn--outline-light">
-            <Phone size={16} aria-hidden="true" /> Hemen arayın
+            <Phone size={16} aria-hidden="true" /> {t.common.callNow}
           </a>
         )}
       </div>

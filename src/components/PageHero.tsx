@@ -1,4 +1,6 @@
 import Link from 'next/link'
+
+import { getT, href } from '@/i18n/server'
 import type { ReactNode } from 'react'
 
 import { LadyJustice, Ornament } from './Ornaments'
@@ -14,13 +16,14 @@ type Props = {
 }
 
 export function PageHero({ title, label, description, crumbs = [], children }: Props) {
-  const trail: Crumb[] = [{ href: '/', label: 'Ana sayfa' }, ...crumbs]
+  const t = getT()
+  const trail: Crumb[] = [{ href: href('/'), label: t.common.home }, ...crumbs]
 
   return (
     <section className="page-hero">
       <LadyJustice className="page-hero__watermark" />
       <div className="container">
-        <nav aria-label="Konum">
+        <nav aria-label={t.common.breadcrumb}>
           <ol className="breadcrumb">
             {trail.map((c, i) => (
               <li key={i}>

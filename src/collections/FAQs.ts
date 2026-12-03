@@ -16,8 +16,8 @@ export const FAQs: CollectionConfig = {
   },
   defaultSort: 'order',
   fields: [
-    { name: 'question', type: 'text', label: 'Soru', required: true },
-    { name: 'answer', type: 'richText', label: 'Cevap', required: true },
+    { name: 'question', type: 'text', localized: true, label: 'Soru', required: true },
+    { name: 'answer', type: 'richText', localized: true, label: 'Cevap', required: true },
     {
       name: 'practiceArea',
       type: 'relationship',
