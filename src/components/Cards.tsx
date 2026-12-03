@@ -67,7 +67,10 @@ export function PostCard({ post }: { post: Post }) {
   )
 }
 
-/** Practice-area card: icon medallion, gold corner brackets, navy fill on hover. */
+/**
+ * Practice-area card: icon medallion with a turning dashed ring, gold corner brackets that
+ * close into a full frame on hover, and a navy fill on hover.
+ */
 export function PracticeAreaCard({ area }: { area: PracticeArea }) {
   const Icon = practiceAreaIcon(area.icon)
   return (
@@ -85,7 +88,10 @@ export function PracticeAreaCard({ area }: { area: PracticeArea }) {
       </span>
       {area.summary && <p>{area.summary}</p>}
       <span className="area__more" aria-hidden="true">
-        {getT().common.learnMore} <ArrowRight size={15} />
+        {getT().common.learnMore}
+        <span className="area__arrow">
+          <ArrowRight size={13} />
+        </span>
       </span>
     </article>
   )
