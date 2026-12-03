@@ -3575,78 +3575,145 @@ fieldset.field {
 
 .wa-float {
   position: fixed;
-  right: 24px;
-  bottom: 24px;
+  right: 26px;
+  bottom: 26px;
   z-index: 70;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
 }
+/*
+ * WhatsApp-green disc with a white glyph and a gold dashed ring turning slowly around it,
+ * breathing a soft green glow. On hover it lifts, the disc draws in and a solid gold rim
+ * appears around it, like the site's medallions.
+ */
 .wa-float__icon {
   position: relative;
+  isolation: isolate;
   display: grid;
   place-items: center;
   width: 60px;
   height: 60px;
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: #25d366;
   color: #fff;
-  box-shadow:
-    0 10px 24px rgba(7, 17, 31, 0.3),
-    0 0 0 4px rgba(255, 255, 255, 0.9);
-  transition: transform 0.3s var(--ease), box-shadow 0.3s var(--ease);
+  box-shadow: 0 14px 30px rgba(7, 17, 31, 0.35);
+  animation: wa-glow 3.2s ease-in-out infinite;
+  transition:
+    transform 0.45s var(--ease),
+    border-color 0.45s var(--ease);
 }
-.wa-float__icon::after {
-  /* soft pulse ring to draw attention without being loud */
+/* green disc with a soft top light and a gold inner hairline */
+.wa-float__icon::before {
   content: '';
   position: absolute;
-  inset: -4px;
+  inset: -1px;
+  z-index: -1;
   border-radius: 50%;
-  border: 2px solid rgba(37, 211, 102, 0.6);
-  animation: wa-pulse 2.6s ease-out infinite;
+  background:
+    radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.22), transparent 58%),
+    linear-gradient(145deg, #25d366, #128c45);
+  box-shadow: inset 0 0 0 1px rgba(212, 185, 132, 0.45);
+  transition:
+    inset 0.45s var(--ease),
+    filter 0.45s var(--ease);
+}
+/* dashed ring, slowly turning */
+.wa-float__icon::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed rgba(184, 149, 90, 0.75);
+  border-radius: 50%;
+  animation: wa-turn 24s linear infinite;
+  pointer-events: none;
+  transition: border-color 0.45s var(--ease);
+}
+.wa-float__icon svg {
+  filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2));
+  transition: transform 0.45s var(--ease);
 }
 .wa-float__label {
-  padding: 10px 16px;
-  background: var(--navy-900);
-  border: 1px solid var(--rule-dark);
-  color: #fff;
-  font-size: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: 1px solid rgba(212, 185, 132, 0.5);
+  background:
+    linear-gradient(90deg, rgba(212, 185, 132, 0.08), transparent 60%),
+    var(--navy-950);
+  color: var(--gold-light);
+  font-size: 11.5px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
   white-space: nowrap;
-  box-shadow: 0 8px 20px rgba(7, 17, 31, 0.25);
+  box-shadow: 0 12px 28px rgba(7, 17, 31, 0.3);
   opacity: 0;
-  transform: translateX(8px);
+  transform: translateX(12px);
   pointer-events: none;
-  transition: opacity 0.3s, transform 0.3s var(--ease);
+  transition:
+    opacity 0.4s var(--ease),
+    transform 0.4s var(--ease);
+}
+/* small green diamond before the text ties the label to the button */
+.wa-float__label::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  background: #25d366;
+  box-shadow: 0 0 8px rgba(37, 211, 102, 0.6);
+  transform: rotate(45deg);
 }
 .wa-float:hover .wa-float__icon,
 .wa-float:focus-visible .wa-float__icon {
-  transform: scale(1.06);
+  transform: translateY(-3px);
+  border-color: var(--gold);
+  animation: none;
   box-shadow:
-    0 14px 30px rgba(7, 17, 31, 0.35),
-    0 0 0 4px #fff;
+    0 18px 36px rgba(7, 17, 31, 0.4),
+    0 0 28px rgba(37, 211, 102, 0.45);
+}
+.wa-float:hover .wa-float__icon::before,
+.wa-float:focus-visible .wa-float__icon::before {
+  inset: 4px;
+  filter: brightness(1.08);
+}
+.wa-float:hover .wa-float__icon::after,
+.wa-float:focus-visible .wa-float__icon::after {
+  border-color: var(--gold-light);
+}
+.wa-float:hover .wa-float__icon svg,
+.wa-float:focus-visible .wa-float__icon svg {
+  transform: scale(1.08);
 }
 .wa-float:hover .wa-float__label,
 .wa-float:focus-visible .wa-float__label {
   opacity: 1;
   transform: none;
 }
-@keyframes wa-pulse {
-  0% {
-    transform: scale(1);
-    opacity: 1;
+@keyframes wa-turn {
+  to {
+    transform: rotate(360deg);
   }
-  70%,
+}
+@keyframes wa-glow {
+  0%,
   100% {
-    transform: scale(1.35);
-    opacity: 0;
+    box-shadow:
+      0 14px 30px rgba(7, 17, 31, 0.35),
+      0 0 0 rgba(37, 211, 102, 0);
+  }
+  50% {
+    box-shadow:
+      0 14px 30px rgba(7, 17, 31, 0.35),
+      0 0 22px rgba(37, 211, 102, 0.4);
   }
 }
 @media (max-width: 760px) {
   .wa-float {
-    right: 16px;
-    bottom: calc(64px + 16px); /* sits above the mobile action bar */
+    right: 20px;
+    bottom: calc(64px + 20px); /* sits above the mobile action bar */
   }
   .wa-float__icon {
     width: 54px;
@@ -3657,9 +3724,9 @@ fieldset.field {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .wa-float__icon,
   .wa-float__icon::after {
     animation: none;
-    display: none;
   }
 }
 
