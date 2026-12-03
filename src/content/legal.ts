@@ -110,7 +110,7 @@ export function privacyNotice(locale: Locale, c: LegalContext): LegalSection[] {
           [
             'If you write on WhatsApp, your messages are carried by WhatsApp (Meta) infrastructure; if you send an email, by the email service providers involved.',
             `The website is hosted by ${HOSTING.en}.`,
-            'If you choose to show the map on the contact page, your browser connects to Google.',
+            'When you open the contact page, your browser connects to Google to load the map embedded on it.',
             'Data may be shared with authorized public institutions where the law requires it.',
           ],
           'The servers of some of these services may be located outside Türkiye. Such transfers take place under the conditions set out in Article 9 KVKK. More information: [WhatsApp privacy policy](' +
@@ -213,7 +213,7 @@ export function privacyNotice(locale: Locale, c: LegalContext): LegalSection[] {
         [
           'WhatsApp ile yazdığınızda mesajlarınız WhatsApp (Meta) altyapısı, e-posta gönderdiğinizde ilgili e-posta hizmet sağlayıcıları üzerinden iletilir.',
           `Site, ${HOSTING.tr} tarafından barındırılmaktadır.`,
-          'İletişim sayfasındaki haritayı göstermeyi seçerseniz tarayıcınız Google’a bağlanır.',
+          'İletişim sayfasını açtığınızda, sayfadaki gömülü haritanın yüklenmesi için tarayıcınız Google’a bağlanır.',
           'Kanunen yetkili kamu kurum ve kuruluşlarına, mevzuatın gerektirdiği hâllerde aktarım yapılabilir.',
         ],
         'Bu hizmetlerin bir kısmının sunucuları yurt dışında bulunabilir. Bu durumda aktarım KVKK’nın 9. maddesinde öngörülen şartlar çerçevesinde gerçekleşir. Ayrıntılı bilgi: [WhatsApp gizlilik ilkesi](' +
@@ -291,7 +291,7 @@ export function cookiePolicy(locale: Locale, c: LegalContext): LegalSection[] {
               [
                 'Google Maps cookies',
                 'Third party · Google',
-                'Set by Google only if you press “Show the map” on the contact page; used for the map to work and for Google’s own purposes.',
+                'May be set by Google when the map on the contact page loads; used for the map to work and for Google’s own purposes.',
                 'As set by Google',
               ],
             ],
@@ -301,13 +301,14 @@ export function cookiePolicy(locale: Locale, c: LegalContext): LegalSection[] {
       {
         heading: 'What this site does not use',
         body: [
-          'There are no analytics, advertising or social media tracking cookies. Fonts are served from this site’s own server, so no request is made to Google Fonts. WhatsApp, email and map links connect to other services only when you click them.',
+          'There are no analytics, advertising or social media tracking cookies. Fonts are served from this site’s own server, so no request is made to Google Fonts. WhatsApp and email links connect to those services only when you click them.',
         ],
       },
       {
         heading: 'The map on the contact page',
         body: [
-          'The Google map is not loaded by default. In its place there is a “Show the map” button; until you press it, no connection is made to Google. Pressing it is your consent to the map being loaded. Your choice is not saved, so the map is loaded again only when you ask on each visit.',
+          'The contact page includes an embedded Google map. When the page loads, your browser connects to Google, which receives your IP address and may set cookies. The map is the only element of this site that involves third-party cookies; it does not appear on other pages.',
+          'If you prefer to avoid this, you can block third-party cookies in your browser settings. The address and the “Get directions” link on the contact page work without the embedded map.',
           `How Google uses cookies: [Google cookie policy](${GOOGLE_COOKIES}), [Google privacy policy](${GOOGLE_PRIVACY}).`,
         ],
       },
@@ -350,7 +351,7 @@ export function cookiePolicy(locale: Locale, c: LegalContext): LegalSection[] {
             [
               'Google Haritalar çerezleri',
               'Üçüncü taraf · Google',
-              'Yalnızca iletişim sayfasında “Haritayı göster” düğmesine bastığınızda Google tarafından bırakılır; haritanın çalışması ve Google’ın kendi amaçları için kullanılır.',
+              'İletişim sayfasındaki harita yüklendiğinde Google tarafından bırakılabilir; haritanın çalışması ve Google’ın kendi amaçları için kullanılır.',
               'Google’ın belirlediği süre',
             ],
           ],
@@ -360,13 +361,14 @@ export function cookiePolicy(locale: Locale, c: LegalContext): LegalSection[] {
     {
       heading: 'Kullanılmayanlar',
       body: [
-        'Sitede analitik, reklam veya sosyal medya takip çerezi bulunmaz. Yazı tipleri sitenin kendi sunucusundan yüklenir, Google Fonts’a bağlanılmaz. WhatsApp, e-posta ve harita bağlantıları yalnızca tıkladığınızda ilgili hizmete bağlanır.',
+        'Sitede analitik, reklam veya sosyal medya takip çerezi bulunmaz. Yazı tipleri sitenin kendi sunucusundan yüklenir, Google Fonts’a bağlanılmaz. WhatsApp ve e-posta bağlantıları yalnızca tıkladığınızda ilgili hizmete bağlanır.',
       ],
     },
     {
       heading: 'İletişim sayfasındaki harita',
       body: [
-        'Google haritası varsayılan olarak yüklenmez. Yerinde “Haritayı göster” düğmesi bulunur; bu düğmeye basmadığınız sürece Google’a hiçbir bağlantı kurulmaz. Düğmeye basmanız, haritanın yüklenmesine onay verdiğiniz anlamına gelir. Seçiminiz kaydedilmez; harita her ziyarette yalnızca siz istediğinizde yeniden yüklenir.',
+        'İletişim sayfasında gömülü bir Google haritası bulunur. Sayfa açıldığında tarayıcınız Google’a bağlanır; Google IP adresinizi alır ve çerez bırakabilir. Sitede üçüncü taraf çerezine yol açan tek öğe bu haritadır ve yalnızca iletişim sayfasında yer alır.',
+        'Bunu istemiyorsanız tarayıcınızın ayarlarından üçüncü taraf çerezlerini engelleyebilirsiniz. İletişim sayfasındaki adres ve “Yol tarifi al” bağlantısı harita olmadan da kullanılabilir.',
         `Google’ın çerez kullanımı hakkında: [Google çerez politikası](${GOOGLE_COOKIES}), [Google gizlilik politikası](${GOOGLE_PRIVACY}).`,
       ],
     },

@@ -155,11 +155,6 @@ const tr = {
     directOverline: 'Doğrudan iletişim',
     directTitle: 'Bana doğrudan ulaşın',
     showOnMap: 'Haritada gör',
-    mapConsent: {
-      show: 'Haritayı göster',
-      note: 'Harita Google tarafından sunulur. Gösterdiğinizde Google’a bağlanılır ve Google çerez kullanabilir.',
-      policy: 'Çerez politikası',
-    },
     stepsCta: 'Mesaj gönderin',
     form: {
       title: 'WhatsApp ile mesaj gönderin',
@@ -366,11 +361,6 @@ const en: Dictionary = {
     directOverline: 'Direct contact',
     directTitle: 'Reach me directly',
     showOnMap: 'View on map',
-    mapConsent: {
-      show: 'Show the map',
-      note: 'The map is provided by Google. Showing it connects to Google, which may set cookies.',
-      policy: 'Cookie policy',
-    },
     stepsCta: 'Send a message',
     form: {
       title: 'Send a message on WhatsApp',

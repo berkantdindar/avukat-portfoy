@@ -3,7 +3,6 @@ import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
 import { ContactForm } from '@/components/ContactForm'
-import { MapEmbed } from '@/components/MapEmbed'
 import { LadyJustice, Ornament } from '@/components/Ornaments'
 import { PageHero } from '@/components/PageHero'
 import { WhatsAppIcon } from '@/components/WhatsAppIcon'
@@ -186,11 +185,13 @@ export default async function ContactPage({ params }: Props) {
       {s.address && (
         <section id="konum" className={`map-band${embedUrl ? '' : ' map-band--no-map'}`}>
           {embedUrl && (
-            <MapEmbed
+            <iframe
+              className="map-band__map"
               src={embedUrl}
               title={t.contact.mapTitle}
-              policyHref={href('/cerez-politikasi')}
-              labels={t.contact.mapConsent}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
             />
           )}
           <div className="container map-band__inner">
