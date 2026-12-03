@@ -18,7 +18,7 @@ const currentTheme = (): Theme =>
 
 type Props = { labels: { toDark: string; toLight: string } }
 
-/** Sun / moon button that switches the theme and remembers the choice. */
+/** Sun / moon sliding switch that changes the theme and remembers the choice. */
 export function ThemeToggle({ labels }: Props) {
   const [theme, setTheme] = useState<Theme | null>(null)
 
@@ -56,10 +56,15 @@ export function ThemeToggle({ labels }: Props) {
   const label = isDark ? labels.toLight : labels.toDark
 
   return (
-    <button type="button" className="theme-toggle" onClick={toggle} aria-label={label} title={label}>
-      {/* CSS shows the right icon from html[data-theme], so it is correct before hydration */}
-      <Sun size={18} strokeWidth={1.6} aria-hidden="true" className="theme-toggle__sun" />
-      <Moon size={18} strokeWidth={1.6} aria-hidden="true" className="theme-toggle__moon" />
+    <button type="button" className="theme-switch" onClick={toggle} aria-label={label} title={label}>
+      {/* track icons; the knob slides over the active one. Position comes from html[data-theme]
+          in CSS, so it is right before hydration too */}
+      <Sun size={12} strokeWidth={1.8} aria-hidden="true" className="theme-switch__icon" />
+      <Moon size={12} strokeWidth={1.8} aria-hidden="true" className="theme-switch__icon" />
+      <span className="theme-switch__knob" aria-hidden="true">
+        <Sun size={12} strokeWidth={2} className="theme-switch__sun" />
+        <Moon size={12} strokeWidth={2} className="theme-switch__moon" />
+      </span>
     </button>
   )
 }

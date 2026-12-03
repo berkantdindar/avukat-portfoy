@@ -468,63 +468,103 @@ p {
 .topbar__tools {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 10px;
   padding-left: 18px;
 }
-.theme-toggle {
-  display: inline-grid;
-  place-items: center;
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid var(--rule-dark);
-  border-radius: 50%;
-  background: none;
-  color: var(--gold-light);
+/* theme switch: pill track with sun and moon, a gold knob slides over the active one */
+.theme-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 50px;
+  height: 26px;
+  padding: 0 7px;
+  border: 1px solid rgba(212, 185, 132, 0.32);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.45);
   cursor: pointer;
-  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+  transition: border-color 0.3s, background-color 0.3s;
 }
-.theme-toggle:hover {
+.theme-switch:hover {
   border-color: var(--gold);
-  background: var(--gold);
+  background: rgba(212, 185, 132, 0.08);
+}
+.theme-switch__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--gold-light), var(--gold));
   color: var(--navy-950);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
+  transition: translate 0.35s var(--ease);
 }
-.theme-toggle svg {
-  width: 14px;
-  height: 14px;
+.theme-switch__knob svg {
+  grid-area: 1 / 1;
+  transition: opacity 0.25s, rotate 0.35s var(--ease);
 }
-/* light theme offers the moon, dark theme offers the sun */
-.theme-toggle__sun,
-:root[data-theme='dark'] .theme-toggle__moon {
-  display: none;
+.theme-switch__moon {
+  opacity: 0;
+  rotate: -90deg;
 }
-:root[data-theme='dark'] .theme-toggle__sun {
-  display: block;
+:root[data-theme='dark'] .theme-switch__knob {
+  translate: 24px 0;
 }
-/* language switcher: same 28px pill size as the theme toggle */
+:root[data-theme='dark'] .theme-switch__sun {
+  opacity: 0;
+  rotate: 90deg;
+}
+:root[data-theme='dark'] .theme-switch__moon {
+  opacity: 1;
+  rotate: 0deg;
+}
+@media (prefers-reduced-motion: reduce) {
+  .theme-switch__knob,
+  .theme-switch__knob svg {
+    transition: none;
+  }
+}
+
+/* language: TR | EN segmented pill, current language filled in gold */
 .lang-switch {
   display: inline-flex;
+  align-items: center;
+  height: 26px;
+  padding: 2px;
+  border: 1px solid rgba(212, 185, 132, 0.32);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, 0.04);
 }
-.lang-switch__link {
+.lang-switch__item {
   display: inline-grid;
   place-items: center;
-  min-width: 28px;
-  height: 28px;
+  min-width: 30px;
+  height: 20px;
   padding: 0 8px;
-  border: 1px solid var(--rule-dark);
-  border-radius: 14px;
-  color: var(--gold-light);
+  border-radius: 10px;
   font-size: 10.5px;
   font-weight: 600;
   letter-spacing: 0.12em;
   line-height: 1;
-  transition: border-color 0.3s, background-color 0.3s, color 0.3s;
+  color: rgba(255, 255, 255, 0.55);
+  transition: color 0.3s, background-color 0.3s;
 }
-.lang-switch__link:hover {
-  border-color: var(--gold);
-  background: var(--gold);
+a.lang-switch__item:hover {
+  color: var(--gold-light);
+  background: rgba(212, 185, 132, 0.1);
+}
+.lang-switch__item[aria-current] {
+  background: linear-gradient(145deg, var(--gold-light), var(--gold));
   color: var(--navy-950);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
 }
+
 a.topbar__item:hover {
   color: var(--gold-light);
 }
