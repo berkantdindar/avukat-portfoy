@@ -1,10 +1,11 @@
-import { CalendarCheck, Mail, Phone } from 'lucide-react'
+import { ArrowRight, CalendarCheck, Mail, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound, permanentRedirect } from 'next/navigation'
 
 import { FaqJsonLd, FaqList } from '@/components/FaqList'
 import { PageHero } from '@/components/PageHero'
+import { practiceAreaIcon } from '@/components/practiceAreaIcons'
 import { RichText } from '@/components/RichText'
 import { alternates, getT, href, resolveLocale } from '@/i18n/server'
 import {
@@ -22,6 +23,8 @@ export const revalidate = 3600
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
 const pathFor = (slug: string) => `/calisma-alanlari/${slug}`
+/** Questions shown on an area page; the rest are on the FAQ page. */
+const AREA_FAQ_LIMIT = 3
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await resolveLocale(params)
@@ -49,7 +52,7 @@ export default async function PracticeAreaPage({ params }: Props) {
   }
 
   const [faqs, areas, settings] = await Promise.all([
-    getFaqs({ practiceAreaId: area.id }),
+    getFaqs({ practiceAreaId: area.id, limit: AREA_FAQ_LIMIT }),
     getPracticeAreas(),
     getSiteSettings(),
   ])
@@ -66,7 +69,9 @@ export default async function PracticeAreaPage({ params }: Props) {
       <section className="section">
         <div className="container with-aside">
           <div>
-            {area.content ? <RichText data={area.content} /> : <p className="empty">{t.areas.contentSoon}</p>}
+            <div className="area-content">
+              {area.content ? <RichText data={area.content} /> : <p className="empty">{t.areas.contentSoon}</p>}
+            </div>
 
             {faqs.length > 0 && (
               <div style={{ marginTop: 72 }}>
@@ -76,7 +81,32 @@ export default async function PracticeAreaPage({ params }: Props) {
                 </h2>
                 <FaqList faqs={faqs} />
                 <FaqJsonLd faqs={faqs} />
+                <Link href={`${href('/sss')}#${area.slug}`} className="text-link area-faq__more">
+                  {t.areas.faqMore} <ArrowRight size={15} aria-hidden="true" />
+                </Link>
               </div>
+            )}
+
+            {areas.length > 1 && (
+              <nav className="area-links" aria-label={t.areas.otherAreas}>
+                <span className="overline">{t.areas.otherAreas}</span>
+                <ul>
+                  {areas
+                    .filter((a) => a.id !== area.id)
+                    .map((a) => {
+                      const Icon = practiceAreaIcon(a.icon)
+                      return (
+                        <li key={a.id}>
+                          <Link href={href(pathFor(a.slug!))}>
+                            <Icon size={18} strokeWidth={1.5} aria-hidden="true" />
+                            <span>{a.title}</span>
+                            <ArrowRight className="area-links__arrow" size={14} aria-hidden="true" />
+                          </Link>
+                        </li>
+                      )
+                    })}
+                </ul>
+              </nav>
             )}
           </div>
 
@@ -104,21 +134,6 @@ export default async function PracticeAreaPage({ params }: Props) {
                 <CalendarCheck size={16} aria-hidden="true" /> {t.common.appointment}
               </Link>
             </div>
-
-            {areas.length > 1 && (
-              <nav className="aside-nav" aria-label={t.areas.title}>
-                <h4>{t.areas.title}</h4>
-                <ul>
-                  {areas.map((a) => (
-                    <li key={a.id}>
-                      <Link href={href(pathFor(a.slug!))} aria-current={a.id === area.id ? 'page' : undefined}>
-                        {a.title}
-                      </Link>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
-            )}
           </aside>
         </div>
       </section>

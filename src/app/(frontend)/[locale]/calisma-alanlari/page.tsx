@@ -36,12 +36,19 @@ export default async function PracticeAreasPage({ params }: Props) {
       />
       <section className="section section--paper">
         <div className="container">
-          {areas.length > 0 ? <PracticeAreaGrid areas={areas} /> : <p className="empty">{t.areas.empty}</p>}
-        </div>
-      </section>
-      <section className="section section--paper section--flush-top">
-        <div className="container">
-          <AppointmentStrip settings={settings} />
+          {areas.length > 0 ? (
+            <PracticeAreaGrid areas={areas}>
+              <AppointmentStrip
+                settings={settings}
+                title={t.areas.ctaTitle}
+                text={t.areas.ctaText}
+                // in the three-column layout the tile fills whatever the last row leaves free
+                className={`areas__cta areas__cta--after-${areas.length % 3}`}
+              />
+            </PracticeAreaGrid>
+          ) : (
+            <p className="empty">{t.areas.empty}</p>
+          )}
         </div>
       </section>
       <ContactBand settings={settings} />

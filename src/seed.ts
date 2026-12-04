@@ -8,6 +8,8 @@ import path from 'path'
 import { getPayload } from 'payload'
 
 import { APPROACH } from './content/approach'
+import { AREA_FAQS } from './content/areaFaqs'
+import { SELF_REPRESENTATION_FAQ } from './content/faqs'
 import { doc, h, p, ul } from './content/lexical'
 import { PRACTICE_AREAS, PRACTICE_AREAS_EN } from './content/practiceAreas'
 import { PROFILE } from './content/profile'
@@ -30,6 +32,7 @@ const faqs = [
     answer: 'İlk görüşmede durumunuz dinlenir, gerekli belgeler değerlendirilir ve izlenecek hukuki yol hakkında bilgi verilir. Görüşme ofiste veya çevrim içi yapılabilir.',
     area: null,
   },
+  ...SELF_REPRESENTATION_FAQ,
   {
     question: 'Görüşmeye hangi belgelerle gelmeliyim?',
     questionEn: 'Which documents should I bring?',
@@ -56,8 +59,9 @@ const faqs = [
     questionEn: 'What happens if a tenant does not pay the rent?',
     answerEn: 'If rent is not paid, remedies such as a formal notice, enforcement proceedings and an eviction case are available. Which one is appropriate depends on the terms of the lease.',
     answer: 'Kira bedelinin ödenmemesi halinde ihtarname, icra takibi ve tahliye davası gibi yollara başvurulabilir. Hangi yolun uygun olduğu sözleşmenin içeriğine göre belirlenir.',
-    area: 'Kira ve Gayrimenkul Hukuku',
+    area: 'Gayrimenkul Hukuku',
   },
+  ...AREA_FAQS,
 ]
 
 const categories = [
@@ -123,7 +127,7 @@ for (const collection of ['faqs', 'posts', 'press', 'practice-areas', 'categorie
 
 // every record is created in Turkish, then its English translation is added (locale: 'en')
 const areaIds = new Map<string, number>()
-for (const [i, area] of PRACTICE_AREAS.entries()) {
+for (const [i, { formerSlugs: _formerSlugs, ...area }] of PRACTICE_AREAS.entries()) {
   const created = await payload.create({ collection: 'practice-areas', data: { ...area, slug: toSlug(area.title), order: i } })
   const en = PRACTICE_AREAS_EN[i]
   await payload.update({ collection: 'practice-areas', id: created.id, locale: 'en', data: { ...en, slug: toSlug(en.title) } })
@@ -135,7 +139,7 @@ for (const [i, faq] of faqs.entries()) {
     collection: 'faqs',
     data: {
       question: faq.question,
-      answer: doc(p(faq.answer)),
+      answer: doc(...[faq.answer].flat().map(p)),
       practiceArea: faq.area ? areaIds.get(faq.area) : undefined,
       order: i,
     },
@@ -144,7 +148,7 @@ for (const [i, faq] of faqs.entries()) {
     collection: 'faqs',
     id: created.id,
     locale: 'en',
-    data: { question: faq.questionEn, answer: doc(p(faq.answerEn)) },
+    data: { question: faq.questionEn, answer: doc(...[faq.answerEn].flat().map(p)) },
   })
 }
 
@@ -222,7 +226,7 @@ await payload.updateGlobal({
   slug: 'site-settings',
   data: {
     photo: portrait.id,
-    // NOTE: bar, registration no, career and texts below are placeholders — replace them in the panel
+    // NOTE: registration no and contact details below are placeholders — replace them in the panel
     firstName: 'Berkay Dinçer',
     lastName: 'Şenyol',
     bar: 'Bursa Barosu',
@@ -230,12 +234,6 @@ await payload.updateGlobal({
     city: 'Bursa',
     ...PROFILE.tr,
     ...APPROACH.tr,
-    career: [
-      { year: '2016', description: 'Hukuk Fakültesi, lisans' },
-      { year: '2017', description: 'Avukatlık stajı' },
-      { year: '2018', description: 'Baro levhasına kayıt' },
-      { year: '2020', description: 'Serbest avukatlık' },
-    ],
     phone: '+90 212 000 00 00',
     email: 'iletisim@example.com',
     whatsapp: '90 532 000 00 00', // placeholder
@@ -258,7 +256,6 @@ await payload.updateGlobal({
 
 // English translations of the settings; array rows are matched by id
 const saved = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
-const CAREER_EN = ['Faculty of Law, LL.B.', 'Legal internship', 'Admitted to the bar', 'Independent practice']
 await payload.updateGlobal({
   slug: 'site-settings',
   locale: 'en',
@@ -270,11 +267,11 @@ await payload.updateGlobal({
     approachTitle: APPROACH.en.approachTitle,
     statement: APPROACH.en.statement,
     principles: (saved.principles ?? []).map((row, i) => ({ ...row, ...APPROACH.en.principles[i] })),
-    career: (saved.career ?? []).map((row, i) => ({ ...row, description: CAREER_EN[i] ?? row.description })),
+    career: (saved.career ?? []).map((row, i) => ({ ...row, description: PROFILE.en.career[i]?.description ?? row.description })),
     whatsappMessage: 'Hello, I would like to book an appointment.',
     workingHours: 'Weekdays 09:00 – 18:00',
   },
 })
 
-console.log('Seed complete: 6 practice areas, 5 FAQs, 3 categories, 4 posts (1 draft), 3 press items, site settings.')
+console.log('Seed complete: 16 practice areas, 51 FAQs, 3 categories, 4 posts (1 draft), 3 press items, site settings.')
 process.exit(0)

@@ -1,5 +1,6 @@
 /**
- * Hero, short bio and "Hakkımda" page text per language, written in the first person.
+ * Hero, short bio, "Hakkımda" page text and career rows per language, written in the first person.
+ * Biography follows the office website draft (Dec 2026).
  * (The "Çalışma anlayışı" section in approach.ts stays impersonal.)
  * Used by the seed and by scripts/update-content.ts so both stay in step.
  */
@@ -7,7 +8,13 @@ import type { Locale } from '../i18n/config'
 
 import { doc, h, p, ul } from './lexical'
 
-type Profile = { heroText: string; aboutShort: string; about: ReturnType<typeof doc> }
+type CareerRow = { year: string; description: string }
+type Profile = { heroText: string; aboutShort: string; about: ReturnType<typeof doc>; career: CareerRow[] }
+
+/** Career years are shared between languages; only the descriptions are translated. */
+const CAREER_YEARS = ['2015 – 2019', '2020 – 2021', '2021 – 2022', '2021 –']
+const career = (descriptions: string[]): CareerRow[] =>
+  CAREER_YEARS.map((year, i) => ({ year, description: descriptions[i] }))
 
 export const PROFILE: Record<Locale, Profile> = {
   tr: {
@@ -18,10 +25,13 @@ export const PROFILE: Record<Locale, Profile> = {
     about: doc(
       h('h2', 'Karmaşık hukuki süreçlerde analitik strateji ve şeffaf temsil'),
       p(
-        'Hukuki sorunlar yalnızca kanun maddelerinden ibaret değildir; kişilerin ve kurumların geleceğini, emeğini ve huzurunu doğrudan etkileyen süreçlerdir. Bursa’da sürdürdüğüm avukatlık ve hukuki danışmanlık çalışmalarımı analitik düşünme, güncel içtihat takibi ve şeffaf iletişim ilkeleri üzerine kuruyorum.',
+        '1997 yılında Bursa’nın Nilüfer ilçesinde doğdum. İlk ve orta öğrenimimi Bursa ve Muğla’da tamamladıktan sonra 2015–2019 yılları arasında Yalova Üniversitesi Hukuk Fakültesi’nde okudum. Yasal avukatlık stajımı 2020–2021 yıllarında Meysun Güler Avukatlık Ortaklığı bünyesinde yaptım.',
       ),
       p(
-        'Her uyuşmazlığın kendine özgü dinamikleri olduğu bilinciyle, standart yaklaşımlar yerine dosyaya özgü stratejiler geliştiriyorum. Karmaşık görünen hukuki süreçleri müvekkillerim için anlaşılır, öngörülebilir ve yönetilebilir hâle getirmek temel önceliğim. Dava öncesi risk analizinden arabuluculuk görüşmelerine, yargılama aşamasından kararın icrasına kadar her adımda titiz bir evrak ve süreç takibi yürütüyorum.',
+        'Mart 2021’den bu yana Bursa Barosu’na kayıtlı olarak avukatlık yapıyorum. 2021–2022 yıllarında vatani görevimi Turhal, Erbaa (Tokat) ve Yıldızeli (Sivas) ilçelerinde garnizon komutanı olarak, hukuk subayı sıfatıyla yerine getirdim. İyi düzeyde İngilizce biliyorum.',
+      ),
+      p(
+        'Çalışmalarımı analitik düşünme, güncel içtihat takibi ve şeffaf iletişim ilkeleri üzerine kuruyorum. Her uyuşmazlığın kendine özgü dinamikleri olduğu bilinciyle, standart yaklaşımlar yerine dosyaya özgü stratejiler geliştiriyorum. Karmaşık görünen hukuki süreçleri müvekkillerim için anlaşılır, öngörülebilir ve yönetilebilir hâle getirmek temel önceliğim. Dava öncesi risk analizinden arabuluculuk görüşmelerine, yargılama aşamasından kararın icrasına kadar her adımda titiz bir evrak ve süreç takibi yürütüyorum.',
       ),
       h('h3', 'Çalışma ilkelerim'),
       ul([
@@ -31,9 +41,15 @@ export const PROFILE: Record<Locale, Profile> = {
         ['Mesleki titizlik: ', 'Her dosyaya aynı özen ve sorumlulukla yaklaşmak; evrak ve UYAP takibini eksiksiz yürütmek.'],
       ]),
       p(
-        'İş hukuku, aile hukuku, gayrimenkul ve kira hukuku, icra hukuku ile ticari uyuşmazlıklar başta olmak üzere bireysel müvekkillerime ve kurumsal yapılara önleyici hukuki danışmanlık ve dava takibi hizmeti sunuyorum.',
+        'Gayrimenkul, iş, aile, miras, ceza ve ticaret hukuku başta olmak üzere bireysel müvekkillerime ve kurumsal yapılara önleyici hukuki danışmanlık ve dava takibi hizmeti sunuyorum.',
       ),
     ),
+    career: career([
+      'Yalova Üniversitesi Hukuk Fakültesi',
+      'Avukatlık stajı, Meysun Güler Avukatlık Ortaklığı',
+      'Vatani görev: hukuk subayı ve garnizon komutanı (Tokat, Sivas)',
+      'Bursa Barosu’na kayıtlı avukat',
+    ]),
   },
   en: {
     heroText:
@@ -43,10 +59,13 @@ export const PROFILE: Record<Locale, Profile> = {
     about: doc(
       h('h2', 'Analytical strategy and transparent representation in complex legal matters'),
       p(
-        'Legal problems are never just articles of law; they shape the future, the work and the peace of mind of the people and organisations involved. I base my legal practice in Bursa on analytical thinking, close attention to current case law and transparent communication.',
+        'I was born in 1997 in Nilüfer, Bursa. After completing my primary and secondary education in Bursa and Muğla, I studied at Yalova University Faculty of Law between 2015 and 2019. I completed my mandatory legal internship at Meysun Güler Law Partnership in 2020–2021.',
       ),
       p(
-        'Knowing that every dispute has its own dynamics, I develop strategies specific to each case rather than relying on standard templates. My first priority is to make proceedings that seem complex clear, predictable and manageable for my clients. From pre-litigation risk analysis to mediation, and from trial to enforcement of the judgment, I keep careful track of every document and every step.',
+        'I have been a member of the Bursa Bar Association since March 2021. In 2021–2022 I completed my military service as a legal officer and garrison commander in Turhal and Erbaa (Tokat) and Yıldızeli (Sivas). I speak English at a good level.',
+      ),
+      p(
+        'I base my practice on analytical thinking, close attention to current case law and transparent communication. Knowing that every dispute has its own dynamics, I develop strategies specific to each case rather than relying on standard templates. My first priority is to make proceedings that seem complex clear, predictable and manageable for my clients. From pre-litigation risk analysis to mediation, and from trial to enforcement of the judgment, I keep careful track of every document and every step.',
       ),
       h('h3', 'My working principles'),
       ul([
@@ -56,8 +75,14 @@ export const PROFILE: Record<Locale, Profile> = {
         ['Professional diligence: ', 'Treating every case with the same care and responsibility, and tracking documents and court filings thoroughly.'],
       ]),
       p(
-        'I advise individual clients and businesses, with a focus on employment law, family law, real estate and tenancy law, enforcement law and commercial disputes, providing preventive legal advice and representation in court.',
+        'I advise individual clients and businesses, with a focus on real estate, employment, family, inheritance, criminal and commercial law, providing preventive legal advice and representation in court.',
       ),
     ),
+    career: career([
+      'Yalova University Faculty of Law',
+      'Legal internship, Meysun Güler Law Partnership',
+      'Military service: legal officer and garrison commander (Tokat, Sivas)',
+      'Member of the Bursa Bar Association',
+    ]),
   },
 }

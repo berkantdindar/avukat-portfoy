@@ -1,5 +1,7 @@
 import {
   Briefcase,
+  Building,
+  Building2,
   Car,
   Coins,
   FileText,
@@ -8,11 +10,14 @@ import {
   Handshake,
   HeartHandshake,
   House,
+  IdCard,
   Landmark,
+  MessagesSquare,
   Scale,
   ScrollText,
   ShieldCheck,
   Stethoscope,
+  Umbrella,
   Users,
   type LucideIcon,
 } from 'lucide-react'
@@ -21,14 +26,18 @@ import {
 export const PRACTICE_AREA_ICONS: Record<string, { label: string; Icon: LucideIcon }> = {
   scale: { label: 'Terazi (genel)', Icon: Scale },
   family: { label: 'Aile', Icon: Users },
-  heart: { label: 'Kalp / el sıkışma', Icon: HeartHandshake },
+  heart: { label: 'Kalp / el sıkışma (sosyal güvenlik)', Icon: HeartHandshake },
   briefcase: { label: 'Çanta (iş)', Icon: Briefcase },
   gavel: { label: 'Tokmak (ceza)', Icon: Gavel },
   house: { label: 'Ev (kira, gayrimenkul)', Icon: House },
-  landmark: { label: 'Bina (ticaret, idare)', Icon: Landmark },
+  landmark: { label: 'Kamu binası (idare)', Icon: Landmark },
+  company: { label: 'Şirket binası (ticaret)', Icon: Building2 },
+  apartment: { label: 'Apartman (kat mülkiyeti)', Icon: Building },
   scroll: { label: 'Belge rulosu (miras)', Icon: ScrollText },
   handshake: { label: 'El sıkışma (sözleşme)', Icon: Handshake },
-  shield: { label: 'Kalkan (tüketici, sigorta)', Icon: ShieldCheck },
+  shield: { label: 'Kalkan (tüketici)', Icon: ShieldCheck },
+  umbrella: { label: 'Şemsiye (sigorta)', Icon: Umbrella },
+  person: { label: 'Kimlik kartı (kişiler hukuku)', Icon: IdCard },
   file: { label: 'Dosya (icra, idari işlemler)', Icon: FileText },
   coins: { label: 'Para (alacak, vergi)', Icon: Coins },
   car: { label: 'Araç (trafik kazası)', Icon: Car },
@@ -38,3 +47,7 @@ export const PRACTICE_AREA_ICONS: Record<string, { label: string; Icon: LucideIc
 
 export const practiceAreaIcon = (key?: string | null): LucideIcon =>
   (key && PRACTICE_AREA_ICONS[key]?.Icon) || Scale
+
+/** Icon of an FAQ group: the practice area's icon, or a speech bubble for general questions. */
+export const faqGroupIcon = (key?: string | null): LucideIcon =>
+  key === 'general' ? MessagesSquare : practiceAreaIcon(key)

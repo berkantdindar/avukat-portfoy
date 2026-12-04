@@ -11,15 +11,16 @@ type Props = {
   settings: SiteSetting
   title?: string
   text?: string
+  className?: string
 }
 
 /** Compact navy appointment call-to-action, reused across pages. */
-export function AppointmentStrip({ settings, title, text }: Props) {
+export function AppointmentStrip({ settings, title, text, className }: Props) {
   const t = getT()
   title ??= t.appointmentStrip.title
   text ??= t.appointmentStrip.text
   return (
-    <aside className="appt">
+    <aside className={className ? `appt ${className}` : 'appt'}>
       <LadyJustice className="appt__watermark" />
       <span className="appt__icon" aria-hidden="true">
         <CalendarCheck size={30} strokeWidth={1.4} />

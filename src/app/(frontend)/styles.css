@@ -1082,6 +1082,83 @@ a.topbar__item:hover {
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr));
   gap: clamp(14px, 2.2vh, 24px);
 }
+/* home page: the areas without a card, as a line of links under the grid */
+/* the link line takes the place of some bottom padding so the section still fits one screen */
+.section:has(> .container > .areas-more) {
+  padding-bottom: calc(var(--section) - 14px);
+}
+.areas-more ul {
+  list-style: none;
+  margin: clamp(16px, 2.6vh, 24px) 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px 0;
+}
+.areas-more li {
+  display: flex;
+  align-items: center;
+}
+.areas-more li + li::before {
+  content: '';
+  width: 5px;
+  height: 5px;
+  margin: 0 13px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+}
+.areas-more li a {
+  font-family: var(--font-display), serif;
+  font-size: 16.5px;
+  font-weight: 600;
+  color: var(--muted);
+  transition: color 0.3s;
+}
+.areas-more li a:hover {
+  color: var(--heading);
+}
+.areas-more .areas-more__all::before {
+  display: none;
+}
+.areas-more .areas-more__all {
+  margin-left: 26px;
+}
+.areas-more .areas-more__all a {
+  font-family: inherit;
+  font-size: 12px;
+  color: var(--gold-deep);
+}
+
+/* appointment tile closing the practice-areas grid: full row, or two cells beside the last card */
+.areas .areas__cta {
+  grid-column: 1 / -1;
+  gap: 18px 28px;
+  padding: 28px 40px;
+}
+.areas__cta .appt__icon {
+  width: 60px;
+  height: 60px;
+}
+.areas__cta h3 {
+  font-size: clamp(22px, 2vw, 26px);
+}
+.areas__cta .appt__text {
+  flex-basis: 220px;
+}
+/* buttons stacked so the tile stays as short as the cards beside it */
+.areas__cta .appt__actions {
+  flex-direction: column;
+  gap: 8px;
+}
+@media (min-width: 1140px) {
+  .areas .areas__cta--after-1 {
+    grid-column: span 2;
+  }
+  .areas .areas__cta--after-2 {
+    grid-column: span 1;
+  }
+}
 
 /*
  * Practice-area card: certificate-like double frame, navy medallion on the left,
@@ -2100,12 +2177,513 @@ a.topbar__item:hover {
   font-size: 15.5px;
   color: var(--muted);
 }
-.faq-group + .faq-group {
-  margin-top: 64px;
+/* --------------------------------------------------------------------------
+   FAQ page: a simple finder (search + topic chips), a slim bar that follows
+   the reader with the current topic, and one "chapter" per topic whose heading
+   stays pinned beside its questions
+   -------------------------------------------------------------------------- */
+
+.faq-section {
+  --faq-bar-h: 54px;
+  --chapter-pad: clamp(44px, 7vh, 64px);
 }
-.faq-group h2 {
-  margin-bottom: 18px;
-  font-size: 32px;
+.faq-chapter[hidden],
+.faq-empty[hidden],
+.faq__item[hidden] {
+  display: none;
+}
+
+/* finder: one search box, topics as chips underneath */
+.faq-finder {
+  max-width: 1120px;
+  margin: 0 auto;
+  text-align: center;
+}
+.faq-finder__title {
+  font-size: clamp(26px, 2.4vw, 32px);
+}
+.faq-finder__lead {
+  margin-top: 6px;
+  font-size: 15.5px;
+  color: var(--muted);
+}
+.faq-search {
+  position: relative;
+  max-width: 640px;
+  margin: 22px auto 0;
+}
+.faq-search input {
+  width: 100%;
+  height: 58px;
+  padding: 0 52px 0 54px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 0 12px 30px -20px rgba(7, 17, 31, 0.4);
+  color: var(--heading);
+  font: inherit;
+  font-size: 16px;
+  outline: none;
+  transition:
+    border-color 0.3s,
+    box-shadow 0.3s;
+  -webkit-appearance: none;
+  appearance: none;
+}
+.faq-search input::placeholder {
+  color: var(--muted);
+  opacity: 0.75;
+}
+.faq-search input::-webkit-search-cancel-button {
+  display: none;
+}
+.faq-search input:focus {
+  border-color: var(--gold);
+  box-shadow: 0 0 0 4px rgba(184, 149, 90, 0.15);
+}
+.faq-search__icon {
+  position: absolute;
+  left: 21px;
+  top: 29px;
+  transform: translateY(-50%);
+  color: var(--gold);
+  pointer-events: none;
+}
+.faq-search__clear {
+  position: absolute;
+  right: 15px;
+  top: 29px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition:
+    color 0.3s,
+    border-color 0.3s;
+}
+.faq-search__clear:hover {
+  border-color: var(--gold);
+  color: var(--heading);
+}
+.faq-search__status {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 4px 16px;
+  margin-top: 12px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.faq-search__status span {
+  color: var(--heading);
+}
+.faq-search__status button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+  cursor: pointer;
+}
+.faq-search__status button:hover {
+  color: var(--heading);
+}
+.faq-topics {
+  margin-top: 30px;
+}
+.faq-topics__label {
+  display: block;
+  margin-bottom: 14px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-deep);
+}
+.faq-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.faq-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 17px 9px 13px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--heading);
+  white-space: nowrap;
+  transition:
+    border-color 0.3s,
+    background-color 0.3s,
+    opacity 0.3s;
+}
+.faq-chip svg {
+  flex: none;
+  color: var(--gold);
+}
+.faq-chip:hover,
+.faq-chip:focus-visible {
+  border-color: var(--gold);
+  background-color: rgba(184, 149, 90, 0.1);
+}
+.faq-chip[aria-disabled='true'] {
+  opacity: 0.35;
+  pointer-events: none;
+}
+
+/* bar under the header while reading: current topic, active search, back to the guide */
+.faq-bar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: var(--header-h);
+  z-index: 45;
+  background: rgba(11, 26, 46, 0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rule-dark);
+  box-shadow: 0 14px 30px -20px rgba(7, 17, 31, 0.7);
+  color: var(--on-dark-muted);
+  transform: translateY(-100%);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    transform 0.5s var(--ease),
+    opacity 0.3s,
+    visibility 0s linear 0.5s;
+}
+.faq-bar[data-visible='true'] {
+  transform: none;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.faq-bar__inner {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  height: var(--faq-bar-h);
+}
+.faq-bar__icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  color: var(--gold-light);
+}
+.faq-bar__label {
+  flex: none;
+  padding-right: 14px;
+  border-right: 1px solid var(--rule-dark);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+}
+.faq-bar__title {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-family: var(--font-display), serif;
+  font-size: 19px;
+  font-weight: 600;
+  color: #fff;
+  animation: faq-bar-title 0.5s var(--ease);
+}
+@keyframes faq-bar-title {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.faq-bar__query {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  padding: 5px 12px;
+  border: 1px solid rgba(212, 185, 132, 0.4);
+  border-radius: 999px;
+  background: rgba(212, 185, 132, 0.08);
+  color: #fff;
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.3s;
+}
+.faq-bar__query:hover {
+  border-color: var(--gold-light);
+}
+.faq-bar__all {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  transition: color 0.3s;
+}
+.faq-bar__query + .faq-bar__all {
+  margin-left: 20px;
+}
+.faq-bar__all:hover {
+  color: #fff;
+}
+.faq-bar__progress {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+/* chapters, separated by a gold rule with a diamond at its start */
+.faq-chapters {
+  margin-top: clamp(40px, 6vh, 64px);
+}
+.faq-chapter {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(250px, 330px) minmax(0, 1fr);
+  gap: 28px clamp(36px, 5.5vw, 88px);
+  padding: var(--chapter-pad) 0;
+  /* the page already keeps the header clear (scroll-padding); keep the bar clear too */
+  scroll-margin-top: calc(var(--faq-bar-h) + 8px - var(--chapter-pad));
+}
+.faq-chapter::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), rgba(184, 149, 90, 0.8) 50%, rgba(184, 149, 90, 0.4));
+}
+/* the rule above already separates; the question list's own top line steps back */
+.faq-chapter .faq {
+  border-top-color: var(--border-strong);
+}
+.faq-chapter::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -5px;
+  width: 11px;
+  height: 11px;
+  border: 1px solid var(--gold);
+  background: var(--bg);
+  box-shadow: inset 0 0 0 2px var(--bg), inset 0 0 0 6px var(--gold);
+  transform: rotate(45deg);
+}
+.faq-chapter__head {
+  position: sticky;
+  top: calc(var(--header-h) + var(--faq-bar-h) + 32px);
+  align-self: start;
+}
+.faq-medallion {
+  position: relative;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  margin: 8px 8px 22px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  background: radial-gradient(circle at 30% 25%, rgba(29, 58, 95, 0.95), var(--navy-900) 70%);
+  box-shadow: 0 14px 30px -12px rgba(7, 17, 31, 0.45);
+  color: var(--gold-light);
+}
+.faq-medallion::after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  border: 1px dashed rgba(184, 149, 90, 0.55);
+  border-radius: 50%;
+}
+.faq-chapter h2 {
+  font-size: clamp(28px, 2.6vw, 38px);
+  line-height: 1.12;
+}
+.faq-chapter__text p {
+  margin-top: 12px;
+  max-width: 34ch;
+  font-size: 15px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.faq-chapter__text .text-link {
+  margin-top: 18px;
+}
+
+/* questions: gold rail and soft wash on the open one */
+.faq-chapter .faq__item {
+  position: relative;
+  transition: background-color 0.4s;
+}
+.faq-chapter .faq__item::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: -1px;
+  bottom: -1px;
+  width: 2px;
+  background: linear-gradient(var(--gold-light), var(--gold-deep));
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 0.45s var(--ease);
+}
+.faq-chapter .faq__item summary {
+  padding: 24px 8px 24px 28px;
+  font-size: 21px;
+}
+.faq-chapter .faq__answer {
+  padding: 0 64px 28px 28px;
+}
+.faq-chapter .faq__item[open] {
+  background: linear-gradient(90deg, rgba(184, 149, 90, 0.09), transparent 75%);
+}
+.faq-chapter .faq__item[open]::before {
+  transform: scaleY(1);
+}
+.faq-chapter .faq__item[open] summary {
+  color: var(--gold-deep);
+}
+.faq-chapter mark {
+  padding: 0 1px;
+  background: rgba(212, 185, 132, 0.32);
+  box-shadow: inset 0 -1px 0 var(--gold);
+  color: inherit;
+}
+
+/* nothing found */
+.faq-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(40px, 7vh, 64px) 24px;
+  border: 1px solid var(--border);
+  background:
+    radial-gradient(ellipse 60% 80% at 50% 0%, rgba(212, 185, 132, 0.1), transparent 70%),
+    var(--surface);
+  text-align: center;
+}
+.faq-empty h2 {
+  font-size: clamp(26px, 2.4vw, 32px);
+}
+.faq-empty p {
+  max-width: 54ch;
+  margin-top: 10px;
+  color: var(--muted);
+}
+.faq-empty__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+@media (max-width: 1000px) {
+  .faq-chapter {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .faq-chapter__head {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 22px;
+  }
+  .faq-chapter__head .faq-medallion {
+    margin: 8px;
+  }
+  .faq-chapter__text p {
+    max-width: none;
+  }
+}
+@media (max-width: 640px) {
+  .faq-search input {
+    padding: 0 44px 0 46px;
+    font-size: 15px;
+  }
+  .faq-search__icon {
+    left: 16px;
+  }
+  /* topics: one swipeable row instead of many wrapped lines */
+  .faq-chips {
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    margin: 0 calc(-1 * var(--gutter));
+    padding: 2px var(--gutter) 10px;
+    scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 85%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 var(--gutter), #000 85%, transparent);
+  }
+  .faq-chips::-webkit-scrollbar {
+    display: none;
+  }
+  .faq-bar__label {
+    display: none;
+  }
+  .faq-bar__title {
+    font-size: 16px;
+  }
+  .faq-bar__all span,
+  .faq-bar__query {
+    display: none;
+  }
+  .faq-chapter__head {
+    align-items: flex-start;
+    gap: 18px;
+  }
+  .faq-medallion {
+    width: 54px;
+    height: 54px;
+  }
+  .faq-chapter .faq__item summary {
+    padding-left: 18px;
+    font-size: 19px;
+  }
+  .faq-chapter .faq__answer {
+    padding: 0 18px 22px;
+  }
 }
 
 /* --------------------------------------------------------------------------
@@ -2750,52 +3328,70 @@ a.cta__item:hover {
   width: 100%;
   margin-top: 26px;
 }
-.aside-nav {
-  border: 1px solid var(--border);
+/* practice-area detail: services in two balanced columns */
+@media (min-width: 900px) {
+  .area-content .prose ul {
+    columns: 2;
+    column-gap: 40px;
+  }
+  .area-content .prose li {
+    break-inside: avoid;
+    margin: 0;
+    padding-bottom: 0.45em;
+  }
 }
-.aside-nav h4 {
-  padding: 18px 26px;
-  border-bottom: 1px solid var(--border);
-  background: var(--surface-alt);
-  font-family: var(--font-sans), sans-serif;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold-deep);
+
+/* links to the other practice areas, below the content */
+.area-links {
+  margin-top: clamp(56px, 7vw, 80px);
 }
-.aside-nav ul {
+.area-faq__more {
+  margin-top: 24px;
+}
+.area-links ul {
   list-style: none;
-  margin: 0;
+  margin: 20px 0 0;
   padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 32px;
+  border-top: 1px solid var(--gold);
 }
-.aside-nav a {
+.area-links a {
   display: flex;
-  justify-content: space-between;
-  padding: 14px 26px;
+  align-items: center;
+  gap: 12px;
+  height: 100%;
+  padding: 13px 0;
   border-bottom: 1px solid var(--border);
   font-family: var(--font-display), serif;
-  font-size: 19px;
+  font-size: 18px;
   font-weight: 600;
+  line-height: 1.3;
   color: var(--muted);
-  transition: color 0.3s, padding 0.3s var(--ease);
+  transition: color 0.3s;
 }
-.aside-nav li:last-child a {
-  border-bottom: 0;
-}
-.aside-nav a:hover {
-  color: var(--heading);
-  padding-left: 32px;
-}
-.aside-nav a[aria-current='page'] {
-  color: var(--heading);
-  box-shadow: inset 2px 0 0 var(--gold);
-}
-.aside-nav a[aria-current='page']::after {
-  content: '◆';
-  font-size: 8px;
+.area-links a svg {
+  flex: none;
   color: var(--gold);
-  align-self: center;
+}
+.area-links__arrow {
+  margin-left: auto;
+  opacity: 0;
+  transform: translateX(-6px);
+  transition: opacity 0.3s, transform 0.3s var(--ease);
+}
+.area-links a:hover {
+  color: var(--heading);
+}
+.area-links a:hover .area-links__arrow {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 640px) {
+  .area-links ul {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 1000px) {
   .with-aside {

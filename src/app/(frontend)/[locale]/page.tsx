@@ -15,6 +15,7 @@ import { AppointmentStrip } from '@/components/AppointmentStrip'
 import { PostCard, PracticeAreaGrid } from '@/components/Cards'
 import { ContactBand } from '@/components/ContactBand'
 import { FaqList } from '@/components/FaqList'
+import type { Faq } from '@/payload-types'
 import { PressHeadlines } from '@/components/PressList'
 import { LadyJustice, Ornament } from '@/components/Ornaments'
 import { FramedPortrait, HeroPortrait } from '@/components/Portrait'
@@ -39,6 +40,21 @@ const PRINCIPLE_ICONS = [FileSearch, MessagesSquare, Route, ShieldCheck]
 
 type Props = { params: Promise<{ locale: string }> }
 
+/** Practice-area cards on the home page; the remaining areas are listed as links below them. */
+const HOME_AREA_CARDS = 6
+
+/** Two general questions, then the first question of each practice area: five in all. */
+const pickHomeFaqs = (faqs: Faq[]) => {
+  const seenAreas = new Set<number>()
+  const perArea = faqs.filter((faq) => {
+    const areaId = typeof faq.practiceArea === 'object' ? faq.practiceArea?.id : faq.practiceArea
+    if (!areaId || seenAreas.has(areaId)) return false
+    seenAreas.add(areaId)
+    return true
+  })
+  return [...faqs.filter((faq) => !faq.practiceArea).slice(0, 2), ...perArea].slice(0, 5)
+}
+
 export async function generateMetadata({ params }: Props) {
   await resolveLocale(params)
   return { alternates: alternates('/') }
@@ -52,7 +68,7 @@ export default async function HomePage({ params }: Props) {
     getPracticeAreas(),
     getPosts({ limit: 3 }).then((r) => r.docs),
     getPress({ limit: 3 }).then((r) => r.docs),
-    getFaqs({ limit: 5 }),
+    getFaqs().then(pickHomeFaqs),
   ])
   // with press coverage the section is split: two articles on the left, headlines on the right
   const posts = press.length > 0 ? latestPosts.slice(0, 2) : latestPosts
@@ -128,7 +144,23 @@ export default async function HomePage({ params }: Props) {
               <h2 className="section-title">{t.home.areasTitle}</h2>
               <Ornament center />
             </div>
-            <PracticeAreaGrid areas={practiceAreas.slice(0, 6)} />
+            <PracticeAreaGrid areas={practiceAreas.slice(0, HOME_AREA_CARDS)} />
+            {practiceAreas.length > HOME_AREA_CARDS && (
+              <nav className="areas-more" aria-label={t.areas.otherAreas}>
+                <ul>
+                  {practiceAreas.slice(HOME_AREA_CARDS).map((area) => (
+                    <li key={area.id}>
+                      <Link href={href(`/calisma-alanlari/${area.slug}`)}>{area.title}</Link>
+                    </li>
+                  ))}
+                  <li className="areas-more__all">
+                    <Link href={href('/calisma-alanlari')} className="text-link">
+                      {t.areas.allAreas} ({practiceAreas.length}) <ArrowRight size={15} aria-hidden="true" />
+                    </Link>
+                  </li>
+                </ul>
+              </nav>
+            )}
           </div>
         </section>
       )}

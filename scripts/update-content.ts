@@ -1,5 +1,5 @@
 /**
- * Writes the hero, bio, "Hakkımda" and "Çalışma anlayışı" texts (src/content/*) into
+ * Writes the hero, bio, "Hakkımda" texts, career rows and "Çalışma anlayışı" (src/content/*) into
  * Site settings in both languages, without touching any other field.
  * Run with: npx payload run scripts/update-content.ts
  */
@@ -23,6 +23,7 @@ await payload.updateGlobal({
     approachTitle: APPROACH.en.approachTitle,
     statement: APPROACH.en.statement,
     principles: (saved.principles ?? []).map((row, i) => ({ ...row, ...APPROACH.en.principles[i] })),
+    career: (saved.career ?? []).map((row, i) => ({ ...row, description: PROFILE.en.career[i]?.description ?? row.description })),
   },
 })
 

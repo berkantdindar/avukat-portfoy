@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
+import type { ReactNode } from 'react'
 
 import { DATE_LOCALE } from '@/i18n/config'
 import { getLocale, getT, href } from '@/i18n/server'
@@ -97,12 +98,14 @@ export function PracticeAreaCard({ area }: { area: PracticeArea }) {
   )
 }
 
-export function PracticeAreaGrid({ areas }: { areas: PracticeArea[] }) {
+/** Card grid; `children` (e.g. a call-to-action tile) is placed after the cards. */
+export function PracticeAreaGrid({ areas, children }: { areas: PracticeArea[]; children?: ReactNode }) {
   return (
     <div className="areas">
       {areas.map((area) => (
         <PracticeAreaCard key={area.id} area={area} />
       ))}
+      {children}
     </div>
   )
 }
