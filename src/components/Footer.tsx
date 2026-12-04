@@ -24,31 +24,25 @@ export function Footer({ settings, practiceAreas }: Props) {
 
   return (
     <footer className="footer">
+      {/* brand strip: name, the general-information note and social links */}
+      <div className="container footer__brandbar">
+        <Brand settings={settings} />
+        <p className="footer__note">{t.footer.disclaimer}</p>
+        {socials.length > 0 && (
+          <div className="footer__social">
+            {socials.map(({ href, label, Icon }) => (
+              <a key={label} href={href!} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                <Icon />
+              </a>
+            ))}
+          </div>
+        )}
+      </div>
+
       <div className="container footer__top">
         {/* anchored to the bottom of this block, i.e. it stands on the copyright bar */}
         <Scales className="footer__watermark" />
-        <div>
-          <Brand settings={settings} />
-          <ul className="footer__links footer__legal" aria-label={t.legal.label}>
-            <li>
-              <Link href={href('/kvkk')}>{t.legal.privacy.title}</Link>
-            </li>
-            <li>
-              <Link href={href('/cerez-politikasi')}>{t.legal.cookies.title}</Link>
-            </li>
-          </ul>
-          {socials.length > 0 && (
-            <div className="footer__social">
-              {socials.map(({ href, label, Icon }) => (
-                <a key={label} href={href!} target="_blank" rel="noopener noreferrer" aria-label={label}>
-                  <Icon />
-                </a>
-              ))}
-            </div>
-          )}
-        </div>
-
-        <div>
+        <div className="footer__col footer__col--pages">
           <h3>{t.footer.pages}</h3>
           <ul className="footer__links">
             {navLinks(t, href).map((link) => (
@@ -60,10 +54,10 @@ export function Footer({ settings, practiceAreas }: Props) {
         </div>
 
         {practiceAreas.length > 0 && (
-          <div>
+          <div className="footer__col footer__col--areas">
             <h3>{t.footer.areas}</h3>
-            <ul className="footer__links">
-              {practiceAreas.slice(0, 7).map((area) => (
+            <ul className="footer__links footer__areas">
+              {practiceAreas.map((area) => (
                 <li key={area.id}>
                   <Link href={href(`/calisma-alanlari/${area.slug}`)}>{area.title}</Link>
                 </li>
@@ -72,7 +66,7 @@ export function Footer({ settings, practiceAreas }: Props) {
           </div>
         )}
 
-        <div>
+        <div className="footer__col footer__col--contact">
           <h3>{t.footer.contact}</h3>
           <ul className="footer__contact">
             {address && (
@@ -125,7 +119,14 @@ export function Footer({ settings, practiceAreas }: Props) {
             {settings.bar ? ` · ${settings.bar}` : ''}
             {settings.registrationNo ? ` · ${t.common.registrationNo} ${settings.registrationNo}` : ''}
           </span>
-          <span>{t.footer.disclaimer}</span>
+          <ul className="footer__legal" aria-label={t.legal.label}>
+            <li>
+              <Link href={href('/kvkk')}>{t.legal.privacy.title}</Link>
+            </li>
+            <li>
+              <Link href={href('/cerez-politikasi')}>{t.legal.cookies.title}</Link>
+            </li>
+          </ul>
         </div>
       </div>
     </footer>

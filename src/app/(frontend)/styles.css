@@ -4181,13 +4181,32 @@ fieldset.field {
   opacity: 0.09;
   pointer-events: none;
 }
+.footer__brandbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px clamp(32px, 5vw, 72px);
+  padding-top: 24px;
+  padding-bottom: 18px;
+  border-bottom: 1px solid var(--rule-dark);
+}
 .footer__top {
   position: relative;
   display: grid;
-  grid-template-columns: 1.4fr 0.9fr 1fr 1.2fr;
-  gap: 48px;
-  padding-top: 88px;
-  padding-bottom: 64px;
+  grid-template-columns: minmax(0, 0.7fr) minmax(0, 2fr) minmax(0, 1fr);
+  grid-template-areas: 'pages areas contact';
+  gap: 44px clamp(32px, 5vw, 72px);
+  padding-top: 48px;
+  padding-bottom: 60px;
+}
+.footer__col--pages {
+  grid-area: pages;
+}
+.footer__col--areas {
+  grid-area: areas;
+}
+.footer__col--contact {
+  grid-area: contact;
 }
 .footer h3 {
   display: flex;
@@ -4222,8 +4241,31 @@ fieldset.field {
 .footer a:hover {
   color: var(--gold-light);
 }
-.footer .footer__legal {
-  margin-top: 24px;
+.footer__note {
+  flex: 1 1 280px;
+  max-width: 52ch;
+  margin: 0;
+  padding-left: clamp(0px, 3vw, 40px);
+  border-left: 1px solid var(--rule-dark);
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.5);
+}
+/* all practice areas, in two columns */
+.footer .footer__areas {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px 24px;
+}
+.footer .footer__areas li {
+  margin: 0;
+}
+.footer .footer__areas a {
+  align-items: flex-start;
+}
+.footer .footer__areas a::before {
+  flex: none;
+  margin-top: 0.62em;
 }
 .footer__links a {
   display: inline-flex;
@@ -4251,7 +4293,7 @@ fieldset.field {
 .footer__social {
   display: flex;
   gap: 10px;
-  margin-top: 28px;
+  margin-left: auto;
 }
 .footer__social a {
   display: grid;
@@ -4278,21 +4320,74 @@ fieldset.field {
 .footer__bottom .container {
   display: flex;
   justify-content: space-between;
+  align-items: center;
   gap: 10px 32px;
   flex-wrap: wrap;
-  padding-top: 24px;
-  padding-bottom: 28px;
+  padding-top: 22px;
+  padding-bottom: 24px;
+}
+.footer .footer__legal {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 0;
+}
+.footer .footer__legal li {
+  display: flex;
+  align-items: center;
+  margin: 0;
+}
+.footer .footer__legal li + li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  margin: 0 14px;
+  border: 1px solid var(--gold);
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+@media (min-width: 601px) {
+  /* keep the links clear of the floating WhatsApp button */
+  .footer__bottom .container {
+    padding-right: calc(var(--gutter) + 84px);
+  }
 }
 @media (max-width: 1000px) {
   .footer__top {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-areas: 'pages contact' 'areas areas';
   }
 }
 @media (max-width: 600px) {
+  .footer__brandbar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .footer__note {
+    flex: none;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .footer__social {
+    margin-left: 0;
+  }
   .footer__top {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'pages' 'areas' 'contact';
     gap: 40px;
-    padding-top: 64px;
+    padding-top: 40px;
+  }
+  .footer .footer__areas,
+  .footer .footer__col--pages ul {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 16px;
+    font-size: 14px;
+  }
+  .footer .footer__col--pages li {
+    margin: 0;
+  }
+  .footer h3 {
+    margin-bottom: 18px;
   }
 }
 
