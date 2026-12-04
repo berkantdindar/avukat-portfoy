@@ -632,8 +632,7 @@ html[data-theme='dark'] .list-selection__button:hover {
 
   position: relative;
   isolation: isolate;
-  min-height: 100vh;
-  padding: 56px 24px;
+  padding: 56px 24px; /* height: see "always fits the window" below */
   overflow: hidden;
   color: var(--theme-text);
   background:
@@ -963,6 +962,110 @@ html[data-theme='dark'] .list-selection__button:hover {
   }
   .template-minimal .panel-logo__name {
     font-size: 26px;
+  }
+}
+
+/* the login screen always fits the window, never scrolls. 100dvh follows the visible height on
+   phones (100vh includes the hidden address bar). Shorter windows first tighten the spacing, then
+   drop the decorative parts one by one: title row and subtitle, then the emblem. Phones wrap the
+   texts onto more lines, so each step starts at a taller height there. */
+.template-minimal {
+  min-height: 100vh;
+  min-height: 100dvh;
+}
+@media (max-height: 840px) {
+  .template-minimal {
+    padding-top: 28px;
+    padding-bottom: 28px;
+  }
+  .template-minimal::before {
+    inset: 12px;
+  }
+  .template-minimal .template-minimal__wrap {
+    padding-top: 28px;
+  }
+  .template-minimal .login__brand {
+    margin-bottom: 14px;
+  }
+  .template-minimal .panel-emblem--lg {
+    width: 60px;
+    height: 60px;
+    font-size: 21px;
+  }
+  .template-minimal .panel-logo__role {
+    margin-top: 12px;
+  }
+  .template-minimal .panel-logo__name {
+    margin-top: 6px;
+    font-size: 28px;
+  }
+  .template-minimal .panel-logo__bar {
+    margin-top: 3px;
+  }
+  .login-greeting {
+    margin-bottom: 12px;
+    padding-top: 13px;
+  }
+  .template-minimal .login__form__inputWrap {
+    gap: 10px;
+  }
+  .template-minimal .field-label {
+    margin-bottom: 5px;
+  }
+  .template-minimal .field-type input {
+    height: 44px;
+  }
+  .template-minimal .form-submit {
+    margin-top: 16px;
+  }
+  .template-minimal .form-submit .btn {
+    height: 46px;
+  }
+  .login-help {
+    margin-top: 12px;
+  }
+  .login-footer {
+    margin-top: 16px;
+    padding-top: 11px;
+    padding-bottom: 12px;
+  }
+}
+@media (max-height: 660px), (max-width: 640px) and (max-height: 740px) {
+  .template-minimal {
+    padding-top: 16px;
+    padding-bottom: 16px;
+  }
+  .template-minimal::before {
+    inset: 7px;
+  }
+  .template-minimal .template-minimal__wrap {
+    padding-top: 22px;
+  }
+  .template-minimal .panel-logo__role,
+  .login-greeting__text {
+    display: none;
+  }
+  .template-minimal .panel-emblem--lg {
+    width: 48px;
+    height: 48px;
+    font-size: 17px;
+  }
+  .template-minimal .panel-logo__name {
+    font-size: 25px;
+  }
+  .login-greeting__title {
+    font-size: 19px;
+  }
+}
+@media (max-height: 556px), (max-width: 640px) and (max-height: 630px) {
+  .template-minimal .panel-emblem--lg {
+    display: none;
+  }
+  .template-minimal .panel-logo__name {
+    margin-top: 0;
+  }
+  .login-help {
+    line-height: 1.5;
   }
 }
 
