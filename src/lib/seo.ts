@@ -11,7 +11,13 @@ import type { SiteSetting } from '@/payload-types'
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000').replace(/\/+$/, '')
 
-export const absoluteUrl = (path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path}`)
+/**
+ * Search engines may index the site only when ALLOW_INDEXING=true: set it at launch, on the real
+ * domain. Until then (test address, local) robots.txt closes everything and pages say "noindex".
+ */
+export const INDEXING_ALLOWED = process.env.ALLOW_INDEXING === 'true'
+
+export const absoluteUrl =(path: string) => (/^https?:\/\//.test(path) ? path : `${SITE_URL}${path}`)
 
 /** Google shows about 155 characters: cut at a sentence, or failing that a word, end. */
 export function clipDescription(text: string | null | undefined, max = 155): string | undefined {

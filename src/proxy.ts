@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server'
 
 import { localizePath, parsePublicPath } from './i18n/config'
+import { INDEXING_ALLOWED } from './lib/seo'
 
 /**
  * 1) Panel ile siteyi adrese (host) göre ayırır.
@@ -17,6 +18,12 @@ import { localizePath, parsePublicPath } from './i18n/config'
 const ADMIN_HOST = process.env.ADMIN_HOST?.toLowerCase()
 
 const notFound = () => new NextResponse('Sayfa bulunamadı', { status: 404 })
+
+/** Before launch (ALLOW_INDEXING not set) every page tells search engines not to index it. */
+const beforeLaunch = (res: NextResponse) => {
+  if (!INDEXING_ALLOWED) res.headers.set('X-Robots-Tag', 'noindex, nofollow')
+  return res
+}
 
 /** Rewrites a public site URL onto app/[locale]/…, or redirects it to its canonical form. */
 function routeSitePath(req: NextRequest) {
@@ -52,7 +59,7 @@ export function proxy(req: NextRequest) {
       if (process.env.NODE_ENV === 'production' && !isPublicMedia) return notFound()
       return NextResponse.next()
     }
-    return routeSitePath(req)
+    return beforeLaunch(routeSitePath(req))
   }
 
   if (host === ADMIN_HOST) {
@@ -70,7 +77,7 @@ export function proxy(req: NextRequest) {
   }
 
   if (isPanelPath) return isPublicMedia ? NextResponse.next() : notFound()
-  return routeSitePath(req)
+  return beforeLaunch(routeSitePath(req))
 }
 
 export const config = {
