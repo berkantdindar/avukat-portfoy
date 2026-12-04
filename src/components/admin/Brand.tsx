@@ -1,15 +1,18 @@
+import { Scale } from 'lucide-react'
 import type { Payload, ServerProps } from 'payload'
 
 import { DashboardLink } from './DashboardLink'
+import { LoginGreeting } from './LoginGreeting'
 
 /*
  * Panel branding in place of Payload's own logo: the site's monogram emblem and the lawyer's name.
- * Logo → sign-in screen, Icon → header breadcrumb, NavBrand → top of the side menu.
+ * Logo → sign-in screen: the "Yönetim paneli" plaque on the screen's frame, then the card's head
+ *   (greeting, name, scales ornament), no emblem so the card stays airy; Icon → header breadcrumb, NavBrand → top of the side menu.
  */
 
-type Identity = { initials: string; name: string; bar: string | null }
+type Identity = { initials: string; name: string }
 
-const FALLBACK: Identity = { initials: 'BDŞ', name: 'Av. Berkay Dinçer ŞENYOL', bar: null }
+const FALLBACK: Identity = { initials: 'BDŞ', name: 'Av. Berkay Dinçer ŞENYOL' }
 
 async function identity(payload?: Payload): Promise<Identity> {
   if (!payload) return FALLBACK
@@ -22,14 +25,13 @@ async function identity(payload?: Payload): Promise<Identity> {
     return {
       initials: upper(`${first} ${last}`.split(/\s+/).map((w) => w[0]).join('')),
       name: `Av. ${first} ${upper(last)}`,
-      bar: s.bar?.trim() || null,
     }
   } catch {
     return FALLBACK
   }
 }
 
-const Emblem = ({ initials, size }: { initials: string; size: 'sm' | 'md' | 'lg' }) => (
+const Emblem = ({ initials, size }: { initials: string; size: 'sm' | 'md' }) => (
   <span className={`panel-emblem panel-emblem--${size}`} aria-hidden="true">
     {initials}
   </span>
@@ -43,18 +45,24 @@ const Rule = () => (
 )
 
 export async function Logo({ payload }: Partial<ServerProps>) {
-  const { initials, name, bar } = await identity(payload)
+  const { name } = await identity(payload)
   return (
-    <div className="panel-logo">
-      <Emblem initials={initials} size="lg" />
-      <span className="panel-logo__role">
+    <>
+      <p className="login-plaque">
         <Rule />
-        Yönetim paneli
+        <span>Yönetim paneli</span>
         <Rule />
-      </span>
-      <span className="panel-logo__name">{name}</span>
-      {bar && <span className="panel-logo__bar">{bar}</span>}
-    </div>
+      </p>
+      <div className="login-head">
+        <LoginGreeting />
+        <h1 className="login-head__name">{name}</h1>
+        <span className="login-head__ornament" aria-hidden="true">
+          <i />
+          <Scale size={18} strokeWidth={1.25} />
+          <i />
+        </span>
+      </div>
+    </>
   )
 }
 

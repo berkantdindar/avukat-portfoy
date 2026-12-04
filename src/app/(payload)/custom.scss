@@ -304,37 +304,7 @@ html[data-theme='dark'] .list-selection__button:hover {
   height: 44px;
   font-size: 15px;
 }
-.panel-emblem--lg {
-  width: 76px;
-  height: 76px;
-  font-size: 26px;
-}
-.panel-emblem--lg::before {
-  inset: 5px;
-}
 
-.panel-logo {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 6px;
-  text-align: center;
-}
-.panel-logo__name {
-  margin-top: 10px;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.15;
-  color: var(--theme-elevation-1000);
-}
-.panel-logo__role {
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--panel-gold);
-}
 /* the header breadcrumb's home icon box is square and small: let the emblem fill it */
 .step-nav__home {
   width: auto !important;
@@ -610,8 +580,12 @@ html[data-theme='dark'] .list-selection__button:hover {
 
 /* --------------------------------------------------------------------------
    Sign-in screen (and Payload's other full-screen pages: sign-out, session expired…)
-   Always night navy, whatever the panel theme: a gold frame around the screen, Lady Justice as a
-   faint gold watermark, and a double-framed card with corner ornaments, like the site's cards.
+   Always night navy, whatever the panel theme. A thin gold frame runs around the screen: the
+   "Yönetim paneli" plaque sits in a gap of its top line, the way back to the site just above its
+   bottom line. Lady Justice stands faintly at the right, a warm light glows in the middle, and the
+   form rests on a glass card lit along its top edge. The screen never scrolls: shorter windows
+   tighten it step by step (see the end of this section).
+   Brand.tsx → Logo (plaque + card head), LoginGreeting.tsx, LoginHelp.tsx (note + footer)
    -------------------------------------------------------------------------- */
 
 .template-minimal {
@@ -628,29 +602,38 @@ html[data-theme='dark'] .list-selection__button:hover {
   --theme-elevation-1000: var(--color-base-0);
   --theme-text: rgba(255, 255, 255, 0.86);
   --login-gold: var(--panel-gold-light);
-  --login-line: rgba(212, 185, 132, 0.22);
+  --login-line: rgba(212, 185, 132, 0.16);
+  --login-frame: 22px; /* distance of the gold frame from the screen's edge */
+  --login-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
   position: relative;
   isolation: isolate;
-  padding: 56px 24px; /* height: see "always fits the window" below */
+  min-height: 100vh;
+  min-height: 100dvh; /* the visible height on phones (100vh includes the hidden address bar) */
+  padding: 84px 24px;
   overflow: hidden;
   color: var(--theme-text);
   background:
-    radial-gradient(ellipse 60% 55% at 78% 32%, rgba(22, 48, 79, 0.95) 0%, transparent 70%),
-    radial-gradient(ellipse 45% 40% at 12% 88%, rgba(184, 149, 90, 0.08) 0%, transparent 70%),
+    /* fine grain, like heavy paper */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),
+    /* warm light behind the card */
+    radial-gradient(circle at 50% 52%, rgba(212, 185, 132, 0.1) 0%, rgba(212, 185, 132, 0.035) 26%, transparent 52%),
+    radial-gradient(ellipse 60% 55% at 80% 28%, rgba(22, 48, 79, 0.9) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 45% at 10% 90%, rgba(184, 149, 90, 0.07) 0%, transparent 70%),
     linear-gradient(160deg, #0d1a2c 0%, #08111d 55%, #050b14 100%);
 }
-/* thin gold frame around the whole screen, with a diamond at the middle of the top and bottom */
+/* the frame: its top line leaves a gap in the middle, just wide enough for the plaque */
 .template-minimal::before {
   content: '';
   position: fixed;
-  inset: 22px;
+  inset: var(--login-frame);
   z-index: -1;
   pointer-events: none;
-  border: 1px solid rgba(212, 185, 132, 0.16);
+  border: 1px solid var(--login-line);
+  border-top: 0;
   background:
-    linear-gradient(45deg, transparent 45%, rgba(212, 185, 132, 0.55) 46% 54%, transparent 55%) 50% -4px / 9px 9px no-repeat,
-    linear-gradient(45deg, transparent 45%, rgba(212, 185, 132, 0.55) 46% 54%, transparent 55%) 50% calc(100% + 4px) / 9px 9px no-repeat;
+    linear-gradient(var(--login-line), var(--login-line)) left top / calc(50% - 134px) 1px no-repeat,
+    linear-gradient(var(--login-line), var(--login-line)) right top / calc(50% - 134px) 1px no-repeat;
   animation: login-fade 1.2s ease both;
 }
 /* Lady Justice, gold, barely there, standing at the right edge */
@@ -663,102 +646,44 @@ html[data-theme='dark'] .list-selection__button:hover {
   height: 112vh;
   aspect-ratio: 925 / 1855;
   pointer-events: none;
-  background: linear-gradient(180deg, #e2c992 0%, #b8955a 55%, #6d5532 100%);
+  background: linear-gradient(180deg, #e8d09c 0%, #b8955a 55%, #6d5532 100%);
   -webkit-mask: url('/images/lady-justice.png') center bottom / contain no-repeat;
   mask: url('/images/lady-justice.png') center bottom / contain no-repeat;
-  opacity: 0.085;
-  animation: login-fade 1.8s ease both;
+  opacity: 0.1;
+  animation: login-fade 2s ease both;
 }
 
-/* the card */
-.template-minimal .template-minimal__wrap {
-  position: relative;
-  box-sizing: border-box;
-  max-width: 452px;
-  padding: 38px 44px 0;
-  border: 1px solid rgba(212, 185, 132, 0.3);
-  border-radius: 4px;
-  background: linear-gradient(180deg, rgba(17, 30, 49, 0.88) 0%, rgba(9, 18, 31, 0.92) 100%);
-  box-shadow:
-    0 40px 90px -30px rgba(0, 0, 0, 0.75),
-    0 0 0 1px rgba(0, 0, 0, 0.35),
-    inset 0 1px 0 rgba(255, 255, 255, 0.04);
-  animation: login-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
-}
-/* inner hairline: the card is framed twice, like the emblem */
-.template-minimal .template-minimal__wrap::before {
-  content: '';
-  position: absolute;
-  inset: 7px;
-  pointer-events: none;
-  border: 1px solid rgba(212, 185, 132, 0.1);
-  border-radius: 2px;
-}
-/* gold corner brackets */
-.template-minimal .template-minimal__wrap::after {
-  --c: var(--login-gold);
-  content: '';
-  position: absolute;
-  inset: -1px;
-  pointer-events: none;
-  background:
-    linear-gradient(var(--c), var(--c)) top left / 22px 1px,
-    linear-gradient(var(--c), var(--c)) top left / 1px 22px,
-    linear-gradient(var(--c), var(--c)) top right / 22px 1px,
-    linear-gradient(var(--c), var(--c)) top right / 1px 22px,
-    linear-gradient(var(--c), var(--c)) bottom left / 22px 1px,
-    linear-gradient(var(--c), var(--c)) bottom left / 1px 22px,
-    linear-gradient(var(--c), var(--c)) bottom right / 22px 1px,
-    linear-gradient(var(--c), var(--c)) bottom right / 1px 22px;
-  background-repeat: no-repeat;
-}
-
-/* emblem, name and bar (Brand.tsx → Logo) */
-.template-minimal .login__brand {
-  margin-bottom: 20px;
-}
-.template-minimal .panel-logo {
-  gap: 0;
-}
-.template-minimal .panel-emblem--lg {
-  width: 76px;
-  height: 76px;
-  font-size: 26px;
-  background: radial-gradient(circle at 50% 35%, #15263d 0%, var(--panel-navy) 75%);
-  box-shadow:
-    0 0 0 6px rgba(212, 185, 132, 0.05),
-    0 0 46px rgba(212, 185, 132, 0.16);
-}
-.template-minimal .panel-logo__role {
+/* "◆ YÖNETİM PANELİ ◆" in the gap of the frame's top line */
+.login-plaque {
+  position: fixed;
+  top: var(--login-frame);
+  left: 50%;
+  z-index: 1;
   display: flex;
   align-items: center;
-  gap: 12px;
-  margin-top: 18px;
+  gap: 14px;
+  margin: 0;
+  transform: translate(-50%, -50%);
   font-size: 10.5px;
-  letter-spacing: 0.32em;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  white-space: nowrap;
   color: var(--login-gold);
+  animation: login-fade 1.4s ease 0.2s both;
 }
-.template-minimal .panel-logo__name {
-  margin-top: 10px;
-  font-size: 31px;
-  color: #fff;
+.login-plaque > span {
+  margin-right: -0.36em; /* letter-spacing adds space after the last letter too */
 }
-.template-minimal .panel-logo__bar {
-  margin-top: 6px;
-  font-size: 12.5px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.5);
+.login-plaque .panel-rule {
+  width: 38px;
 }
 .panel-rule {
   display: inline-flex;
   align-items: center;
-  width: 26px;
   height: 1px;
   background: linear-gradient(90deg, transparent, currentColor);
-}
-.panel-rule + .panel-rule,
-.panel-logo__role .panel-rule:last-child {
-  background: linear-gradient(90deg, currentColor, transparent);
 }
 .panel-rule i {
   width: 5px;
@@ -767,70 +692,173 @@ html[data-theme='dark'] .list-selection__button:hover {
   border: 1px solid currentColor;
   transform: rotate(45deg);
 }
-.panel-logo__role .panel-rule:last-child i {
+.panel-rule:last-child {
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+.panel-rule:last-child i {
   margin: 0 auto 0 0;
 }
 
-/* greeting (LoginGreeting.tsx) */
-.login-greeting {
-  margin: 0 0 18px;
-  padding-top: 18px;
-  border-top: 1px solid var(--login-line);
-  text-align: center;
+/* the card: glass over the light and the statue. No transform or filter on the card itself:
+   the plaque and the footer inside it are fixed to the screen and would follow the card instead */
+.template-minimal .template-minimal__wrap {
+  position: relative;
+  z-index: 0;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 470px;
+  padding: 50px 46px 42px;
+  animation: login-fade 0.9s ease both;
 }
-.login-greeting__title {
-  margin: 0;
-  font-family: var(--font-display), Georgia, serif;
-  font-size: 22px;
-  font-weight: 600;
-  color: var(--login-gold);
+.template-minimal .template-minimal__wrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(212, 185, 132, 0.2);
+  border-radius: 6px;
+  background: linear-gradient(180deg, rgba(20, 36, 60, 0.6) 0%, rgba(9, 18, 31, 0.78) 100%);
+  -webkit-backdrop-filter: blur(18px) saturate(125%);
+  backdrop-filter: blur(18px) saturate(125%);
+  box-shadow:
+    0 60px 120px -50px rgba(0, 0, 0, 0.85),
+    0 0 0 1px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
-.login-greeting__text {
-  margin: 4px 0 0;
-  font-size: 12.5px;
-  color: rgba(255, 255, 255, 0.55);
+/* gold light along the card's top edge */
+.template-minimal .template-minimal__wrap::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  pointer-events: none;
+  background: linear-gradient(90deg, transparent, rgba(236, 213, 160, 0.95), transparent);
+  box-shadow: 0 0 22px 2px rgba(226, 201, 146, 0.25);
 }
 
-/* fields */
-.template-minimal .login__form__inputWrap {
-  gap: 14px;
+/* head: greeting, name, a hairline with the scales */
+.template-minimal .login__brand {
+  margin-bottom: 32px;
 }
-.template-minimal .field-label {
-  margin-bottom: 7px;
-  font-size: 10.5px;
+.login-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  animation: login-rise 0.9s var(--login-ease) 0.1s both;
+}
+.login-head__greeting {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 19px;
+  font-style: italic;
   font-weight: 600;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.62);
-}
-.template-minimal .field-label .required {
+  line-height: 1.2;
   color: var(--login-gold);
 }
-.template-minimal .field-type input {
-  height: 48px;
-  padding: 0 16px;
-  border: 1px solid rgba(212, 185, 132, 0.2);
-  border-radius: 4px;
-  font-size: 14.5px;
+.login-head__name {
+  margin: 6px 0 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 1.12;
   color: #fff;
-  background: rgba(255, 255, 255, 0.03);
+}
+.login-head__ornament {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  color: var(--login-gold);
+}
+.login-head__ornament i {
+  width: 64px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(212, 185, 132, 0.65));
+}
+.login-head__ornament i:last-child {
+  background: linear-gradient(90deg, rgba(212, 185, 132, 0.65), transparent);
+}
+.login-head__ornament svg {
+  flex: none;
+}
+
+/* fields: a gold icon in each, no "required" stars (both fields obviously are) */
+.template-minimal .login__form {
+  animation: login-rise 0.9s var(--login-ease) 0.22s both;
+}
+.template-minimal .login__form__inputWrap {
+  gap: 20px;
+}
+.template-minimal .field-label {
+  margin-bottom: 8px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.55);
+}
+.template-minimal .field-label .required {
+  display: none;
+}
+.template-minimal .login__form .field-type__wrap {
+  position: relative;
+}
+.template-minimal .login__form .field-type__wrap::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 16px;
+  z-index: 1;
+  width: 17px;
+  height: 17px;
+  pointer-events: none;
+  background: var(--login-gold);
+  -webkit-mask: var(--field-icon) center / contain no-repeat;
+  mask: var(--field-icon) center / contain no-repeat;
+  opacity: 0.55;
+  transform: translateY(-50%);
+  transition: opacity 0.25s;
+}
+.template-minimal .login__form .field-type__wrap:focus-within::before {
+  opacity: 1;
+}
+.template-minimal .login__form .field-type.text {
+  --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5a7.5 7.5 0 0 1 15 0'/%3E%3C/svg%3E");
+}
+.template-minimal .login__form .field-type.password {
+  --field-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='4.5' y='10.5' width='15' height='10' rx='2'/%3E%3Cpath d='M8 10.5V7a4 4 0 0 1 8 0v3.5'/%3E%3C/svg%3E");
+}
+.template-minimal .field-type input {
+  height: 50px;
+  padding: 0 16px 0 46px;
+  border: 1px solid rgba(212, 185, 132, 0.18);
+  border-radius: 5px;
+  font-size: 15px;
+  color: #fff;
+  background: rgba(3, 9, 18, 0.45);
   box-shadow: none;
   transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
 }
 .template-minimal .field-type input:hover {
-  border-color: rgba(212, 185, 132, 0.36);
+  border-color: rgba(212, 185, 132, 0.34);
 }
 .template-minimal .field-type input:focus,
 .template-minimal .field-type input:focus-visible {
   outline: none;
   border-color: var(--login-gold);
-  background: rgba(212, 185, 132, 0.05);
-  box-shadow: 0 0 0 3px rgba(212, 185, 132, 0.14);
+  background-color: rgba(212, 185, 132, 0.04);
+  box-shadow:
+    0 0 0 3px rgba(212, 185, 132, 0.12),
+    0 0 28px -8px rgba(212, 185, 132, 0.4);
 }
 /* browsers' autofill colours would turn the fields pale yellow */
 .template-minimal .field-type input:-webkit-autofill {
   -webkit-text-fill-color: #fff;
-  -webkit-box-shadow: 0 0 0 40px #101d2f inset;
+  -webkit-box-shadow: 0 0 0 40px #0a1524 inset;
   caret-color: #fff;
 }
 
@@ -839,73 +867,100 @@ html[data-theme='dark'] .list-selection__button:hover {
   display: none;
 }
 
-/* the gold button, with a slow light sweep on hover */
+/* the gold button: an arrow that steps forward and a slow light sweep on hover */
 .template-minimal .form-submit {
-  margin-top: 20px;
+  margin-top: 30px;
 }
 .template-minimal .form-submit .btn {
   position: relative;
   width: 100%;
-  height: 50px;
+  height: 52px;
   margin: 0;
   overflow: hidden;
   border: 0;
-  border-radius: 4px;
+  border-radius: 5px;
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: #07111f;
-  background: linear-gradient(135deg, #dcc391 0%, #c4a268 45%, #a8864c 100%);
-  box-shadow: 0 14px 30px -14px rgba(212, 185, 132, 0.55);
+  background: linear-gradient(135deg, #e2c992 0%, #c4a268 45%, #a8864c 100%);
+  box-shadow:
+    0 16px 34px -16px rgba(212, 185, 132, 0.6),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
   transition: box-shadow 0.3s, transform 0.3s;
+}
+.template-minimal .form-submit .btn .btn__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+.template-minimal .form-submit .btn .btn__label::after {
+  content: '';
+  width: 16px;
+  height: 16px;
+  background: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: transform 0.3s var(--login-ease);
 }
 .template-minimal .form-submit .btn::after {
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.42) 50%, transparent 65%);
   transform: translateX(-110%);
   transition: transform 0.9s ease;
 }
 .template-minimal .form-submit .btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 18px 36px -14px rgba(212, 185, 132, 0.7);
+  box-shadow:
+    0 20px 40px -16px rgba(212, 185, 132, 0.75),
+    inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 .template-minimal .form-submit .btn:hover::after {
   transform: translateX(110%);
+}
+.template-minimal .form-submit .btn:hover .btn__label::after {
+  transform: translateX(4px);
 }
 .template-minimal .form-submit .btn:disabled {
   opacity: 0.7;
 }
 
-/* password help and the card's footer (LoginHelp.tsx) */
+/* password note under the button */
 .login-help {
-  margin: 18px 0 0;
-  font-size: 12px;
-  line-height: 1.65;
+  margin: 22px 0 0;
+  font-size: 12.5px;
+  line-height: 1.6;
   text-align: center;
-  color: rgba(255, 255, 255, 0.45);
+  color: rgba(255, 255, 255, 0.42);
+  animation: login-fade 1s ease 0.45s both;
 }
 .login-help strong {
   color: rgba(255, 255, 255, 0.8);
 }
+
+/* the screen's footer, just above the frame's bottom line */
 .login-footer {
+  position: fixed;
+  right: calc(var(--login-frame) + 26px);
+  bottom: calc(var(--login-frame) + 16px);
+  left: calc(var(--login-frame) + 26px);
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin: 24px -44px 0;
-  padding: 15px 44px 17px;
-  border-top: 1px solid var(--login-line);
   font-size: 11.5px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.38);
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.34);
+  animation: login-fade 1.2s ease 0.5s both;
 }
 .login-footer__back {
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  color: rgba(255, 255, 255, 0.62);
+  color: rgba(255, 255, 255, 0.58);
   text-decoration: none;
   transition: color 0.25s, gap 0.25s;
 }
@@ -934,138 +989,143 @@ html[data-theme='dark'] .list-selection__button:hover {
 @media (prefers-reduced-motion: reduce) {
   .template-minimal::before,
   .template-minimal::after,
-  .template-minimal .template-minimal__wrap {
+  .template-minimal .template-minimal__wrap,
+  .login-plaque,
+  .login-head,
+  .template-minimal .login__form,
+  .login-help,
+  .login-footer {
     animation: none;
   }
 }
 
-/* phones: smaller frame and card, the statue centred behind the card */
+/* phones: closer frame, narrower card, the statue centred behind the card */
 @media (max-width: 640px) {
   .template-minimal {
-    padding: 40px 14px;
-  }
-  .template-minimal::before {
-    inset: 10px;
+    --login-frame: 10px;
+    padding: 64px 16px;
   }
   .template-minimal::after {
     right: 50%;
-    height: 96vh;
+    height: 92vh;
     transform: translateX(50%);
     opacity: 0.06;
   }
   .template-minimal .template-minimal__wrap {
-    padding: 34px 24px 0;
+    padding: 38px 24px 30px;
+  }
+  .login-head__name {
+    font-size: 27px;
+  }
+  .login-head__ornament i {
+    width: 48px;
   }
   .login-footer {
-    margin: 26px -24px 0;
-    padding: 14px 24px 16px;
-  }
-  .template-minimal .panel-logo__name {
-    font-size: 26px;
+    right: calc(var(--login-frame) + 16px);
+    bottom: calc(var(--login-frame) + 12px);
+    left: calc(var(--login-frame) + 16px);
   }
 }
 
-/* the login screen always fits the window, never scrolls. 100dvh follows the visible height on
-   phones (100vh includes the hidden address bar). Shorter windows first tighten the spacing, then
-   drop the decorative parts one by one: title row and subtitle, then the emblem. Phones wrap the
-   texts onto more lines, so each step starts at a taller height there. */
-.template-minimal {
-  min-height: 100vh;
-  min-height: 100dvh;
-}
-@media (max-height: 840px) {
+/* shorter windows: tighter spacing first, then the greeting and the ornament go. Phones wrap the
+   texts onto more lines, so each step starts at a taller height there */
+@media (max-height: 780px) {
   .template-minimal {
-    padding-top: 28px;
-    padding-bottom: 28px;
-  }
-  .template-minimal::before {
-    inset: 12px;
+    padding-top: 68px;
+    padding-bottom: 68px;
   }
   .template-minimal .template-minimal__wrap {
-    padding-top: 28px;
+    padding-top: 40px;
+    padding-bottom: 34px;
   }
   .template-minimal .login__brand {
-    margin-bottom: 14px;
+    margin-bottom: 24px;
   }
-  .template-minimal .panel-emblem--lg {
-    width: 60px;
-    height: 60px;
-    font-size: 21px;
-  }
-  .template-minimal .panel-logo__role {
-    margin-top: 12px;
-  }
-  .template-minimal .panel-logo__name {
-    margin-top: 6px;
-    font-size: 28px;
-  }
-  .template-minimal .panel-logo__bar {
-    margin-top: 3px;
-  }
-  .login-greeting {
-    margin-bottom: 12px;
-    padding-top: 13px;
+  .login-head__ornament {
+    margin-top: 14px;
   }
   .template-minimal .login__form__inputWrap {
-    gap: 10px;
+    gap: 16px;
   }
   .template-minimal .field-label {
-    margin-bottom: 5px;
+    margin-bottom: 6px;
+  }
+  .template-minimal .field-type input {
+    height: 46px;
+  }
+  .template-minimal .form-submit {
+    margin-top: 24px;
+  }
+  .template-minimal .form-submit .btn {
+    height: 48px;
+  }
+  .login-help {
+    margin-top: 18px;
+  }
+}
+@media (max-height: 660px), (max-width: 640px) and (max-height: 740px) {
+  .template-minimal {
+    --login-frame: 12px;
+    padding-top: 50px;
+    padding-bottom: 50px;
+  }
+  .template-minimal .template-minimal__wrap {
+    padding-top: 30px;
+    padding-bottom: 26px;
+  }
+  .login-head__greeting {
+    display: none;
+  }
+  .login-head__name {
+    margin-top: 0;
+    font-size: 28px;
+  }
+  .template-minimal .login__brand {
+    margin-bottom: 20px;
+  }
+  .login-head__ornament {
+    margin-top: 12px;
+  }
+  .template-minimal .login__form__inputWrap {
+    gap: 12px;
   }
   .template-minimal .field-type input {
     height: 44px;
   }
   .template-minimal .form-submit {
-    margin-top: 16px;
+    margin-top: 20px;
   }
   .template-minimal .form-submit .btn {
     height: 46px;
   }
   .login-help {
-    margin-top: 12px;
+    margin-top: 14px;
   }
   .login-footer {
-    margin-top: 16px;
-    padding-top: 11px;
-    padding-bottom: 12px;
+    bottom: calc(var(--login-frame) + 10px);
   }
 }
-@media (max-height: 660px), (max-width: 640px) and (max-height: 740px) {
+@media (max-height: 560px), (max-width: 640px) and (max-height: 630px) {
   .template-minimal {
-    padding-top: 16px;
-    padding-bottom: 16px;
+    --login-frame: 8px;
+    padding-top: 40px;
+    padding-bottom: 40px;
   }
-  .template-minimal::before {
-    inset: 7px;
-  }
-  .template-minimal .template-minimal__wrap {
-    padding-top: 22px;
-  }
-  .template-minimal .panel-logo__role,
-  .login-greeting__text {
+  .login-head__ornament {
     display: none;
   }
-  .template-minimal .panel-emblem--lg {
-    width: 48px;
-    height: 48px;
-    font-size: 17px;
+  .template-minimal .login__brand {
+    margin-bottom: 16px;
   }
-  .template-minimal .panel-logo__name {
-    font-size: 25px;
-  }
-  .login-greeting__title {
-    font-size: 19px;
-  }
-}
-@media (max-height: 556px), (max-width: 640px) and (max-height: 630px) {
-  .template-minimal .panel-emblem--lg {
-    display: none;
-  }
-  .template-minimal .panel-logo__name {
-    margin-top: 0;
+  .template-minimal .field-label {
+    margin-bottom: 5px;
   }
   .login-help {
+    margin-top: 12px;
     line-height: 1.5;
+  }
+  .login-footer {
+    bottom: calc(var(--login-frame) + 7px);
   }
 }
 

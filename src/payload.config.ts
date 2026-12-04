@@ -48,7 +48,6 @@ export default buildConfig({
       beforeDashboard: ['/components/admin/Welcome#Welcome'],
       // no e-mail password reset: tells the user whom to ask instead
       afterLogin: ['/components/admin/LoginHelp#LoginHelp'],
-      beforeLogin: ['/components/admin/LoginGreeting#LoginGreeting'],
     },
   },
   i18n: {

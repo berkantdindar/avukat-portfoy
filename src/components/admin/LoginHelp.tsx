@@ -1,7 +1,5 @@
 import { ArrowLeft } from 'lucide-react'
 
-import { PASSWORD_HELP } from '@/collections/Users'
-
 import { siteUrl } from './siteUrl'
 
 /*
@@ -9,14 +7,14 @@ import { siteUrl } from './siteUrl'
  * - in place of Payload's "forgot password" link (hidden in custom.scss): the site sends no e-mail,
  *   so a forgotten password is renewed by the site manager. PANEL_PASSWORD_HELP (optional) adds
  *   how to reach them, e.g. "WhatsApp: 0555 000 00 00";
- * - the card's footer: back to the public site.
+ * - the screen's footer, just above the bottom of the gold frame: back to the public site.
  */
 export async function LoginHelp() {
   const contact = process.env.PANEL_PASSWORD_HELP?.trim()
   return (
     <>
       <p className="login-help">
-        {PASSWORD_HELP}
+        Şifrenizi unuttuysanız site yöneticisine yazın.
         {contact && (
           <>
             <br />

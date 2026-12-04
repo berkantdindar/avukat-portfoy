@@ -29,7 +29,6 @@ import { Logo as Logo_81fda60f3e3709e861f40982a767707d } from '../../../componen
 import { LoginHelp as LoginHelp_b7b41ed2b3a1d48b6eeacbd6cf2077e3 } from '../../../components/admin/LoginHelp'
 import { NavFooter as NavFooter_3b9e48c0766d631a740babd8ba41f9aa } from '../../../components/admin/NavFooter'
 import { Welcome as Welcome_72e830871eb26c77002633e2e2cc9dea } from '../../../components/admin/Welcome'
-import { LoginGreeting as LoginGreeting_1f17394e614a6e7396c51f8a47eea88e } from '../../../components/admin/LoginGreeting'
 import { NavBrand as NavBrand_81fda60f3e3709e861f40982a767707d } from '../../../components/admin/Brand'
 import { PanelFonts as PanelFonts_2910bcfddbc7e3c241181aa490017fed } from '../../../components/admin/PanelFonts'
 import { CollectionCards as CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1 } from '@payloadcms/next/rsc'
@@ -68,7 +67,6 @@ export const importMap = {
   "/components/admin/LoginHelp#LoginHelp": LoginHelp_b7b41ed2b3a1d48b6eeacbd6cf2077e3,
   "/components/admin/NavFooter#NavFooter": NavFooter_3b9e48c0766d631a740babd8ba41f9aa,
   "/components/admin/Welcome#Welcome": Welcome_72e830871eb26c77002633e2e2cc9dea,
-  "/components/admin/LoginGreeting#LoginGreeting": LoginGreeting_1f17394e614a6e7396c51f8a47eea88e,
   "/components/admin/Brand#NavBrand": NavBrand_81fda60f3e3709e861f40982a767707d,
   "/components/admin/PanelFonts#PanelFonts": PanelFonts_2910bcfddbc7e3c241181aa490017fed,
   "@payloadcms/next/rsc#CollectionCards": CollectionCards_f9c02e79a4aed9a3924487c0cd4cafb1,

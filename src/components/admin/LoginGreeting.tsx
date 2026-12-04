@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react'
 
 /*
- * Above the sign-in form (admin.components.beforeLogin): a greeting for the time of day on the
+ * Top of the sign-in card (inside Brand.tsx → Logo): a greeting for the time of day on the
  * visitor's own clock. Rendered after mount, so the server's time zone never shows.
  */
 function greetingFor(hour: number) {
@@ -17,9 +17,6 @@ export function LoginGreeting() {
   const [greeting, setGreeting] = useState('Hoş geldiniz')
   useEffect(() => setGreeting(greetingFor(new Date().getHours())), [])
   return (
-    <div className="login-greeting">
-      <p className="login-greeting__title">{greeting}</p>
-      <p className="login-greeting__text">Devam etmek için kullanıcı adınız ve şifrenizle giriş yapın.</p>
-    </div>
+    <p className="login-head__greeting">{greeting}</p>
   )
 }
