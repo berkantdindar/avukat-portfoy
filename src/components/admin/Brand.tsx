@@ -4,17 +4,17 @@ import { DashboardLink } from './DashboardLink'
 
 /*
  * Panel branding in place of Payload's own logo: the site's monogram emblem and the lawyer's name.
- * Logo → login screen, Icon → header breadcrumb, NavBrand → top of the side menu.
+ * Logo → sign-in screen, Icon → header breadcrumb, NavBrand → top of the side menu.
  */
 
-type Identity = { initials: string; name: string }
+type Identity = { initials: string; name: string; bar: string | null }
 
-const FALLBACK: Identity = { initials: 'BDŞ', name: 'Av. Berkay Dinçer ŞENYOL' }
+const FALLBACK: Identity = { initials: 'BDŞ', name: 'Av. Berkay Dinçer ŞENYOL', bar: null }
 
 async function identity(payload?: Payload): Promise<Identity> {
   if (!payload) return FALLBACK
   try {
-    const s = await payload.findGlobal({ slug: 'site-settings', depth: 0 })
+    const s = await payload.findGlobal({ slug: 'site-settings', locale: 'tr', depth: 0 })
     const first = s.firstName?.trim()
     const last = s.lastName?.trim()
     if (!first || !last) return FALLBACK
@@ -22,6 +22,7 @@ async function identity(payload?: Payload): Promise<Identity> {
     return {
       initials: upper(`${first} ${last}`.split(/\s+/).map((w) => w[0]).join('')),
       name: `Av. ${first} ${upper(last)}`,
+      bar: s.bar?.trim() || null,
     }
   } catch {
     return FALLBACK
@@ -34,13 +35,25 @@ const Emblem = ({ initials, size }: { initials: string; size: 'sm' | 'md' | 'lg'
   </span>
 )
 
+/** Small diamond on a hairline, the site's ornament (as under the practice-area titles). */
+const Rule = () => (
+  <span className="panel-rule" aria-hidden="true">
+    <i />
+  </span>
+)
+
 export async function Logo({ payload }: Partial<ServerProps>) {
-  const { initials, name } = await identity(payload)
+  const { initials, name, bar } = await identity(payload)
   return (
     <div className="panel-logo">
       <Emblem initials={initials} size="lg" />
+      <span className="panel-logo__role">
+        <Rule />
+        Yönetim paneli
+        <Rule />
+      </span>
       <span className="panel-logo__name">{name}</span>
-      <span className="panel-logo__role">Yönetim paneli</span>
+      {bar && <span className="panel-logo__bar">{bar}</span>}
     </div>
   )
 }

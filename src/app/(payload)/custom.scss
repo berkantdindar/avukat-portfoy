@@ -485,3 +485,764 @@ html[data-theme='dark'] .list-selection__button:hover {
 #nav-media { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Crect%20width%3D%2218%22%20height%3D%2218%22%20x%3D%223%22%20y%3D%223%22%20rx%3D%222%22%20ry%3D%222%22%3E%3C%2Frect%3E%3Ccircle%20cx%3D%229%22%20cy%3D%229%22%20r%3D%222%22%3E%3C%2Fcircle%3E%3Cpath%20d%3D%22m21%2015-3.086-3.086a2%202%200%200%200-2.828%200L6%2021%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
 #nav-users { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M16%2021v-2a4%204%200%200%200-4-4H6a4%204%200%200%200-4%204v2%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M16%203.128a4%204%200%200%201%200%207.744%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M22%2021v-2a4%204%200%200%200-3-3.87%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%229%22%20cy%3D%227%22%20r%3D%224%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E"); }
 #nav-global-site-settings { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M9.671%204.136a2.34%202.34%200%200%201%204.659%200%202.34%202.34%200%200%200%203.319%201.915%202.34%202.34%200%200%201%202.33%204.033%202.34%202.34%200%200%200%200%203.831%202.34%202.34%200%200%201-2.33%204.033%202.34%202.34%200%200%200-3.319%201.915%202.34%202.34%200%200%201-4.659%200%202.34%202.34%200%200%200-3.32-1.915%202.34%202.34%200%200%201-2.33-4.033%202.34%202.34%200%200%200%200-3.831A2.34%202.34%200%200%201%206.35%206.051a2.34%202.34%200%200%200%203.319-1.915%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%223%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E"); }
+
+/* --------------------------------------------------------------------------
+   SEO hints, counters and the Google preview (src/components/admin/seo.tsx)
+   -------------------------------------------------------------------------- */
+
+.seo-hint {
+  margin-top: 6px;
+}
+.seo-hint__text {
+  margin: 0;
+  color: var(--theme-elevation-600);
+  font-size: 13px;
+  line-height: 1.55;
+}
+.seo-hint__meter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 8px 0 0;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+.seo-hint__meter::before {
+  content: '';
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.seo-hint__count {
+  font-variant-numeric: tabular-nums;
+}
+.seo-hint__range {
+  color: var(--theme-elevation-500);
+  font-weight: 400;
+}
+.seo-hint__meter--ok {
+  color: var(--theme-success-600);
+}
+.seo-hint__meter--short,
+.seo-hint__meter--empty {
+  color: var(--theme-elevation-600);
+}
+.seo-hint__meter--long {
+  color: var(--theme-warning-650, #b26b00);
+}
+
+.seo-slug .field-description {
+  margin-top: 6px;
+  line-height: 1.55;
+}
+
+.seo-preview {
+  margin: 4px 0 calc(var(--base) * 1.2);
+}
+.seo-preview__label {
+  margin: 0 0 8px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--panel-gold, #b8955a);
+}
+/* always light, like a real results page */
+.seo-preview__card {
+  max-width: 640px;
+  padding: 16px 18px;
+  border: 1px solid #dadce0;
+  border-radius: 10px;
+  background: #fff;
+  font-family: Arial, sans-serif;
+}
+.seo-preview__site {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.seo-preview__site > span:last-child {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.seo-preview__favicon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0a1320;
+  color: #d4b984;
+  font: 600 13px/1 Georgia, serif;
+}
+.seo-preview__name {
+  color: #202124;
+  font-size: 14px;
+}
+.seo-preview__url {
+  overflow: hidden;
+  color: #4d5156;
+  font-size: 12px;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.seo-preview__title {
+  margin: 8px 0 4px;
+  color: #1a0dab;
+  font-size: 20px;
+  line-height: 1.3;
+}
+.seo-preview__desc {
+  margin: 0;
+  color: #4d5156;
+  font-size: 14px;
+  line-height: 1.58;
+}
+.seo-preview__note {
+  margin: 8px 0 0;
+  color: var(--theme-elevation-500);
+  font-size: 12px;
+}
+
+/* --------------------------------------------------------------------------
+   Sign-in screen (and Payload's other full-screen pages: sign-out, session expired…)
+   Always night navy, whatever the panel theme: a gold frame around the screen, Lady Justice as a
+   faint gold watermark, and a double-framed card with corner ornaments, like the site's cards.
+   -------------------------------------------------------------------------- */
+
+.template-minimal {
+  /* the dark panel scale inside, so Payload's fields and texts read light on navy */
+  --theme-elevation-0: var(--color-base-900);
+  --theme-elevation-50: var(--color-base-850);
+  --theme-elevation-100: var(--color-base-800);
+  --theme-elevation-150: var(--color-base-750);
+  --theme-elevation-200: var(--color-base-700);
+  --theme-elevation-400: var(--color-base-450);
+  --theme-elevation-500: var(--color-base-500);
+  --theme-elevation-600: var(--color-base-300);
+  --theme-elevation-800: var(--color-base-100);
+  --theme-elevation-1000: var(--color-base-0);
+  --theme-text: rgba(255, 255, 255, 0.86);
+  --login-gold: var(--panel-gold-light);
+  --login-line: rgba(212, 185, 132, 0.22);
+
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  padding: 56px 24px;
+  overflow: hidden;
+  color: var(--theme-text);
+  background:
+    radial-gradient(ellipse 60% 55% at 78% 32%, rgba(22, 48, 79, 0.95) 0%, transparent 70%),
+    radial-gradient(ellipse 45% 40% at 12% 88%, rgba(184, 149, 90, 0.08) 0%, transparent 70%),
+    linear-gradient(160deg, #0d1a2c 0%, #08111d 55%, #050b14 100%);
+}
+/* thin gold frame around the whole screen, with a diamond at the middle of the top and bottom */
+.template-minimal::before {
+  content: '';
+  position: fixed;
+  inset: 22px;
+  z-index: -1;
+  pointer-events: none;
+  border: 1px solid rgba(212, 185, 132, 0.16);
+  background:
+    linear-gradient(45deg, transparent 45%, rgba(212, 185, 132, 0.55) 46% 54%, transparent 55%) 50% -4px / 9px 9px no-repeat,
+    linear-gradient(45deg, transparent 45%, rgba(212, 185, 132, 0.55) 46% 54%, transparent 55%) 50% calc(100% + 4px) / 9px 9px no-repeat;
+  animation: login-fade 1.2s ease both;
+}
+/* Lady Justice, gold, barely there, standing at the right edge */
+.template-minimal::after {
+  content: '';
+  position: fixed;
+  right: max(-40px, calc(50% - 760px));
+  bottom: -7vh;
+  z-index: -1;
+  height: 112vh;
+  aspect-ratio: 925 / 1855;
+  pointer-events: none;
+  background: linear-gradient(180deg, #e2c992 0%, #b8955a 55%, #6d5532 100%);
+  -webkit-mask: url('/images/lady-justice.png') center bottom / contain no-repeat;
+  mask: url('/images/lady-justice.png') center bottom / contain no-repeat;
+  opacity: 0.085;
+  animation: login-fade 1.8s ease both;
+}
+
+/* the card */
+.template-minimal .template-minimal__wrap {
+  position: relative;
+  box-sizing: border-box;
+  max-width: 452px;
+  padding: 38px 44px 0;
+  border: 1px solid rgba(212, 185, 132, 0.3);
+  border-radius: 4px;
+  background: linear-gradient(180deg, rgba(17, 30, 49, 0.88) 0%, rgba(9, 18, 31, 0.92) 100%);
+  box-shadow:
+    0 40px 90px -30px rgba(0, 0, 0, 0.75),
+    0 0 0 1px rgba(0, 0, 0, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  animation: login-rise 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+/* inner hairline: the card is framed twice, like the emblem */
+.template-minimal .template-minimal__wrap::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  pointer-events: none;
+  border: 1px solid rgba(212, 185, 132, 0.1);
+  border-radius: 2px;
+}
+/* gold corner brackets */
+.template-minimal .template-minimal__wrap::after {
+  --c: var(--login-gold);
+  content: '';
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--c), var(--c)) top left / 22px 1px,
+    linear-gradient(var(--c), var(--c)) top left / 1px 22px,
+    linear-gradient(var(--c), var(--c)) top right / 22px 1px,
+    linear-gradient(var(--c), var(--c)) top right / 1px 22px,
+    linear-gradient(var(--c), var(--c)) bottom left / 22px 1px,
+    linear-gradient(var(--c), var(--c)) bottom left / 1px 22px,
+    linear-gradient(var(--c), var(--c)) bottom right / 22px 1px,
+    linear-gradient(var(--c), var(--c)) bottom right / 1px 22px;
+  background-repeat: no-repeat;
+}
+
+/* emblem, name and bar (Brand.tsx → Logo) */
+.template-minimal .login__brand {
+  margin-bottom: 20px;
+}
+.template-minimal .panel-logo {
+  gap: 0;
+}
+.template-minimal .panel-emblem--lg {
+  width: 76px;
+  height: 76px;
+  font-size: 26px;
+  background: radial-gradient(circle at 50% 35%, #15263d 0%, var(--panel-navy) 75%);
+  box-shadow:
+    0 0 0 6px rgba(212, 185, 132, 0.05),
+    0 0 46px rgba(212, 185, 132, 0.16);
+}
+.template-minimal .panel-logo__role {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+  font-size: 10.5px;
+  letter-spacing: 0.32em;
+  color: var(--login-gold);
+}
+.template-minimal .panel-logo__name {
+  margin-top: 10px;
+  font-size: 31px;
+  color: #fff;
+}
+.template-minimal .panel-logo__bar {
+  margin-top: 6px;
+  font-size: 12.5px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.5);
+}
+.panel-rule {
+  display: inline-flex;
+  align-items: center;
+  width: 26px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, currentColor);
+}
+.panel-rule + .panel-rule,
+.panel-logo__role .panel-rule:last-child {
+  background: linear-gradient(90deg, currentColor, transparent);
+}
+.panel-rule i {
+  width: 5px;
+  height: 5px;
+  margin-left: auto;
+  border: 1px solid currentColor;
+  transform: rotate(45deg);
+}
+.panel-logo__role .panel-rule:last-child i {
+  margin: 0 auto 0 0;
+}
+
+/* greeting (LoginGreeting.tsx) */
+.login-greeting {
+  margin: 0 0 18px;
+  padding-top: 18px;
+  border-top: 1px solid var(--login-line);
+  text-align: center;
+}
+.login-greeting__title {
+  margin: 0;
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--login-gold);
+}
+.login-greeting__text {
+  margin: 4px 0 0;
+  font-size: 12.5px;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* fields */
+.template-minimal .login__form__inputWrap {
+  gap: 14px;
+}
+.template-minimal .field-label {
+  margin-bottom: 7px;
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.62);
+}
+.template-minimal .field-label .required {
+  color: var(--login-gold);
+}
+.template-minimal .field-type input {
+  height: 48px;
+  padding: 0 16px;
+  border: 1px solid rgba(212, 185, 132, 0.2);
+  border-radius: 4px;
+  font-size: 14.5px;
+  color: #fff;
+  background: rgba(255, 255, 255, 0.03);
+  box-shadow: none;
+  transition: border-color 0.25s, background-color 0.25s, box-shadow 0.25s;
+}
+.template-minimal .field-type input:hover {
+  border-color: rgba(212, 185, 132, 0.36);
+}
+.template-minimal .field-type input:focus,
+.template-minimal .field-type input:focus-visible {
+  outline: none;
+  border-color: var(--login-gold);
+  background: rgba(212, 185, 132, 0.05);
+  box-shadow: 0 0 0 3px rgba(212, 185, 132, 0.14);
+}
+/* browsers' autofill colours would turn the fields pale yellow */
+.template-minimal .field-type input:-webkit-autofill {
+  -webkit-text-fill-color: #fff;
+  -webkit-box-shadow: 0 0 0 40px #101d2f inset;
+  caret-color: #fff;
+}
+
+/* Payload's "forgot password" link: passwords are renewed by the site manager instead (LoginHelp) */
+.login__form > a[href$='/forgot'] {
+  display: none;
+}
+
+/* the gold button, with a slow light sweep on hover */
+.template-minimal .form-submit {
+  margin-top: 20px;
+}
+.template-minimal .form-submit .btn {
+  position: relative;
+  width: 100%;
+  height: 50px;
+  margin: 0;
+  overflow: hidden;
+  border: 0;
+  border-radius: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #07111f;
+  background: linear-gradient(135deg, #dcc391 0%, #c4a268 45%, #a8864c 100%);
+  box-shadow: 0 14px 30px -14px rgba(212, 185, 132, 0.55);
+  transition: box-shadow 0.3s, transform 0.3s;
+}
+.template-minimal .form-submit .btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 35%, rgba(255, 255, 255, 0.4) 50%, transparent 65%);
+  transform: translateX(-110%);
+  transition: transform 0.9s ease;
+}
+.template-minimal .form-submit .btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 36px -14px rgba(212, 185, 132, 0.7);
+}
+.template-minimal .form-submit .btn:hover::after {
+  transform: translateX(110%);
+}
+.template-minimal .form-submit .btn:disabled {
+  opacity: 0.7;
+}
+
+/* password help and the card's footer (LoginHelp.tsx) */
+.login-help {
+  margin: 18px 0 0;
+  font-size: 12px;
+  line-height: 1.65;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.45);
+}
+.login-help strong {
+  color: rgba(255, 255, 255, 0.8);
+}
+.login-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 24px -44px 0;
+  padding: 15px 44px 17px;
+  border-top: 1px solid var(--login-line);
+  font-size: 11.5px;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.38);
+}
+.login-footer__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  color: rgba(255, 255, 255, 0.62);
+  text-decoration: none;
+  transition: color 0.25s, gap 0.25s;
+}
+.login-footer__back:hover {
+  gap: 10px;
+  color: var(--login-gold);
+}
+
+/* error and info messages on the dark card */
+.template-minimal .form-submit + .field-error,
+.template-minimal .tooltip {
+  font-size: 12px;
+}
+
+@keyframes login-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+@keyframes login-fade {
+  from {
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .template-minimal::before,
+  .template-minimal::after,
+  .template-minimal .template-minimal__wrap {
+    animation: none;
+  }
+}
+
+/* phones: smaller frame and card, the statue centred behind the card */
+@media (max-width: 640px) {
+  .template-minimal {
+    padding: 40px 14px;
+  }
+  .template-minimal::before {
+    inset: 10px;
+  }
+  .template-minimal::after {
+    right: 50%;
+    height: 96vh;
+    transform: translateX(50%);
+    opacity: 0.06;
+  }
+  .template-minimal .template-minimal__wrap {
+    padding: 34px 24px 0;
+  }
+  .login-footer {
+    margin: 26px -24px 0;
+    padding: 14px 24px 16px;
+  }
+  .template-minimal .panel-logo__name {
+    font-size: 26px;
+  }
+}
+
+/* ------------------------------------------------------------ panel home: only the Welcome block */
+/* Payload's own widget board (section cards + "edit dashboard" menu) repeats the shortcuts and
+   overview of Welcome.tsx and lets widgets be dragged around: hidden to keep the home page simple */
+.modular-dashboard,
+.dashboard-breadcrumb-select {
+  display: none !important; // the board sets display:flex inline
+}
+
+/* ------------------------------------------------------------ side menu: fixed groups + footer */
+/* group titles are plain headings: they never fold (the arrow is hidden and clicks do nothing);
+   a group folded earlier is shown open too, since there is no longer a way to unfold it */
+.nav .nav-group__toggle {
+  pointer-events: none;
+  cursor: default;
+}
+.nav .nav-group__indicator {
+  display: none;
+}
+.nav .nav-group .rah-static,
+.nav .nav-group .rah-animating {
+  height: auto !important;
+  overflow: visible !important;
+}
+.nav .nav-group .rah-static > div,
+.nav .nav-group .rah-animating > div {
+  display: block !important;
+}
+.nav .nav-group {
+  margin-top: 22px;
+}
+
+/* site, account and sign-out (NavFooter.tsx), kept at the bottom of the menu */
+.nav .nav__wrap {
+  min-height: 100%;
+}
+.nav-footer {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(212, 185, 132, 0.16);
+}
+.nav .nav-footer .nav__link {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.62);
+}
+.nav .nav-footer a.nav__link:hover {
+  color: #fff;
+}
+.nav #nav-logout:hover {
+  color: #f0b4a8;
+  background: rgba(240, 120, 100, 0.08);
+}
+/* Payload's lone sign-out icon: replaced by "Çıkış yap" above */
+.nav .nav__controls {
+  display: none;
+}
+#nav-site { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M15%203h6v6%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M10%2014%2021%203%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M18%2013v6a2%202%200%200%201-2%202H5a2%202%200%200%201-2-2V8a2%202%200%200%201%202-2h6%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+#nav-account { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22M17.925%2020.056a6%206%200%200%200-11.851.001%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2211%22%20r%3D%224%22%3E%3C%2Fcircle%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%2210%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E"); }
+#nav-logout { --nav-icon: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2224%22%20height%3D%2224%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23000%22%20stroke-width%3D%221.6%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%20aria-hidden%3D%22true%22%3E%3Cpath%20d%3D%22m16%2017%205-5-5-5%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M21%2012H9%22%3E%3C%2Fpath%3E%3Cpath%20d%3D%22M9%2021H5a2%202%200%200%201-2-2V5a2%202%200%200%201%202-2h4%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E"); }
+
+/* --------------------------------------------------------------------------
+   Inner pages: lists and edit screens
+   Built on Payload's theme scale, so they suit both panel themes; gold marks what matters
+   (titles, the current tab, focus, published).
+   -------------------------------------------------------------------------- */
+
+.template-default {
+  --accent: var(--panel-gold-light);
+  --accent-soft: rgba(212, 185, 132, 0.12);
+  --accent-line: rgba(212, 185, 132, 0.28);
+}
+html[data-theme='light'] .template-default {
+  --accent: #8a6a34;
+  --accent-soft: rgba(138, 106, 52, 0.09);
+  --accent-line: rgba(138, 106, 52, 0.3);
+}
+
+/* top bar: a hairline instead of a hard edge */
+.app-header__bg {
+  border-bottom: 1px solid var(--theme-elevation-100);
+}
+
+/* page titles: display face, with a short gold rule under list titles */
+.list-header h1,
+.doc-header__title {
+  font-size: 34px;
+  line-height: 1.15;
+}
+.list-header__title-and-actions {
+  position: relative;
+  padding-bottom: 14px;
+}
+.list-header__title-and-actions::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 44px;
+  height: 2px;
+  background: var(--accent);
+}
+/* "Yeni oluştur" next to a list title */
+.list-create-new-doc__create-new-button.btn--style-pill {
+  border: 1px solid var(--accent-line);
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.list-create-new-doc__create-new-button.btn--style-pill:hover {
+  border-color: var(--accent);
+}
+
+/* ---------- lists: one framed table, hairline rows, gold hover */
+.collection-list .table {
+  overflow: hidden;
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 8px;
+  background: var(--theme-elevation-0);
+}
+.collection-list .table table {
+  border-collapse: collapse;
+}
+.collection-list .table thead th {
+  padding-top: 13px;
+  padding-bottom: 13px;
+  border-bottom: 1px solid var(--theme-elevation-100);
+  background: var(--theme-elevation-50);
+}
+.collection-list .table thead .field-label,
+.collection-list .table thead .sort-column__label {
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--theme-elevation-500);
+}
+.collection-list .table tbody tr,
+.collection-list .table tbody tr:nth-child(odd) {
+  background: none;
+  transition: background-color 0.2s;
+}
+.collection-list .table tbody tr + tr {
+  border-top: 1px solid var(--theme-elevation-100);
+}
+.collection-list .table tbody tr:hover {
+  background: var(--accent-soft);
+}
+.collection-list .table td {
+  padding-top: 15px;
+  padding-bottom: 15px;
+  vertical-align: middle;
+}
+/* the first column opens the record */
+.collection-list .table td:nth-child(2) a {
+  font-weight: 600;
+  color: var(--theme-elevation-900);
+  text-decoration: none;
+}
+.collection-list .table tr:hover td:nth-child(2) a {
+  color: var(--accent);
+}
+/* status and type as small labels */
+.cell-_status [class^='selected--'],
+.cell-type [class^='selected--'] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+  color: var(--theme-elevation-700);
+  background: var(--theme-elevation-100);
+}
+.cell-_status .selected--published {
+  color: var(--accent);
+  background: var(--accent-soft);
+}
+.cell-_status [class^='selected--']::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.8;
+}
+
+/* ---------- edit screens */
+/* tabs above the form (Düzenle · Sürümler · API) */
+.doc-tab {
+  position: relative;
+}
+.doc-tab--active::after {
+  content: '';
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: -1px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+/* the right-hand column (address, date, category…) reads as a side panel */
+.document-fields--has-sidebar .document-fields__sidebar-wrap {
+  border-left: 1px solid var(--theme-elevation-100);
+  background: linear-gradient(90deg, var(--theme-elevation-50), transparent 70%);
+}
+
+/* labels, help texts and fields */
+.template-default .field-label {
+  font-weight: 600;
+  color: var(--theme-elevation-800);
+}
+.template-default .field-description {
+  line-height: 1.55;
+  color: var(--theme-elevation-500);
+}
+.template-default .field-type input:not([type='checkbox']):not([type='radio']),
+.template-default .field-type textarea,
+.template-default .react-select .rs__control {
+  border-radius: 6px;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.template-default .field-type input:not([type='checkbox']):not([type='radio']):focus,
+.template-default .field-type textarea:focus,
+.template-default .react-select .rs__control--is-focused {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.template-default .rich-text-lexical .editor-container {
+  border-radius: 6px;
+}
+/* image fields: a dashed gold drop area */
+.template-default .upload .dropzone {
+  border: 1px dashed var(--accent-line);
+  border-radius: 8px;
+  background: var(--accent-soft);
+}
+
+/* grouped fields ("Google görünümü"…) and repeatable rows as cards */
+.template-default .group-field:not(.group-field--within-tab) > .group-field__wrap,
+.template-default .array-field .collapsible {
+  border: 1px solid var(--theme-elevation-100);
+  border-radius: 8px;
+}
+.template-default .group-field:not(.group-field--within-tab) > .group-field__wrap {
+  padding: 22px 24px 24px;
+  background: var(--theme-elevation-50);
+}
+/* Payload's own lines above and below a group: the card frame replaces them */
+.template-default .group-field--top-level {
+  border-top: 0;
+  border-bottom: 0;
+}
+.template-default .group-field__header {
+  margin-bottom: 4px;
+}
+.template-default .group-field__title {
+  font-family: var(--font-display), Georgia, serif;
+  font-size: 22px;
+  font-weight: 600;
+}
+
+/* tabs inside a form (Site bilgileri: Kimlik · Ana sayfa · Hakkımda · İletişim) */
+.tabs-field__tab-button {
+  font-weight: 500;
+}
+.tabs-field__tab-button:after {
+  background: var(--accent) !important;
+}
+.tabs-field__tab-button--active {
+  color: var(--accent);
+}
+
+/* secondary buttons (Önizleme, Taslak olarak kaydet…) */
+.btn--style-secondary {
+  --color: var(--accent);
+  --hover-color: var(--accent);
+  --btn-border: 1px solid var(--accent-line);
+  --hover-btn-border: 1px solid var(--accent);
+}

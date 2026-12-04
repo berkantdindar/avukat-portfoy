@@ -1,7 +1,7 @@
-import { slugField, type CollectionConfig } from 'payload'
+import type { CollectionConfig } from 'payload'
 
+import { lengthHint, SEO_DESCRIPTION, seoPreview, slugWithHint } from '../fields/seo'
 import { revalidateHooks } from '../hooks/revalidateSite'
-import { slugifyTurkish } from '../utilities/slugify'
 
 export const PracticeAreas: CollectionConfig = {
   slug: 'practice-areas',
@@ -10,23 +10,39 @@ export const PracticeAreas: CollectionConfig = {
   admin: {
     useAsTitle: 'title',
     defaultColumns: ['title', 'order'],
-    group: 'Site içeriği',
+    group: 'Site',
   },
   access: {
     read: () => true,
   },
   defaultSort: 'order',
   fields: [
-    { name: 'title', type: 'text', localized: true, label: 'Başlık', required: true },
-    slugField({ useAsSlug: 'title', slugify: slugifyTurkish, localized: true }),
+    {
+      name: 'title',
+      type: 'text',
+      localized: true,
+      label: 'Başlık',
+      required: true,
+      admin: {
+        description:
+          'Alanın herkesçe bilinen adını kullanın ("Kira Hukuku", "Boşanma ve Aile Hukuku" gibi). Google’da sayfa başlığı olarak şehirle birlikte görünür (örnek: "Kira Hukuku – Bursa").',
+      },
+    },
+    slugWithHint({ localized: true, example: 'siteniz.com/calisma-alanlari/kira-hukuku' }),
     {
       name: 'summary',
       type: 'textarea',
       localized: true,
       label: 'Kısa açıklama',
       maxLength: 200,
-      admin: { description: 'Ana sayfadaki kartlarda görünür.' },
+      admin: {
+        components: lengthHint(
+          'Çalışma alanları sayfasındaki kartta ve alan sayfasının başında görünür; ana sayfadaki kartta yalnızca ilk iki satırı çıkar, bu yüzden en önemli işleri başa yazın. Google da bu metni sayfanın açıklaması olarak gösterir. Bu alanda hangi işlerde yardımcı olduğunuzu bir iki cümleyle, sade bir dille anlatın (örnek: "Kira tespiti, tahliye ve kira alacağı davalarında danışmanlık ve temsil.").',
+          SEO_DESCRIPTION,
+        ),
+      },
     },
+    seoPreview('/calisma-alanlari', ['title'], ['summary'], { withCity: true }),
     {
       name: 'icon',
       type: 'select',

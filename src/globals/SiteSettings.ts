@@ -4,10 +4,10 @@ import { revalidateGlobal } from '../hooks/revalidateSite'
 
 export const SiteSettings: GlobalConfig = {
   slug: 'site-settings',
-  label: 'Site ayarları',
+  label: 'Site bilgileri',
   hooks: { afterChange: [revalidateGlobal] },
   admin: {
-    group: 'Ayarlar',
+    group: 'Site',
   },
   access: {
     read: () => true,

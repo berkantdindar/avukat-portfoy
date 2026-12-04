@@ -11,6 +11,7 @@ import { alternates, getT, href, resolveLocale } from '@/i18n/server'
 import type { Faq, PracticeArea } from '@/payload-types'
 import { getFaqs, getSiteSettings, telHref } from '@/lib/payload'
 import { toSlug } from '@/utilities/slugify'
+import { metaDescription } from '@/lib/meta'
 
 export const revalidate = 3600
 
@@ -19,7 +20,7 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await resolveLocale(params)
   const t = getT()
-  return { title: t.faq.metaTitle, description: t.faq.metaDescription, alternates: alternates('/sss') }
+  return { title: t.faq.metaTitle, description: await metaDescription(t.faq.metaDescription), alternates: alternates('/sss') }
 }
 
 type Group = {

@@ -6,6 +6,7 @@ import { FramedPortrait } from '@/components/Portrait'
 import { RichText } from '@/components/RichText'
 import { alternates, getT, resolveLocale } from '@/i18n/server'
 import { getSiteSettings, lawyerTitle } from '@/lib/payload'
+import { clipDescription } from '@/lib/seo'
 
 export const revalidate = 3600
 
@@ -16,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const settings = await getSiteSettings()
   return {
     title: getT().about.metaTitle,
-    description: settings.aboutShort || undefined,
+    description: clipDescription(settings.aboutShort),
     alternates: alternates('/hakkimda'),
   }
 }

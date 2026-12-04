@@ -1,7 +1,7 @@
-import { slugField, type CollectionConfig } from 'payload'
+import type { CollectionConfig } from 'payload'
 
+import { slugWithHint } from '../fields/seo'
 import { revalidateHooks } from '../hooks/revalidateSite'
-import { slugifyTurkish } from '../utilities/slugify'
 
 export const Categories: CollectionConfig = {
   slug: 'categories',
@@ -9,13 +9,13 @@ export const Categories: CollectionConfig = {
   hooks: revalidateHooks,
   admin: {
     useAsTitle: 'name',
-    group: 'Yayınlar',
+    group: false, // off the menu: chosen or added from a post's "Kategori" field
   },
   access: {
     read: () => true,
   },
   fields: [
     { name: 'name', type: 'text', localized: true, label: 'Kategori adı', required: true },
-    slugField({ useAsSlug: 'name', slugify: slugifyTurkish }),
+    slugWithHint({ useAsSlug: 'name', example: 'tuketici-hukuku', source: 'Kategori adından' }),
   ],
 }

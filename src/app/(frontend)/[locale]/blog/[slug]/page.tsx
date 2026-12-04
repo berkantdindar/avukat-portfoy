@@ -2,12 +2,14 @@ import { ArrowLeft, Calendar, Info } from 'lucide-react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound, permanentRedirect, redirect } from 'next/navigation'
 
 import { AppointmentStrip } from '@/components/AppointmentStrip'
 import { PostCard, postTypeLabel } from '@/components/Cards'
 import { PageHero } from '@/components/PageHero'
 import { RichText } from '@/components/RichText'
+import { ArticleJsonLd } from '@/components/StructuredData'
+import { OG_LOCALE } from '@/i18n/config'
 import { alternates, getT, href, resolveLocale } from '@/i18n/server'
 import type { Category } from '@/payload-types'
 import {
@@ -21,6 +23,7 @@ import {
   lawyerTitle,
   resolveImage,
 } from '@/lib/payload'
+import { clipDescription } from '@/lib/seo'
 
 export const revalidate = 3600
 
@@ -29,23 +32,30 @@ type Props = { params: Promise<{ locale: string; slug: string }> }
 const pathFor = (slug: string) => `/blog/${slug}`
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  await resolveLocale(params)
+  const locale = await resolveLocale(params)
   const post = await getPost(decodeURIComponent((await params).slug))
   if (!post) return {}
-  const image = resolveImage(post.coverImage, 'wide')
+  const [settings, slugs] = await Promise.all([getSiteSettings(), getSlugsByLocale('posts', post.id)])
   const title = post.seo?.title || post.title
-  const description = post.seo?.description || post.excerpt || undefined
-  const slugs = await getSlugsByLocale('posts', post.id)
+  const description = clipDescription(post.seo?.description || post.excerpt)
+  const category = typeof post.category === 'object' ? (post.category as Category | null) : null
   return {
     title,
     description,
     alternates: alternates(Object.fromEntries(Object.entries(slugs).map(([l, s]) => [l, pathFor(s)]))),
+    // a page-level openGraph replaces the layout's, so the shared fields are repeated here
     openGraph: {
       type: 'article',
       title,
       description,
+      url: href(pathFor(post.slug)),
+      siteName: lawyerTitle(settings),
+      locale: OG_LOCALE[locale],
       publishedTime: post.publishedAt || undefined,
-      images: image ? [{ url: image.url, width: image.width, height: image.height }] : undefined,
+      modifiedTime: post.updatedAt,
+      authors: [lawyerTitle(settings)],
+      ...(category && { section: category.name }),
+      // share image: ./opengraph-image.tsx (title over the cover photo, if any)
     },
   }
 }
@@ -59,6 +69,8 @@ export default async function PostPage({ params }: Props) {
     // slug from the other language: go to this language's version if it exists
     const translated = await findSlugInCurrentLocale('posts', slug)
     if (translated) permanentRedirect(href(pathFor(translated)))
+    // the post exists but is not translated yet: show this language's publication list
+    if (translated === null) redirect(href('/blog'))
     notFound()
   }
 
@@ -71,6 +83,11 @@ export default async function PostPage({ params }: Props) {
 
   return (
     <>
+      <ArticleJsonLd
+        post={post}
+        url={href(pathFor(post.slug))}
+        description={clipDescription(post.seo?.description || post.excerpt)}
+      />
       <PageHero
         title={post.title}
         crumbs={[{ href: href('/blog'), label: t.publications.label }, { label: post.title }]}

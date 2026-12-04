@@ -33,7 +33,7 @@ export const PRACTICE_AREAS: Area[] = [
     title: 'Gayrimenkul Hukuku',
     icon: 'house',
     formerSlugs: ['kira-ve-gayrimenkul-hukuku'],
-    summary: 'Tapu iptali ve tescil, ortaklığın giderilmesi, kira ve tahliye davaları.',
+    summary: 'Tapu iptali ve tescil, ortaklığın giderilmesi, ecrimisil, kira tespiti ve tahliye davaları ile taşınmaz sözleşmelerinden doğan uyuşmazlıkların takibi.',
     content: doc(
       p(
         'Gayrimenkul hukuku, taşınmazlara ilişkin her türlü işlemde tarafların sahip olduğu yasal hakları ve bu hakların sınırlarını ele alan hukuk dalıdır. Ev, arsa, arazi, iş yeri ve inşaat gibi taşınmaz mülkiyetine konu olan varlıklarla ilgili uyuşmazlıklar bu alanda değerlendirilir.',
@@ -60,7 +60,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'İş Hukuku',
     icon: 'briefcase',
-    summary: 'İşe iade, kıdem ve ihbar tazminatı, işçilik alacakları ve iş kazaları.',
+    summary: 'İşe iade, kıdem ve ihbar tazminatı, fazla mesai ve diğer işçilik alacakları ile iş kazası davalarında işçi ve işverenlere danışmanlık ve dava takibi.',
     content: doc(
       p(
         'İş hukuku, işçi ile işveren arasındaki ilişkileri, tarafların karşılıklı hak ve yükümlülüklerini ve işyerine ilişkin mevzuatı konu alır. Bireysel iş hukuku; çalışma şartları, ücret ve prim ödemeleri, sosyal haklar, fesih sonucu doğan tazminatlar ile iş sağlığı ve güvenliği gibi konuları kapsar.',
@@ -85,7 +85,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Aile Hukuku',
     icon: 'family',
-    summary: 'Anlaşmalı ve çekişmeli boşanma, velayet, nafaka ve mal rejimi davaları.',
+    summary: 'Anlaşmalı ve çekişmeli boşanma, velayet, nafaka ve mal rejimi davaları ile aile içi şiddete karşı koruma tedbiri taleplerinde danışmanlık ve takip.',
     content: doc(
       p(
         'Aile hukuku, medeni hukukun aile ile ilgili konuları düzenleyen dalıdır ve temel kaynağını Türk Medeni Kanunu oluşturur. Nişanlanma, evlenme, boşanma, mal rejimleri, aile konutu, soybağı, evlat edinme, velayet ve nafaka bu alanın başlıca konularıdır; kadın ve çocuk hakları da aile hukukunun ilgi alanı içinde yer alır.',
@@ -109,7 +109,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Miras Hukuku',
     icon: 'scroll',
-    summary: 'Veraset ilamı, vasiyetnamenin iptali, tenkis ve mirasın reddi davaları.',
+    summary: 'Veraset ilamı, mirasın paylaşımı, vasiyetnamenin iptali, tenkis, muris muvazaası ve mirasın reddi davalarında mirasçılara danışmanlık ve dava takibi.',
     content: doc(
       p(
         'Miras hukuku, bir kişinin ölümü ya da gaipliğine karar verilmesi hâlinde geride bıraktığı malvarlığının kimlere, hangi oranda ve nasıl geçeceğini düzenler. Bu intikal sürecinin esas ve usullerini belirlerken mirasçıların haklarını da açıklığa kavuşturur.',
@@ -132,7 +132,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Ceza Hukuku',
     icon: 'gavel',
-    summary: 'Suç duyurusu, ifade ve sorgu süreçleri, ceza davalarında müdafilik.',
+    summary: 'Soruşturma ve kovuşturma aşamalarında şüpheli, sanık ve mağdurlara hukuki yardım: suç duyurusu, ifade ve sorgu süreçleri, müdafilik ve katılan vekilliği.',
     content: doc(
       p(
         'Ceza hukuku; hangi davranışların suç sayılacağını, bu davranışların hangi koşullarda suç oluşturacağını ve karşılığında uygulanacak yaptırımları belirleyen hukuk dalıdır. Soruşturma ve kovuşturma boyunca izlenecek usul kuralları da bu alanın konusudur.',
@@ -156,7 +156,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Ticaret Hukuku',
     icon: 'company',
-    summary: 'Şirketler, ticari sözleşmeler, kıymetli evrak ve ortaklık uyuşmazlıkları.',
+    summary: 'Şirket kuruluşu ve kurumsal işleyiş, ticari sözleşmeler, çek ve senet alacakları ile ortaklar arasındaki uyuşmazlıklarda danışmanlık ve dava takibi.',
     content: doc(
       p(
         'Ticaret hukuku; ticari işletmeleri, ticaret şirketlerinin kuruluşunu, işleyişini ve sona ermesini, kıymetli evrakı ve sigorta ilişkilerini düzenleyen özel hukuk dalıdır. Ticari işletme hukuku, şirketler hukuku, kıymetli evrak hukuku ve sigorta hukuku alanlarında danışmanlık ve dava takibi yürütülür.',
@@ -183,7 +183,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'İcra ve İflas Hukuku',
     icon: 'file',
-    summary: 'İcra takipleri, borca itiraz, itirazın iptali, menfi tespit ve istirdat.',
+    summary: 'İcra takiplerinin başlatılması ve yürütülmesi, borca itiraz, itirazın iptali, menfi tespit ve istirdat davaları ile ihtiyati haciz süreçlerinde destek.',
     content: doc(
       p(
         'İcra ve iflas hukuku, alacaklı ile borcunu ödemeyen borçlu arasındaki ilişkiyi ve alacağın devlet gücüyle nasıl tahsil edileceğini düzenler. Takibin başlatılması kadar hangi yolla ve hangi usulle yürütüleceği de sonucu doğrudan etkiler.',
@@ -206,7 +206,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Tüketici Hukuku',
     icon: 'shield',
-    summary: 'Ayıplı mal ve hizmet, hakem heyeti başvuruları ve tüketici davaları.',
+    summary: 'Ayıplı mal ve hizmet, kredi, abonelik ve mesafeli satış uyuşmazlıklarında tüketici hakem heyeti başvuruları ve tüketici mahkemesindeki davaların takibi.',
     content: doc(
       p(
         'Tüketici hukuku; tüketicinin sağlığını, güvenliğini ve ekonomik çıkarlarını korumayı, zararlarının giderilmesini ve bilinçlendirilmesini amaçlayan, “tüketici hakları” temelinde şekillenen hukuk dalıdır. Bu hakların kapsamını ve korunma yollarını düzenler.',
@@ -230,7 +230,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Sigorta Hukuku',
     icon: 'umbrella',
-    summary: 'Trafik kazası, kasko ve hayat sigortası tazminatları ile rücu davaları.',
+    summary: 'Trafik kazasından doğan maddi ve manevi tazminat, kasko, hayat ve ferdi kaza sigortası talepleri ile sigorta şirketlerinin rücu davalarında takip.',
     content: doc(
       p(
         'Sigorta hukuku, sigorta ilişkisinde tarafların birbirlerine karşı borç ve yükümlülüklerini ve bu ilişkiden doğan uyuşmazlıklarda izlenecek yolları düzenler. Bireylerin özel menfaatlerini çeşitli risklere karşı güvenceye alan özel sigortalar ile kanunla kurulan sosyal sigortalar olmak üzere iki ana kola ayrılır.',
@@ -254,7 +254,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Sözleşmeler ve Borçlar Hukuku',
     icon: 'handshake',
-    summary: 'Sözleşme hazırlama ve inceleme, haksız fiil ve sebepsiz zenginleşme.',
+    summary: 'Sözleşmelerin hazırlanması ve incelenmesi, sözleşmeye aykırılık, haksız fiil ve sebepsiz zenginleşmeden doğan alacak ve tazminat taleplerinin takibi.',
     content: doc(
       p(
         'Sözleşmeler ve borçlar hukuku, kişilerin özgür iradeleriyle sözleşme yapma serbestisini ve bu serbestinin sınırlarını düzenler; tarafların yükümlülüklerini belirler ve sözleşmeye aykırılık hâlinde başvurulacak yolları gösterir.',
@@ -290,7 +290,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'İdare Hukuku',
     icon: 'landmark',
-    summary: 'İptal ve tam yargı davaları, kamulaştırma ve belediye cezaları.',
+    summary: 'İdari işlemlere karşı iptal ve tam yargı davaları, kamulaştırma ve kamulaştırmasız el atma, kentsel dönüşüm, belediye cezaları ve kamu ihale davaları.',
     content: doc(
       p(
         'İdare hukuku, kişilere tanınan hak ve özgürlükler ile kamuya tanınan yetki ve ayrıcalıklar arasındaki dengeyi sağlayan, temeli Anayasa’da yer alan hukuk dalıdır. İdarenin örgütlenmesini ve faaliyetlerini kurallara bağlayarak kişilerin hak ve özgürlüklerini güvence altına alır.',
@@ -312,7 +312,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Vergi Hukuku',
     icon: 'coins',
-    summary: 'Vergi ve ceza ihbarnamelerine karşı davalar, uzlaşma ve idari başvurular.',
+    summary: 'Vergi ve ceza ihbarnamelerine karşı davalar, uzlaşma görüşmeleri, vergi idaresine başvurular, gümrük vergisi uyuşmazlıkları ve vergi hacizlerinin takibi.',
     content: doc(
       p(
         'Vergi hukuku, devlet ile vatandaş arasındaki vergi ilişkisini; vergi ödevlerinin niteliğini, tahsil usullerini, vergi kabahat ve suçlarını ve vergi uyuşmazlıklarının idari ve yargısal yollarla çözümünü düzenler.',
@@ -332,7 +332,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Sosyal Güvenlik Hukuku',
     icon: 'heart',
-    summary: 'Hizmet tespiti, emeklilik ve yaşlılık aylığı, SGK başvuruları ve davaları.',
+    summary: 'Hizmet tespiti, yaşlılık aylığı ve emeklilik, yurt dışı borçlanması, işsizlik ve genel sağlık sigortası konularında SGK başvuruları ve dava takibi.',
     content: doc(
       p(
         'Sosyal güvenlik hukuku; hastalık, iş kazası, meslek hastalığı, malullük, analık, işsizlik, yaşlılık ve ölüm gibi sosyal risklerin kişiler üzerindeki etkilerini gidermeyi amaçlayan kuralları kapsar.',
@@ -355,7 +355,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Yabancılar ve Vatandaşlık Hukuku',
     icon: 'globe',
-    summary: 'Vatandaşlık, çalışma ve oturma izni, tanıma ve tenfiz, taşınmaz edinimi.',
+    summary: 'Vatandaşlık, çalışma ve oturma izni başvuruları, yabancı mahkeme kararlarının tanınması ve tenfizi ile yabancıların taşınmaz ve şirket işlemleri.',
     content: doc(
       p(
         'Milletlerarası özel hukuk, yabancılık unsuru taşıyan özel hukuk ilişkilerinde uygulanacak hukuku, Türk mahkemelerinin yetkisini ve yabancı mahkeme kararlarının tanınması ile tenfizini konu alır.',
@@ -382,7 +382,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Kişiler Hukuku',
     icon: 'person',
-    summary: 'İsim ve yaş düzeltme, kişilik hakları, vesayet ve gaiplik davaları.',
+    summary: 'Nüfus kaydında isim ve yaş düzeltme, kişilik hakkı ihlalinden doğan tazminat, unutulma hakkı, vasi atanması ve gaiplik davalarında danışmanlık.',
     content: doc(
       p(
         'Kişiler hukuku, medeni hukukun kişilerin ehliyetlerini, kişisel durumlarını, hısımlık ilişkilerini, yerleşim yerini ve kişiliğin başlangıcı, sona ermesi ve korunmasını düzenleyen alt dalıdır. Eşitlik, özgürlük, kişiye saygı ve kişiliğin korunması bu alanın temel ilkeleridir.',
@@ -409,7 +409,7 @@ export const PRACTICE_AREAS: Area[] = [
   {
     title: 'Kat Mülkiyeti Hukuku',
     icon: 'apartment',
-    summary: 'Aidat alacakları, kat malikleri kurulu kararları ve kat karşılığı inşaat.',
+    summary: 'Aidat ve ortak gider alacakları, kat malikleri kurulu kararlarının iptali, yönetici ve yönetim planı uyuşmazlıkları ile kat karşılığı inşaat davaları.',
     content: doc(
       p(
         'Kat mülkiyeti, tamamlanmış bir yapının daire, büro, dükkân ve depo gibi bağımsız kullanılmaya elverişli bölümleri üzerinde kurulan mülkiyet hakkıdır. Eşya hukukunun bir alt dalı olan kat mülkiyeti hukuku; bu mülkiyeti, irtifak haklarını, diğer ayni hakları ve şerhleri konu alır.',
@@ -442,7 +442,7 @@ const EN_SERVICES = 'Services in this area'
 export const PRACTICE_AREAS_EN: AreaText[] = [
   {
     title: 'Real Estate Law',
-    summary: 'Title deed cases, partition of co-owned property, tenancy and eviction.',
+    summary: 'Title deed annulment and registration, partition of co-owned property, unlawful occupation, rent determination, eviction and real estate contract disputes.',
     content: doc(
       p(
         'Real estate law deals with the rights of the parties, and the limits of those rights, in every kind of transaction involving immovable property. Disputes over houses, land, plots, business premises and construction fall within this area.',
@@ -468,7 +468,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Employment Law',
-    summary: 'Reinstatement, severance and notice pay, receivables and work accidents.',
+    summary: 'Reinstatement, severance and notice pay, overtime and other employee claims, and work accident cases; advice and litigation for employees and employers.',
     content: doc(
       p(
         'Employment law governs the relationship between employees and employers, their mutual rights and obligations, and workplace legislation. Individual employment law covers working conditions, wages and bonuses, social rights, compensation on termination, and occupational health and safety.',
@@ -492,7 +492,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Family Law',
-    summary: 'Uncontested and contested divorce, custody, alimony and matrimonial property.',
+    summary: 'Uncontested and contested divorce, custody, alimony and matrimonial property cases, and protective orders against domestic violence.',
     content: doc(
       p(
         'Family law is the branch of civil law that deals with family matters, based mainly on the Turkish Civil Code. Engagement, marriage, divorce, matrimonial property regimes, the family home, parentage, adoption, custody and maintenance are its main subjects; the rights of women and children also fall within its scope.',
@@ -515,7 +515,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Inheritance Law',
-    summary: 'Inheritance certificates, annulment of wills, reduction and renunciation.',
+    summary: 'Inheritance certificates, division of estates, annulment of wills, reduction and collusive transfer cases, and renunciation of inheritance.',
     content: doc(
       p(
         'Inheritance law determines to whom, in what shares and how a person’s estate passes on death or a declaration of absence. It sets out the rules of this transfer and clarifies the rights of the heirs.',
@@ -537,7 +537,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Criminal Law',
-    summary: 'Complaints, statements and questioning, defence and victim representation.',
+    summary: 'Legal support to suspects, defendants and victims in investigation and trial: criminal complaints, statements and questioning, defence and representation.',
     content: doc(
       p(
         'Criminal law defines which acts are crimes, the conditions under which they constitute an offence and the sanctions that apply. The procedural rules followed during investigation and prosecution are also part of this area.',
@@ -560,7 +560,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Commercial Law',
-    summary: 'Companies, commercial contracts and shareholder disputes.',
+    summary: 'Company formation and corporate matters, commercial contracts, collection of cheques and promissory notes, and disputes between shareholders.',
     content: doc(
       p(
         'Commercial law is the branch of private law that governs commercial enterprises, the formation, operation and dissolution of companies, negotiable instruments and insurance relationships. Advice and representation are provided in commercial enterprise, company, negotiable instruments and insurance law.',
@@ -586,7 +586,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Enforcement & Bankruptcy',
-    summary: 'Enforcement proceedings, objections, annulment and restitution actions.',
+    summary: 'Starting and conducting enforcement proceedings, objections to debts, actions to set aside objections, negative declaratory and restitution actions.',
     content: doc(
       p(
         'Enforcement and bankruptcy law governs the relationship between a creditor and a debtor who does not pay, and how a receivable is collected with the authority of the state. How and by which procedure proceedings are pursued matters as much as starting them.',
@@ -608,7 +608,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Consumer Law',
-    summary: 'Defective goods and services, consumer arbitration and contract disputes.',
+    summary: 'Defective goods and services, credit, subscription and distance sales disputes; applications to consumer arbitration committees and consumer court cases.',
     content: doc(
       p(
         'Consumer law aims to protect consumers’ health, safety and economic interests, to remedy their losses and to raise awareness, and is shaped around consumer rights. It sets out the scope of these rights and how they are protected.',
@@ -631,7 +631,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Insurance Law',
-    summary: 'Traffic accident, motor and life insurance claims, and recourse actions.',
+    summary: 'Compensation for traffic accidents, motor, life and personal accident insurance claims, disaster-related insurance claims and insurers’ recourse actions.',
     content: doc(
       p(
         'Insurance law governs the obligations of the parties to an insurance relationship and the remedies available when disputes arise. It has two main branches: private insurance, which protects individual interests against various risks, and social insurance established by law.',
@@ -654,7 +654,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Contract & Obligations Law',
-    summary: 'Drafting and reviewing contracts, tort and unjust enrichment claims.',
+    summary: 'Drafting and reviewing contracts, and pursuing claims arising from breach of contract, tort and unjust enrichment, including damages for loss and distress.',
     content: doc(
       p(
         'Contract and obligations law governs the freedom to contract and its limits, sets out the parties’ obligations and the remedies available when a contract is breached.',
@@ -689,7 +689,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Administrative Law',
-    summary: 'Annulment and compensation actions, expropriation, fines and procurement.',
+    summary: 'Annulment and full-remedy actions against administrative acts, expropriation and de facto seizure, urban renewal, municipal fines and public procurement.',
     content: doc(
       p(
         'Administrative law balances the rights and freedoms of individuals against the powers and privileges of public authorities, and is grounded in the Constitution. By subjecting the organisation and activities of the administration to rules, it safeguards individual rights.',
@@ -710,7 +710,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Tax Law',
-    summary: 'Challenging tax assessments and penalties, settlement and applications.',
+    summary: 'Challenging tax assessments and penalties, settlement negotiations, applications to the tax office, customs duty disputes and tax-related attachments.',
     content: doc(
       p(
         'Tax law governs the tax relationship between the state and citizens: the nature of tax obligations, collection procedures, tax offences and the resolution of tax disputes through administrative and judicial channels.',
@@ -729,7 +729,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Social Security Law',
-    summary: 'Service determination, pensions, SGK applications and insurance cases.',
+    summary: 'Service determination, old-age pensions and retirement, foreign service credit, unemployment and health insurance; SGK applications and court cases.',
     content: doc(
       p(
         'Social security law covers the rules that aim to offset the effects of social risks such as illness, workplace accidents, occupational disease, disability, maternity, unemployment, old age and death.',
@@ -751,7 +751,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Foreigners & Citizenship Law',
-    summary: 'Citizenship, work and residence permits, recognition and enforcement.',
+    summary: 'Citizenship, work and residence permit applications, recognition and enforcement of foreign judgments, and property and company matters for foreigners.',
     content: doc(
       p(
         'Private international law deals with the law applicable to private relationships with a foreign element, the jurisdiction of Turkish courts, and the recognition and enforcement of foreign judgments.',
@@ -777,7 +777,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Law of Persons',
-    summary: 'Name and age correction, personality rights, guardianship and absence.',
+    summary: 'Correction of name and age in civil registers, compensation for violations of personality rights, the right to be forgotten, guardianship and absence.',
     content: doc(
       p(
         'The law of persons is the branch of civil law that governs legal capacity, personal status, kinship, domicile, and the beginning, end and protection of personality. Equality, freedom, respect for the person and protection of personality are its core principles.',
@@ -803,7 +803,7 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
   },
   {
     title: 'Condominium Law',
-    summary: 'Maintenance fees, owners’ assembly resolutions and flat-for-land deals.',
+    summary: 'Maintenance fee and shared cost claims, annulment of owners’ assembly resolutions, manager and management plan disputes, and flat-for-land construction.',
     content: doc(
       p(
         'Condominium ownership is the right of ownership established over the independently usable units of a completed building, such as flats, offices, shops and storage rooms. As a sub-branch of property law, condominium law covers this ownership, easements, other real rights and annotations.',

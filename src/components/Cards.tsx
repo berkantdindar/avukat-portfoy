@@ -98,10 +98,21 @@ export function PracticeAreaCard({ area }: { area: PracticeArea }) {
   )
 }
 
-/** Card grid; `children` (e.g. a call-to-action tile) is placed after the cards. */
-export function PracticeAreaGrid({ areas, children }: { areas: PracticeArea[]; children?: ReactNode }) {
+/**
+ * Card grid; `children` (e.g. a call-to-action tile) is placed after the cards.
+ * `full` shows each summary whole; otherwise it is cut to two lines (home page, which fits one screen).
+ */
+export function PracticeAreaGrid({
+  areas,
+  full = false,
+  children,
+}: {
+  areas: PracticeArea[]
+  full?: boolean
+  children?: ReactNode
+}) {
   return (
-    <div className="areas">
+    <div className={full ? 'areas areas--full' : 'areas'}>
       {areas.map((area) => (
         <PracticeAreaCard key={area.id} area={area} />
       ))}

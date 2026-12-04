@@ -6,6 +6,7 @@ import { ContactBand } from '@/components/ContactBand'
 import { PageHero } from '@/components/PageHero'
 import { alternates, getT, resolveLocale } from '@/i18n/server'
 import { getPracticeAreas, getSiteSettings } from '@/lib/payload'
+import { metaDescription } from '@/lib/meta'
 
 export const revalidate = 3600
 
@@ -16,7 +17,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const t = getT()
   return {
     title: t.areas.metaTitle,
-    description: t.areas.metaDescription,
+    description: await metaDescription(t.areas.metaDescription, {
+      areas: (await getPracticeAreas()).map((a) => a.title).join(', '),
+    }),
     alternates: alternates('/calisma-alanlari'),
   }
 }
@@ -37,7 +40,7 @@ export default async function PracticeAreasPage({ params }: Props) {
       <section className="section section--paper">
         <div className="container">
           {areas.length > 0 ? (
-            <PracticeAreaGrid areas={areas}>
+            <PracticeAreaGrid areas={areas} full>
               <AppointmentStrip
                 settings={settings}
                 title={t.areas.ctaTitle}

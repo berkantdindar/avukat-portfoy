@@ -135,16 +135,19 @@ export interface UserAuthOperations {
  */
 export interface Post {
   id: number;
+  /**
+   * Konuyu açıkça söyleyen bir başlık seçin. İnsanların Google’a yazacağı kelimeleri içeren başlıklar ("Kira Artışı Nasıl Hesaplanır?" gibi) aramalarda daha kolay bulunur.
+   */
   title: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
-  /**
-   * Listelerde ve paylaşımlarda görünen kısa açıklama.
-   */
   excerpt?: string | null;
+  /**
+   * İsteğe bağlı. Yazının başında ve bağlantı paylaşıldığında önizlemede görünür. Yatay (geniş) bir görsel seçin; yüklerken "Alternatif metin" alanını doldurmayı unutmayın.
+   */
   coverImage?: (number | null) | Media;
   content: {
     root: {
@@ -162,16 +165,16 @@ export interface Post {
     [k: string]: unknown;
   };
   type: 'article' | 'blog';
+  /**
+   * Yazının konusu; sitede başlığın üstünde görünür. Listede yoksa yanındaki + düğmesiyle yeni kategori ekleyin (ör. Aile Hukuku).
+   */
   category?: (number | null) | Category;
   publishedAt?: string | null;
+  /**
+   * Bu bölüm, yazının Google aramalarında nasıl görüneceğini belirler. Doldurmak zorunlu değildir: boş bırakırsanız başlık ve özet kullanılır. Yine de kısa, açık ve insanların arayacağı kelimeleri içeren bir başlık ve açıklama, yazınızın aramalarda bulunmasını ve tıklanmasını kolaylaştırır. Avukatlık meslek kuralları gereği "uzman", "en iyi", "garantili sonuç" gibi ifadeler kullanmayın.
+   */
   seo?: {
-    /**
-     * Boş bırakılırsa yazının başlığı kullanılır.
-     */
     title?: string | null;
-    /**
-     * Google sonuçlarında görünen açıklama (en fazla 160 karakter).
-     */
     description?: string | null;
   };
   updatedAt: string;
@@ -185,7 +188,7 @@ export interface Post {
 export interface Media {
   id: number;
   /**
-   * Görseli kısaca tarif edin. Erişilebilirlik ve SEO için kullanılır.
+   * Görselde ne olduğunu bir cümleyle yazın (örnek: "Bursa Adliyesi binasının dış cephesi"). Görme engelli ziyaretçilerin kullandığı ekran okuyucular bu metni sesli okur, Google da görselin ne olduğunu bu metinden anlar. Başına "resim" veya "görsel" yazmanıza gerek yok.
    */
   alt: string;
   updatedAt: string;
@@ -270,15 +273,15 @@ export interface Press {
  */
 export interface PracticeArea {
   id: number;
+  /**
+   * Alanın herkesçe bilinen adını kullanın ("Kira Hukuku", "Boşanma ve Aile Hukuku" gibi). Google’da sayfa başlığı olarak şehirle birlikte görünür (örnek: "Kira Hukuku – Bursa").
+   */
   title: string;
   /**
    * When enabled, the slug will auto-generate from the title field on save and autosave.
    */
   generateSlug?: boolean | null;
   slug: string;
-  /**
-   * Ana sayfadaki kartlarda görünür.
-   */
   summary?: string | null;
   /**
    * Kartlarda gösterilen simge.

@@ -1327,6 +1327,11 @@ a.topbar__item:hover {
   overflow: hidden;
   transition: color 0.5s var(--ease);
 }
+/* practice-areas page: the whole summary, the cards of a row keep one height */
+.areas--full .area p {
+  display: block;
+  overflow: visible;
+}
 .area__more {
   justify-self: start;
   display: inline-flex;
@@ -1705,7 +1710,7 @@ a.topbar__item:hover {
   margin-top: 0;
 }
 .about-page__bio .prose h2 {
-  max-width: 22ch;
+  /* max-width: 35ch; */
   font-size: clamp(30px, 3vw, 40px);
   line-height: 1.2;
 }
@@ -2988,6 +2993,8 @@ a.cta__item:hover {
   color: var(--gold-deep);
   text-decoration: underline;
   text-underline-offset: 3px;
+  /* long source addresses wrap instead of widening the page */
+  overflow-wrap: anywhere;
 }
 .prose ul,
 .prose ol {

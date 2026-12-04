@@ -4,6 +4,7 @@ import { getT, href } from '@/i18n/server'
 import type { ReactNode } from 'react'
 
 import { LadyJustice, Ornament } from './Ornaments'
+import { BreadcrumbJsonLd } from './StructuredData'
 
 type Crumb = { href?: string; label: string }
 
@@ -21,6 +22,7 @@ export function PageHero({ title, label, description, crumbs = [], children }: P
 
   return (
     <section className="page-hero">
+      <BreadcrumbJsonLd trail={trail} />
       <LadyJustice className="page-hero__watermark" />
       <div className="container page-hero__inner">
         <div className="page-hero__content">

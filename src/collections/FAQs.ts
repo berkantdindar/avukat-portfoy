@@ -4,12 +4,12 @@ import { revalidateHooks } from '../hooks/revalidateSite'
 
 export const FAQs: CollectionConfig = {
   slug: 'faqs',
-  labels: { singular: 'Soru', plural: 'Sıkça sorulan sorular' },
+  labels: { singular: 'Soru', plural: 'Sık sorulan sorular' },
   hooks: revalidateHooks,
   admin: {
     useAsTitle: 'question',
     defaultColumns: ['question', 'practiceArea', 'order'],
-    group: 'Site içeriği',
+    group: 'Site',
   },
   access: {
     read: () => true,

@@ -6,6 +6,7 @@ import { PageHero } from '@/components/PageHero'
 import { POST_TYPES, type PostType } from '@/collections/Posts'
 import { alternates, getT, href, resolveLocale } from '@/i18n/server'
 import { getPosts } from '@/lib/payload'
+import { metaDescription } from '@/lib/meta'
 
 type Props = {
   params: Promise<{ locale: string }>
@@ -17,7 +18,7 @@ export async function generateMetadata({ params }: Pick<Props, 'params'>): Promi
   const t = getT()
   return {
     title: t.publications.metaTitle,
-    description: t.publications.metaDescription,
+    description: await metaDescription(t.publications.metaDescription),
     alternates: alternates('/blog'),
   }
 }

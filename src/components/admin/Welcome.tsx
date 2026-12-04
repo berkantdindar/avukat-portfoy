@@ -1,14 +1,13 @@
 import {
   ArrowUpRight,
   FileText,
-  Image as ImageIcon,
   MessageCircleQuestion,
   Newspaper,
   PenLine,
   Scale,
   Settings,
 } from 'lucide-react'
-import { headers } from 'next/headers'
+import { siteUrl } from './siteUrl'
 import type { ServerProps } from 'payload'
 
 /*
@@ -26,19 +25,10 @@ const CONTENT: { slug: Collection; label: string; titleField: string; icon: type
 ]
 
 const PLURAL: Record<Collection, string> = {
-  posts: 'Yazılar',
-  press: 'Basın haberleri',
-  faqs: 'Sıkça sorulan sorular',
+  posts: 'Blog / Makale',
+  press: 'Basında',
+  faqs: 'Sık sorulan sorular',
   'practice-areas': 'Çalışma alanları',
-}
-
-/** The public site's address: NEXT_PUBLIC_SITE_URL, or the panel host without "panel.". */
-async function siteUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL
-  const h = await headers()
-  const host = (h.get('x-forwarded-host') ?? h.get('host') ?? 'localhost:3000').replace(/^panel\./, '')
-  const proto = h.get('x-forwarded-proto') ?? (host.startsWith('localhost') ? 'http' : 'https')
-  return `${proto}://${host}`
 }
 
 const relative = new Intl.RelativeTimeFormat('tr', { numeric: 'auto' })
@@ -72,7 +62,9 @@ export async function Welcome({ payload, user }: ServerProps) {
   const admin = payload.config.routes.admin
   const [site, counts, recentLists] = await Promise.all([
     siteUrl(),
-    Promise.all(CONTENT.map(({ slug }) => payload.count({ collection: slug }).then((r) => r.totalDocs))),
+    Promise.all(
+      CONTENT.map(({ slug }) => payload.count({ collection: slug }).then((r) => r.totalDocs)),
+    ),
     Promise.all(
       CONTENT.map(async ({ slug, label, titleField, icon }) => {
         const { docs } = await payload.find({
@@ -103,15 +95,40 @@ export async function Welcome({ payload, user }: ServerProps) {
     .sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
     .slice(0, 6)
 
-  const name = (user as { name?: string | null; username?: string | null } | undefined)
+  const name = user as { name?: string | null; username?: string | null } | undefined
   const greeting = name?.name?.split(' ')[0] || name?.username
 
   const actions = [
-    { href: `${admin}/collections/posts/create`, icon: PenLine, title: 'Yeni yazı', text: 'Makale veya blog yazısı' },
-    { href: `${admin}/collections/press/create`, icon: Newspaper, title: 'Yeni basın haberi', text: 'Basında çıkan bir haber' },
-    { href: `${admin}/collections/faqs/create`, icon: MessageCircleQuestion, title: 'Yeni soru', text: 'SSS bölümüne ekleyin' },
-    { href: `${admin}/collections/media/create`, icon: ImageIcon, title: 'Görsel yükle', text: 'Kapak, portre, logo' },
-    { href: `${admin}/globals/site-settings`, icon: Settings, title: 'Site ayarları', text: 'İletişim, hakkımda, ana sayfa' },
+    {
+      href: `${admin}/collections/posts/create`,
+      icon: PenLine,
+      title: 'Yeni yazı',
+      text: 'Makale veya blog',
+    },
+    {
+      href: `${admin}/collections/press/create`,
+      icon: Newspaper,
+      title: 'Yeni basın haberi',
+      text: 'Basında çıkan bir haber',
+    },
+    {
+      href: `${admin}/collections/faqs/create`,
+      icon: MessageCircleQuestion,
+      title: 'Yeni soru',
+      text: 'Sık sorulan sorulara ekleyin',
+    },
+    {
+      href: `${admin}/collections/practice-areas`,
+      icon: Scale,
+      title: 'Çalışma alanları',
+      text: 'Hizmet verilen alanlar',
+    },
+    {
+      href: `${admin}/globals/site-settings`,
+      icon: Settings,
+      title: 'Site bilgileri',
+      text: 'İletişim, hakkımda, ana sayfa',
+    },
   ]
 
   return (
@@ -121,7 +138,8 @@ export async function Welcome({ payload, user }: ServerProps) {
           <p className="welcome__overline">Yönetim paneli</p>
           <h1 className="welcome__title">Hoş geldiniz{greeting ? `, ${greeting}` : ''}</h1>
           <p className="welcome__lead">
-            Sitenin bütün içeriği buradan yönetilir. Kaydettiğiniz değişiklikler sitede hemen görünür.
+            Sitenin bütün içeriği buradan yönetilir. Kaydettiğiniz değişiklikler sitede hemen
+            görünür.
           </p>
         </div>
         <a className="welcome__site" href={site} target="_blank" rel="noopener noreferrer">
@@ -151,7 +169,12 @@ export async function Welcome({ payload, user }: ServerProps) {
               {recent.map(({ key, label, title, href, updatedAt, draft, icon: Icon }) => (
                 <li key={key}>
                   <a href={href}>
-                    <Icon size={16} strokeWidth={1.6} aria-hidden="true" className="welcome__recent-icon" />
+                    <Icon
+                      size={16}
+                      strokeWidth={1.6}
+                      aria-hidden="true"
+                      className="welcome__recent-icon"
+                    />
                     <span className="welcome__recent-title">{title}</span>
                     {draft && <span className="welcome__badge">Taslak</span>}
                     <span className="welcome__recent-meta">
@@ -180,8 +203,8 @@ export async function Welcome({ payload, user }: ServerProps) {
             ))}
           </ul>
           <p className="welcome__hint">
-            İngilizce metinler için kaydı açıp sağ üstteki dil seçiminden <b>English</b>’e geçin. İngilizcesi
-            girilmeyen yazı ve haberler İngilizce sitede gösterilmez.
+            İngilizce metinler için kaydı açıp sağ üstteki dil seçiminden <b>English</b>’e geçin.
+            İngilizcesi girilmeyen yazı ve haberler İngilizce sitede gösterilmez.
           </p>
         </div>
       </div>

@@ -7,7 +7,7 @@ export const Media: CollectionConfig = {
   labels: { singular: 'Görsel', plural: 'Medya' },
   hooks: revalidateHooks,
   admin: {
-    group: 'Site içeriği',
+    group: false, // off the menu: images are uploaded or chosen where they are used
   },
   access: {
     read: () => true,
@@ -19,7 +19,10 @@ export const Media: CollectionConfig = {
       localized: true,
       label: 'Alternatif metin',
       required: true,
-      admin: { description: 'Görseli kısaca tarif edin. Erişilebilirlik ve SEO için kullanılır.' },
+      admin: {
+        description:
+          'Görselde ne olduğunu bir cümleyle yazın (örnek: "Bursa Adliyesi binasının dış cephesi"). Görme engelli ziyaretçilerin kullandığı ekran okuyucular bu metni sesli okur, Google da görselin ne olduğunu bu metinden anlar. Başına "resim" veya "görsel" yazmanıza gerek yok.',
+      },
     },
   ],
   upload: {

@@ -138,7 +138,8 @@ type SluggedCollection = 'practice-areas' | 'posts'
 
 /**
  * A slug may come from another language (language switcher, old link). Finds the document by
- * its slug in any language and returns its slug in the current one, or null if unknown.
+ * its slug in any language and returns its slug in the current one: null if the document exists
+ * but has no version in the current language, undefined if no document has that slug.
  */
 export const findSlugInCurrentLocale = async (collection: SluggedCollection, slug: string) => {
   const payload = await getPayloadClient()
@@ -164,7 +165,7 @@ export const findSlugInCurrentLocale = async (collection: SluggedCollection, slu
     })
     return (doc?.slug as string | null | undefined) ?? null
   }
-  return null
+  return undefined
 }
 
 /** The document's slug in every language that has one (for hreflang links). */

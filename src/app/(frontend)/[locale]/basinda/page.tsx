@@ -7,6 +7,7 @@ import { PageHero } from '@/components/PageHero'
 import { PressList } from '@/components/PressList'
 import { alternates, getT, href, resolveLocale } from '@/i18n/server'
 import { getPress, getSiteSettings } from '@/lib/payload'
+import { metaDescription } from '@/lib/meta'
 
 export const revalidate = 3600
 
@@ -18,7 +19,7 @@ type Props = {
 export async function generateMetadata({ params }: Pick<Props, 'params'>): Promise<Metadata> {
   await resolveLocale(params)
   const t = getT()
-  return { title: t.press.metaTitle, description: t.press.metaDescription, alternates: alternates('/basinda') }
+  return { title: t.press.metaTitle, description: await metaDescription(t.press.metaDescription), alternates: alternates('/basinda') }
 }
 
 export default async function PressPage({ params, searchParams }: Props) {

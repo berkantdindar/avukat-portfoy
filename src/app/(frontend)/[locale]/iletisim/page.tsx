@@ -17,6 +17,7 @@ import {
   telHref,
   whatsappHref,
 } from '@/lib/payload'
+import { metaDescription } from '@/lib/meta'
 
 export const revalidate = 3600
 
@@ -25,7 +26,7 @@ type Props = { params: Promise<{ locale: string }> }
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await resolveLocale(params)
   const t = getT()
-  return { title: t.contact.metaTitle, description: t.contact.metaDescription, alternates: alternates('/iletisim') }
+  return { title: t.contact.metaTitle, description: await metaDescription(t.contact.metaDescription), alternates: alternates('/iletisim') }
 }
 
 type Channel = { key: string; href: string; external?: boolean; icon: ReactNode; label: string; value: string }

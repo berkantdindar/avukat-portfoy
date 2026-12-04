@@ -1,7 +1,7 @@
 import { ArrowRight, CalendarCheck, Mail, Phone } from 'lucide-react'
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { notFound, permanentRedirect } from 'next/navigation'
+import { notFound, permanentRedirect, redirect } from 'next/navigation'
 
 import { FaqJsonLd, FaqList } from '@/components/FaqList'
 import { PageHero } from '@/components/PageHero'
@@ -17,6 +17,7 @@ import {
   getSlugsByLocale,
   telHref,
 } from '@/lib/payload'
+import { clipDescription } from '@/lib/seo'
 
 export const revalidate = 3600
 
@@ -31,10 +32,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params
   const area = await getPracticeArea(decodeURIComponent(slug))
   if (!area) return {}
-  const slugs = await getSlugsByLocale('practice-areas', area.id)
+  const [slugs, settings] = await Promise.all([getSlugsByLocale('practice-areas', area.id), getSiteSettings()])
   return {
-    title: area.title,
-    description: area.summary || undefined,
+    // "Tüketici Hukuku – Bursa": people search for the area together with the city
+    title: settings.city ? `${area.title} – ${settings.city}` : area.title,
+    description: clipDescription(area.summary),
     alternates: alternates(Object.fromEntries(Object.entries(slugs).map(([l, s]) => [l, pathFor(s)]))),
   }
 }
@@ -48,6 +50,8 @@ export default async function PracticeAreaPage({ params }: Props) {
     // slug from the other language (e.g. via the language switcher): go to this language's slug
     const translated = await findSlugInCurrentLocale('practice-areas', slug)
     if (translated) permanentRedirect(href(pathFor(translated)))
+    // the area exists but is not translated yet: show this language's list of areas
+    if (translated === null) redirect(href('/calisma-alanlari'))
     notFound()
   }
 

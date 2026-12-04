@@ -4,6 +4,8 @@ import type { Locale } from './config'
 const tr = {
   meta: {
     roleSuffix: 'Avukat',
+    /** home page title after the name, e.g. "Bursa Avukat" */
+    roleWithCity: '{city} Avukat',
   },
   common: {
     honorific: 'Av.',
@@ -78,7 +80,8 @@ const tr = {
   },
   areas: {
     metaTitle: 'Çalışma alanları',
-    metaDescription: 'Danışmanlık ve dava takibi hizmeti verilen hukuk alanları.',
+    /** {areas} is filled with the practice area titles */
+    metaDescription: '{inCity} danışmanlık ve dava takibi verilen hukuk alanları: {areas}.',
     label: 'Hizmetler',
     title: 'Çalışma alanları',
     description: 'Danışmanlık ve dava takibi hizmeti verdiğim başlıca hukuk alanları.',
@@ -97,7 +100,8 @@ const tr = {
   },
   publications: {
     metaTitle: 'Yayınlar',
-    metaDescription: 'Hukuki gelişmeler ve mevzuat üzerine makale ve blog yazıları.',
+    metaDescription:
+      '{name} tarafından hazırlanan makale ve blog yazıları: mevzuat değişiklikleri, içtihatlar ve hukuki süreçler üzerine bilgilendirici içerikler.',
     label: 'Yayınlar',
     title: 'Makale ve yazılar',
     description: 'Hukuki gelişmeler, mevzuat değişiklikleri ve bilgilendirici yazılar.',
@@ -114,7 +118,7 @@ const tr = {
   },
   press: {
     metaTitle: 'Basında',
-    metaDescription: 'Basında yer alan haber ve röportajlar.',
+    metaDescription: '{name} hakkında basında yer alan haberler, röportajlar ve hukuki konulardaki görüşleri.',
     label: 'Basında',
     title: 'Basında yer alan haberler',
     description: 'Hakkımda çıkan haber, röportaj ve görüş yazıları.',
@@ -123,7 +127,8 @@ const tr = {
   },
   faq: {
     metaTitle: 'Sıkça sorulan sorular',
-    metaDescription: 'Hukuki süreçler hakkında sıkça sorulan sorular ve cevapları.',
+    metaDescription:
+      'Hukuki süreçler ve sık karşılaşılan konular hakkında merak edilen sorular, kısa ve anlaşılır cevaplarıyla; konulara göre düzenlenmiştir.',
     label: 'SSS',
     title: 'Sıkça sorulan sorular',
     description: 'Hukuki süreçlerle ilgili en çok merak edilen konular.',
@@ -152,7 +157,8 @@ const tr = {
   },
   contact: {
     metaTitle: 'İletişim',
-    metaDescription: 'İletişim bilgileri, adres ve çalışma saatleri.',
+    metaDescription:
+      '{name}: {city} ofis adresi, telefon, e-posta, çalışma saatleri ve yol tarifi. Randevu talebi için iletişim bilgileri.',
     label: 'İletişim',
     title: 'İletişim bilgileri',
     description: 'Görüşme talebiniz veya sorularınız için telefon, WhatsApp ya da aşağıdaki form üzerinden bana ulaşabilirsiniz.',
@@ -222,6 +228,7 @@ export type Dictionary = typeof tr
 const en: Dictionary = {
   meta: {
     roleSuffix: 'Attorney at Law',
+    roleWithCity: 'Attorney at Law in {city}',
   },
   common: {
     honorific: 'Atty.',
@@ -296,7 +303,7 @@ const en: Dictionary = {
   },
   areas: {
     metaTitle: 'Practice areas',
-    metaDescription: 'Areas of law in which legal advice and litigation services are provided.',
+    metaDescription: 'Areas of law in which legal advice and litigation services are provided {inCity}: {areas}.',
     label: 'Services',
     title: 'Practice areas',
     description: 'The main areas of law in which I provide legal advice and represent clients.',
@@ -315,7 +322,8 @@ const en: Dictionary = {
   },
   publications: {
     metaTitle: 'Publications',
-    metaDescription: 'Articles and blog posts on legal developments and legislation.',
+    metaDescription:
+      'Articles and blog posts by {name} on legislative changes, case law and legal procedures in Türkiye.',
     label: 'Publications',
     title: 'Articles and insights',
     description: 'Legal developments, changes in legislation and informative articles.',
@@ -331,7 +339,7 @@ const en: Dictionary = {
   },
   press: {
     metaTitle: 'Press',
-    metaDescription: 'News coverage and interviews.',
+    metaDescription: 'News coverage, interviews and legal commentary featuring {name}.',
     label: 'Press',
     title: 'In the press',
     description: 'News coverage, interviews and opinion pieces.',
@@ -340,7 +348,8 @@ const en: Dictionary = {
   },
   faq: {
     metaTitle: 'Frequently asked questions',
-    metaDescription: 'Frequently asked questions and answers about legal proceedings.',
+    metaDescription:
+      'Frequently asked questions about legal proceedings and common legal matters, with short and clear answers organised by topic.',
     label: 'FAQ',
     title: 'Frequently asked questions',
     description: 'The topics clients ask about most.',
@@ -369,7 +378,8 @@ const en: Dictionary = {
   },
   contact: {
     metaTitle: 'Contact',
-    metaDescription: 'Contact details, address and office hours.',
+    metaDescription:
+      '{name}: office address in {city}, phone, email, office hours and directions for booking a consultation.',
     label: 'Contact',
     title: 'Contact details',
     description: 'For an appointment or any questions, reach me by phone, WhatsApp or the form below.',

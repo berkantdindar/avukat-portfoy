@@ -14,6 +14,7 @@ import { Posts } from './collections/Posts'
 import { PracticeAreas } from './collections/PracticeAreas'
 import { Press } from './collections/Press'
 import { Users } from './collections/Users'
+import { PANEL_TRANSLATIONS_TR } from './i18n/panelTranslations'
 import { FAVICON_SVG, svgDataUri } from './lib/favicon'
 import { SiteSettings } from './globals/SiteSettings'
 
@@ -40,14 +41,21 @@ export default buildConfig({
         Icon: '/components/admin/Brand#Icon',
       },
       beforeNavLinks: ['/components/admin/Brand#NavBrand'],
+      // site, account and sign-out written out at the bottom of the menu
+      afterNavLinks: ['/components/admin/NavFooter#NavFooter'],
       providers: ['/components/admin/PanelFonts#PanelFonts'],
       // greeting, quick actions and recent content above the default collection cards
       beforeDashboard: ['/components/admin/Welcome#Welcome'],
+      // no e-mail password reset: tells the user whom to ask instead
+      afterLogin: ['/components/admin/LoginHelp#LoginHelp'],
+      beforeLogin: ['/components/admin/LoginGreeting#LoginGreeting'],
     },
   },
   i18n: {
     supportedLanguages: { tr },
     fallbackLanguage: 'tr',
+    // clearer wording for some of Payload's Turkish texts ("yerel ayar" → "dil" …)
+    translations: { tr: PANEL_TRANSLATIONS_TR },
   },
   // content is entered per language in the panel; missing translations fall back to Turkish
   localization: {
