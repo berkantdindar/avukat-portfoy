@@ -39,7 +39,7 @@ const GROUPS = [
   '.press-headlines > *',
   '.cta__items > *',
   '.timeline > li',
-  '.career-table > li',
+  '.career-list > li',
 ]
 
 const STAGGER_MS = 75

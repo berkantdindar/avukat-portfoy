@@ -43,39 +43,37 @@ export default async function AboutPage({ params }: Props) {
       />
 
       <section className="section">
-        <div className="container about" style={{ alignItems: 'start' }}>
-          <div>
-            <span className="overline">{t.about.biography}</span>
-            <div style={{ marginTop: 20 }}>
-              {settings.about ? (
-                <RichText data={settings.about} />
-              ) : (
-                settings.aboutShort && (
-                  <div className="prose">
-                    <p>{settings.aboutShort}</p>
-                  </div>
-                )
-              )}
-            </div>
+        <div className="container about-page">
+          <div className="about-page__portrait">
+            <FramedPortrait settings={settings} priority />
+          </div>
 
-            {career.length > 0 && (
-              <div style={{ marginTop: 56 }}>
-                <h2 style={{ fontSize: 26 }}>{t.about.career}</h2>
-                <ul className="career-table">
-                  {career.map((row) => (
-                    <li key={row.id}>
-                      <span className="career__year">{row.year}</span>
-                      <span>{row.description}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+          <div className="about-page__bio">
+            <span className="overline">{t.about.biography}</span>
+            {settings.about ? (
+              <RichText data={settings.about} />
+            ) : (
+              settings.aboutShort && (
+                <div className="prose">
+                  <p>{settings.aboutShort}</p>
+                </div>
+              )
             )}
           </div>
 
-          <div className="about__media">
-            <FramedPortrait settings={settings} priority />
-          </div>
+          {career.length > 0 && (
+            <div className="about-page__career">
+              <h2>{t.about.career}</h2>
+              <ol className="career-list">
+                {career.map((row) => (
+                  <li key={row.id}>
+                    <span className="career-list__year">{row.year}</span>
+                    <span>{row.description}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          )}
         </div>
       </section>
 
