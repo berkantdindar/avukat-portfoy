@@ -25,6 +25,12 @@ her push siteyi kendiliğinden yeniden yayınlar.
 3. Proje açılınca **Connect** düğmesine basın, **Connection pooling** açık olsun ve
    `postgresql://…` ile başlayan adresi kopyalayın. Bu adres **gizlidir** (şifre içerir): bir
    yere yapıştırmanız gereken iki yer var, Vercel (adım 3) ve aktarma betiği (adım 5).
+4. **Sunucu gücü:** **Branches** → `production` → **Computes** → **Edit** → boyut aralığı
+   **en az 0.25 CU, en çok 2 CU** olsun (genelde varsayılan budur) → **Save**. Normalde 0.25'te
+   çalışır, yük gelince kendiliğinden büyür, yük bitince küçülür. Boşta kalınca 5 dakikada
+   uykuya geçer; site sayfaları önbellekten verdiği için çoğu ziyarette veritabanı hiç uyanmaz.
+   Ücretsiz plan ayda 100 CU-saat verir: ayda bir **Billing / Usage** ekranından harcamaya göz
+   atın; hızlı tükeniyorsa üst sınırı 1 CU'ya indirin.
 
 ## 3. Vercel: projeyi oluşturun
 
@@ -67,6 +73,10 @@ bağlanana kadar ikisi de Vercel adresi olur:
 4. **Deployments** → en üstteki → **⋯ → Redeploy**. Değişkenler ancak yeni derlemede geçerli olur.
 
 `ALLOW_INDEXING` değişkenini **eklemeyin**. O eklenene kadar site Google'a kapalıdır.
+
+**Yapay zekâ botlarını kapatın:** Proje → **Firewall** → **Bot Management** → **AI Bots** →
+**Block** → kaydedin. İçerik toplayan yapay zekâ tarayıcıları ücretsiz kotayı boşuna harcamasın
+diye. Google, Bing ve WhatsApp gibi arama ve önizleme botları bundan etkilenmez.
 
 ## 5. Yereldeki içeriği canlıya aktarın (bir kez)
 

@@ -77,6 +77,10 @@ export default buildConfig({
     pool: {
       connectionString: process.env.DATABASE_URL || '',
     },
+    // Outside production Payload syncs the tables to the code on its own ("push"). Only allowed
+    // on the local Docker database: a script run from this computer against Neon (set-password,
+    // upload-media) must never change the live tables; they change only through migrations.
+    push: /@(127\.0\.0\.1|localhost)[:/]/.test(process.env.DATABASE_URL || ''),
   }),
   sharp,
   plugins: [

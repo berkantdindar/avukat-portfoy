@@ -21,6 +21,9 @@ import { clipDescription } from '@/lib/seo'
 
 export const revalidate = 3600
 
+/** No page is built in advance: each one is rendered on its first visit, then served from cache. */
+export const generateStaticParams = () => []
+
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
 const pathFor = (slug: string) => `/calisma-alanlari/${slug}`

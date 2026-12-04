@@ -31,11 +31,26 @@ $container = 'avukat-postgres'
 $running = docker ps --filter "name=^$container$" --format '{{.Names}}'
 if ($running -ne $container) { throw "Yerel veritabanı konteyneri ($container) çalışmıyor. Önce: docker compose up -d" }
 
-$neonUrl = Read-Secret 'Neon bağlantı adresi (postgresql://...)'
-if ($neonUrl -notmatch '^postgres(ql)?://') { throw 'Bu bir Neon bağlantı adresine benzemiyor (postgresql:// ile başlamalı).' }
+$pasted = Read-Secret 'Neon bağlantı adresi (postgresql://...)'
+# Neon'un Connect penceresinden adres yerine bir kod parçası kopyalanmış olabilir
+# (DATABASE_URL=..., psql '...'): içindeki adres alınır
+$found = [regex]::Match($pasted, "postgres(ql)?://[^\s'`"]+")
+if (-not $found.Success) {
+  $hint = if ($pasted.Length -eq 0) { 'hiçbir şey yapıştırılmadı (sağ tıkla ya da Ctrl+Shift+V ile deneyin)' } else { "$($pasted.Length) karakter geldi, başı: '$($pasted.Substring(0, [Math]::Min(10, $pasted.Length)))...'" }
+  throw "Bu bir Neon bağlantı adresine benzemiyor: $hint. Neon > Connect penceresinde 'postgresql://' ile başlayan adresi kopyalayın."
+}
+$neonUrl = $found.Value
 if ($neonUrl -notmatch 'sslmode=') { $neonUrl += ($(if ($neonUrl.Contains('?')) { '&' } else { '?' }) + 'sslmode=require') }
-$blobToken = Read-Secret 'Vercel Blob anahtarı (vercel_blob_rw_...)'
-if ($blobToken -notmatch '^vercel_blob_rw_') { throw 'Bu bir Vercel Blob anahtarına benzemiyor (vercel_blob_rw_ ile başlamalı).' }
+$pasted = Read-Secret 'Vercel Blob anahtarı (vercel_blob_rw_...)'
+# BLOB_READ_WRITE_TOKEN="..." satırı kopyalanmışsa da içindeki anahtar alınır
+$found = [regex]::Match($pasted, 'vercel_blob_rw_[A-Za-z0-9_]+')
+if (-not $found.Success) {
+  $hint = if ($pasted.Length -eq 0) { 'hiçbir şey yapıştırılmadı' }
+    elseif ($pasted -match 'postgres(ql)?://') { 'yine Neon adresi yapıştırıldı, panoda hâlâ o duruyor' }
+    else { "$($pasted.Length) karakter geldi" }
+  throw "Bu bir Vercel Blob anahtarına benzemiyor ($hint). vercel_blob_rw_ ile başlayan değeri kopyalayın."
+}
+$blobToken = $found.Value
 
 # bu pencere için geçerli; .env dosyasındaki yerel ayarların önüne geçer
 $env:DATABASE_URL = $neonUrl
