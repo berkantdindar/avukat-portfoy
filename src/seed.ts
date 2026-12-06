@@ -10,6 +10,7 @@ import { getPayload } from 'payload'
 import { APPROACH } from './content/approach'
 import { AREA_FAQS } from './content/areaFaqs'
 import { SELF_REPRESENTATION_FAQ } from './content/faqs'
+import { PRESS_ITEMS } from './content/press'
 import { doc, h, p, ul } from './content/lexical'
 import { PRACTICE_AREAS, PRACTICE_AREAS_EN } from './content/practiceAreas'
 import { PROFILE } from './content/profile'
@@ -39,27 +40,6 @@ const faqs = [
     answerEn: 'Bringing related contracts, correspondence, official notifications and your ID makes the assessment easier.',
     answer: 'Konuyla ilgili sözleşmeler, yazışmalar, tebligatlar ve kimlik belgenizi getirmeniz değerlendirmeyi kolaylaştırır.',
     area: null,
-  },
-  {
-    question: 'Anlaşmalı boşanma ne kadar sürer?',
-    questionEn: 'How long does an uncontested divorce take?',
-    answerEn: 'When the parties agree on all matters, the case is usually concluded at a single hearing. The duration may vary with the court’s workload.',
-    answer: 'Tarafların tüm konularda anlaştığı durumlarda dava genellikle tek duruşmada sonuçlanır. Süre, mahkemenin iş yüküne göre değişebilir.',
-    area: 'Aile Hukuku',
-  },
-  {
-    question: 'İşten çıkarıldım, ne yapmalıyım?',
-    questionEn: 'I have been dismissed. What should I do?',
-    answerEn: 'Applying to a mediator is mandatory before filing a reinstatement or receivables claim. As the deadlines for this application are short, it is advisable to seek legal support without delay.',
-    answer: 'İşe iade veya alacak davası açmadan önce arabulucuya başvuru zorunludur. Bu başvurunun süreleri kısa olduğundan vakit kaybetmeden hukuki destek almanız önerilir.',
-    area: 'İş Hukuku',
-  },
-  {
-    question: 'Kiracı kira bedelini ödemezse ne olur?',
-    questionEn: 'What happens if a tenant does not pay the rent?',
-    answerEn: 'If rent is not paid, remedies such as a formal notice, enforcement proceedings and an eviction case are available. Which one is appropriate depends on the terms of the lease.',
-    answer: 'Kira bedelinin ödenmemesi halinde ihtarname, icra takibi ve tahliye davası gibi yollara başvurulabilir. Hangi yolun uygun olduğu sözleşmenin içeriğine göre belirlenir.',
-    area: 'Gayrimenkul Hukuku',
   },
   ...AREA_FAQS,
 ]
@@ -176,29 +156,19 @@ for (const post of posts) {
   })
 }
 
-// Sample posts and press items are Turkish only: the English site lists only translated ones.
-// Sample press mentions — placeholder outlets and links, replace in the panel
-const pressItems = [
-  {
-    title: 'Kira artışlarında yeni dönem: Avukatlar uyarıyor',
-    outlet: 'Örnek Gazete',
-    publishedAt: daysAgo(15),
-    excerpt: 'Konut kiralarında uygulanacak artış oranlarına ilişkin değerlendirmeler.',
-  },
-  {
-    title: 'İşçi alacaklarında arabuluculuk süreci nasıl işliyor?',
-    outlet: 'Yerel Haber Portalı',
-    publishedAt: daysAgo(48),
-    excerpt: 'Zorunlu arabuluculuk sürecinin işleyişi ve dikkat edilmesi gereken süreler.',
-  },
-  {
-    title: 'Miras paylaşımında sık yapılan hatalar',
-    outlet: 'Hukuk Dergisi',
-    publishedAt: daysAgo(90),
-  },
-]
-for (const item of pressItems) {
-  await payload.create({ collection: 'press', data: { ...item, url: 'https://example.com/' } })
+// Press coverage (both languages)
+for (const item of PRESS_ITEMS) {
+  const created = await payload.create({
+    collection: 'press',
+    data: {
+      title: item.title,
+      outlet: item.outlet,
+      publishedAt: `${item.publishedAt}T12:00:00.000Z`,
+      url: item.url,
+      excerpt: item.excerpt,
+    },
+  })
+  await payload.update({ collection: 'press', id: created.id, locale: 'en', data: { title: item.titleEn, excerpt: item.excerptEn } })
 }
 
 // Portrait: upload once (seed-assets/avukat-portre.jpg), reuse on later runs
@@ -273,5 +243,5 @@ await payload.updateGlobal({
   },
 })
 
-console.log('Seed complete: 16 practice areas, 51 FAQs, 3 categories, 4 posts (1 draft), 3 press items, site settings.')
+console.log('Seed complete: 21 practice areas, 111 FAQs, 3 categories, 4 posts (1 draft), 10 press items, site settings.')
 process.exit(0)

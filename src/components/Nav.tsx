@@ -9,6 +9,8 @@ import { isActivePath, type NavLink } from './navigation'
 
 type Props = {
   brand: ReactNode
+  /** language and theme switches; stay visible next to the menu button on small screens */
+  tools: ReactNode
   links: NavLink[]
   homeHref: string
   appointmentHref: string
@@ -16,7 +18,7 @@ type Props = {
 }
 
 /** Sticky header with desktop nav and the mobile dropdown. Links and labels come from the server. */
-export function HeaderShell({ brand, links, homeHref, appointmentHref, labels }: Props) {
+export function HeaderShell({ brand, tools, links, homeHref, appointmentHref, labels }: Props) {
   const pathname = usePathname()
   const [open, setOpen] = useState(false)
 
@@ -40,31 +42,35 @@ export function HeaderShell({ brand, links, homeHref, appointmentHref, labels }:
       <div className="container header__inner">
         {brand}
 
-        <nav className="nav" aria-label={labels.main}>
-          <ul className="nav__list">
-            {links.map((link) => (
-              <li key={link.href}>
-                <Link href={link.href} className="nav__link" aria-current={current(link.href)}>
-                  {link.label}
-                </Link>
-              </li>
-            ))}
-          </ul>
-          <Link href={appointmentHref} className="btn btn--outline-gold btn--sm">
-            <CalendarCheck size={16} aria-hidden="true" /> {labels.appointment}
-          </Link>
-        </nav>
+        <div className="header__end">
+          <nav className="nav" aria-label={labels.main}>
+            <ul className="nav__list">
+              {links.map((link) => (
+                <li key={link.href}>
+                  <Link href={link.href} className="nav__link" aria-current={current(link.href)}>
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href={appointmentHref} className="btn btn--outline-gold btn--sm">
+              <CalendarCheck size={16} aria-hidden="true" /> {labels.appointment}
+            </Link>
+          </nav>
 
-        <button
-          type="button"
-          className="nav-toggle"
-          aria-expanded={open}
-          aria-controls="mobile-nav"
-          aria-label={open ? labels.close : labels.open}
-          onClick={() => setOpen((v) => !v)}
-        >
-          {open ? <X size={22} /> : <Menu size={22} />}
-        </button>
+          <div className="header__tools">{tools}</div>
+
+          <button
+            type="button"
+            className="nav-toggle"
+            aria-expanded={open}
+            aria-controls="mobile-nav"
+            aria-label={open ? labels.close : labels.open}
+            onClick={() => setOpen((v) => !v)}
+          >
+            {open ? <X size={22} /> : <Menu size={22} />}
+          </button>
+        </div>
       </div>
 
       <div id="mobile-nav" className="mobile-nav" data-open={open}>

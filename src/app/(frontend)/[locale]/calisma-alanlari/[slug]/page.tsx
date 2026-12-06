@@ -27,8 +27,8 @@ export const generateStaticParams = () => []
 type Props = { params: Promise<{ locale: string; slug: string }> }
 
 const pathFor = (slug: string) => `/calisma-alanlari/${slug}`
-/** Questions shown on an area page; the rest are on the FAQ page. */
-const AREA_FAQ_LIMIT = 3
+/** Questions shown on an area page (an area has five to eight); all are also on the FAQ page. */
+const AREA_FAQ_LIMIT = 10
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   await resolveLocale(params)

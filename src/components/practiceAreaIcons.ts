@@ -4,6 +4,7 @@ import {
   Building2,
   Car,
   Coins,
+  CreditCard,
   FileText,
   Gavel,
   Globe,
@@ -11,7 +12,10 @@ import {
   HeartHandshake,
   House,
   IdCard,
+  KeyRound,
   Landmark,
+  Laptop,
+  Lightbulb,
   MessagesSquare,
   Scale,
   ScrollText,
@@ -29,7 +33,7 @@ export const PRACTICE_AREA_ICONS: Record<string, { label: string; Icon: LucideIc
   heart: { label: 'Kalp / el sıkışma (sosyal güvenlik)', Icon: HeartHandshake },
   briefcase: { label: 'Çanta (iş)', Icon: Briefcase },
   gavel: { label: 'Tokmak (ceza)', Icon: Gavel },
-  house: { label: 'Ev (kira, gayrimenkul)', Icon: House },
+  house: { label: 'Ev (gayrimenkul)', Icon: House },
   landmark: { label: 'Kamu binası (idare)', Icon: Landmark },
   company: { label: 'Şirket binası (ticaret)', Icon: Building2 },
   apartment: { label: 'Apartman (kat mülkiyeti)', Icon: Building },
@@ -43,6 +47,10 @@ export const PRACTICE_AREA_ICONS: Record<string, { label: string; Icon: LucideIc
   car: { label: 'Araç (trafik kazası)', Icon: Car },
   health: { label: 'Sağlık (malpraktis)', Icon: Stethoscope },
   globe: { label: 'Dünya (yabancılar hukuku)', Icon: Globe },
+  key: { label: 'Anahtar (kira)', Icon: KeyRound },
+  laptop: { label: 'Bilgisayar (bilişim, KVKK)', Icon: Laptop },
+  lightbulb: { label: 'Ampul (marka, patent, telif)', Icon: Lightbulb },
+  card: { label: 'Banka kartı (bankacılık)', Icon: CreditCard },
 }
 
 export const practiceAreaIcon = (key?: string | null): LucideIcon =>

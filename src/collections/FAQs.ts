@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { showOnHome } from '../fields/showOnHome'
 import { revalidateHooks } from '../hooks/revalidateSite'
 
 export const FAQs: CollectionConfig = {
@@ -8,7 +9,7 @@ export const FAQs: CollectionConfig = {
   hooks: revalidateHooks,
   admin: {
     useAsTitle: 'question',
-    defaultColumns: ['question', 'practiceArea', 'order'],
+    defaultColumns: ['question', 'practiceArea', 'order', 'showOnHome'],
     group: 'Site',
   },
   access: {
@@ -35,5 +36,8 @@ export const FAQs: CollectionConfig = {
       defaultValue: 0,
       admin: { position: 'sidebar', description: 'Küçük sayı önce gösterilir.' },
     },
+    showOnHome(
+      'Ana sayfada en fazla 5 soru gösterilir; işaretlediğiniz sorular Sıra değerine göre önce gelir. Hiç soru işaretlemezseniz ya da 5’ten az işaretlerseniz kalan yerler kendiliğinden doldurulur (önce genel sorular, sonra her çalışma alanının ilk sorusu).',
+    ),
   ],
 }

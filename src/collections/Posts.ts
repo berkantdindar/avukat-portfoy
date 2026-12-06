@@ -1,6 +1,7 @@
 import type { CollectionConfig } from 'payload'
 
 import { lengthHint, seoGroup, slugWithHint } from '../fields/seo'
+import { showOnHome } from '../fields/showOnHome'
 import { revalidateHooks } from '../hooks/revalidateSite'
 
 // News coverage lives in the separate "press" collection (Basında), not here.
@@ -103,6 +104,9 @@ export const Posts: CollectionConfig = {
         date: { pickerAppearance: 'dayAndTime', displayFormat: 'dd.MM.yyyy HH:mm' },
       },
     },
+    showOnHome(
+      'Ana sayfada en yeni yazılar gösterilir (basında haberi varsa 2, yoksa 3 yazı). İşaretlediğiniz yazılar en yenisinden başlayarak önce gelir; kalan yerler en yeni yazılarla doldurulur.',
+    ),
     seoGroup('/blog'),
   ],
 }

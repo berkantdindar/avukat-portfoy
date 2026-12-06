@@ -11,7 +11,7 @@ import { navLinks } from './navigation'
 import { InstagramIcon, LinkedinIcon, XIcon } from './SocialIcons'
 import { ThemeToggle } from './ThemeToggle'
 
-/** Thin top banner (social links, hours / phone, e-mail), then the sticky header. */
+/** Thin top banner (social links, hours / phone, e-mail), then the sticky header with the language and theme switches. */
 export function Header({ settings }: { settings: SiteSetting }) {
   const { phone, email, workingHours, address, linkedin, instagram, x } = settings
   const socials = [
@@ -63,15 +63,17 @@ export function Header({ settings }: { settings: SiteSetting }) {
                 {email}
               </a>
             )}
-            <span className="topbar__tools">
-              <LanguageSwitcher current={getLocale()} label={t.language.label} />
-              <ThemeToggle labels={t.theme} />
-            </span>
           </div>
         </div>
       </div>
       <HeaderShell
         brand={<Brand settings={settings} showName={false} />}
+        tools={
+          <>
+            <LanguageSwitcher current={getLocale()} label={t.language.label} />
+            <ThemeToggle labels={t.theme} />
+          </>
+        }
         links={navLinks(t, href)}
         homeHref={href('/')}
         appointmentHref={href('/iletisim')}

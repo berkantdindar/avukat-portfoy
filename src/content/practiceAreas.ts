@@ -1,5 +1,6 @@
 /**
- * Practice areas, based on the office website draft (Dec 2026).
+ * Practice areas, based on the office website draft (Dec 2026); the last five were added later
+ * from the FAQ report.
  * Used by the seed and by scripts/update-practice-areas.ts so both stay in step.
  * `icon` keys must match the options in src/collections/PracticeAreas.ts.
  */
@@ -22,6 +23,11 @@ type AreaIcon =
   | 'globe'
   | 'person'
   | 'apartment'
+  | 'key'
+  | 'laptop'
+  | 'lightbulb'
+  | 'card'
+  | 'health'
 
 type AreaText = { title: string; summary: string; content: ReturnType<typeof doc> }
 type Area = AreaText & { icon: AreaIcon; formerSlugs?: string[] }
@@ -33,10 +39,13 @@ export const PRACTICE_AREAS: Area[] = [
     title: 'Gayrimenkul Hukuku',
     icon: 'house',
     formerSlugs: ['kira-ve-gayrimenkul-hukuku'],
-    summary: 'Tapu iptali ve tescil, ortaklığın giderilmesi, ecrimisil, kira tespiti ve tahliye davaları ile taşınmaz sözleşmelerinden doğan uyuşmazlıkların takibi.',
+    summary: 'Tapu iptali ve tescil, ortaklığın giderilmesi, ecrimisil, müdahalenin men’i, şufa ve geçit hakkı davaları ile taşınmaz sözleşmelerinden doğan uyuşmazlıkların takibi.',
     content: doc(
       p(
         'Gayrimenkul hukuku, taşınmazlara ilişkin her türlü işlemde tarafların sahip olduğu yasal hakları ve bu hakların sınırlarını ele alan hukuk dalıdır. Ev, arsa, arazi, iş yeri ve inşaat gibi taşınmaz mülkiyetine konu olan varlıklarla ilgili uyuşmazlıklar bu alanda değerlendirilir.',
+      ),
+      p(
+        'Kira ilişkisinden doğan uyuşmazlıklar Kira Hukuku, apartman ve site yönetimine ilişkin konular ise Kat Mülkiyeti Hukuku sayfasında ayrıca ele alınmaktadır.',
       ),
       h('h2', SERVICES),
       ul([
@@ -47,8 +56,6 @@ export const PRACTICE_AREAS: Area[] = [
         'Şufa (önalım) davaları',
         'Tasarrufun iptali davaları',
         'Gayrimenkul sözleşmelerinden doğan alacak davaları',
-        'Kira bedelinin tespiti, artırılması ve uyarlanması davaları',
-        'Tahliye davaları',
         'Zilyetliğin korunmasına ilişkin davalar',
         'İpotek ve rehin davaları',
         'Geçit hakkı davaları',
@@ -434,6 +441,132 @@ export const PRACTICE_AREAS: Area[] = [
       ]),
     ),
   },
+  // the five areas below were added in December 2026, following the FAQ report
+  {
+    title: 'Kira Hukuku',
+    icon: 'key',
+    summary: 'Kira tespiti ve uyarlama, tahliye taahhüdü, ihtiyaç ve on yıllık uzama nedeniyle tahliye, kira alacağı ve depozito uyuşmazlıklarında kiraya veren ve kiracılara hukuki destek.',
+    content: doc(
+      p(
+        'Kira hukuku, kiraya veren ile kiracı arasındaki konut, çatılı iş yeri ve diğer kira ilişkilerini, tarafların karşılıklı hak ve yükümlülüklerini, kira bedelinin belirlenmesini ve sözleşmenin sona erme koşullarını 6098 sayılı Türk Borçlar Kanunu çerçevesinde düzenleyen özel hukuk dalıdır.',
+      ),
+      p(
+        'Kira ilişkilerinde yasal bildirim süreleri, ihtar usulleri ve dava açmadan önce arabulucuya başvurma zorunluluğu büyük önem taşır; sürelerin kaçırılması çoğu zaman hak kaybına yol açar.',
+      ),
+      h('h2', SERVICES),
+      ul([
+        'Konut ve çatılı iş yeri kira sözleşmelerinin hazırlanması ve incelenmesi',
+        'Kira uyuşmazlıklarında zorunlu arabuluculuk süreçlerinin yürütülmesi',
+        'Kira bedelinin tespiti davaları (beş yıl kuralı ve emsal kira değerlendirmesi)',
+        'Kira bedelinin uyarlanması davaları',
+        'İhtiyaç (gereksinim) nedeniyle tahliye davaları',
+        'Yeni malikin gereksinimi nedeniyle tahliye davaları',
+        'Yazılı tahliye taahhüdüne dayalı icra takibi ve tahliye davaları',
+        'Kira bedelinin ödenmemesi ve iki haklı ihtar nedeniyle tahliye süreçleri',
+        'On yıllık uzama süresi sonunda tahliye davaları',
+        'Yeniden inşa ve imar nedeniyle tahliye davaları',
+        'Depozito (güvence bedeli) iadesi ve kiralanandaki hasar uyuşmazlıkları',
+        'Kira alacağı icra takipleri ve yeniden kiralama yasağına aykırılıktan doğan tazminat davaları',
+      ]),
+    ),
+  },
+  {
+    title: 'Bilişim Hukuku ve KVKK',
+    icon: 'laptop',
+    summary: 'İnternette hakaret ve dolandırıcılık, içerik kaldırma ve erişim engeli, şirketler için KVKK ve VERBİS uyumu, veri ihlali bildirimi ve e-ticaret mevzuatı.',
+    content: doc(
+      p(
+        'Bilişim hukuku, dijital ortamda kurulan hukuki ilişkileri, internet üzerinden işlenen suçları, elektronik ticareti ve dijital ortamda kişilik haklarının korunmasını ele alan hukuk dalıdır.',
+      ),
+      p(
+        'Kişisel verilerin korunması hukuku ise 6698 sayılı Kişisel Verilerin Korunması Kanunu (KVKK) kapsamında, kişisel verilerin işlenmesinde temel hak ve özgürlüklerin korunmasını ve verileri işleyen kişi ve kurumların yükümlülüklerini düzenler.',
+      ),
+      h('h2', SERVICES),
+      ul([
+        'İnternet ve sosyal medya üzerinden işlenen hakaret, tehdit, şantaj ve bilişim dolandırıcılığı suçlarında şikâyet ve dava takibi',
+        'İnternet siteleri ve arama motorlarından içerik kaldırma, erişimin engellenmesi ve unutulma hakkı başvuruları',
+        'Dijital delillerin (noter e-Tespit, log kayıtları vb.) hukuka uygun biçimde tespit edilmesi',
+        'Şirketler ve işletmeler için KVKK uyum süreçleri',
+        'Kişisel veri işleme envanteri, aydınlatma metinleri, açık rıza metinleri ve saklama-imha politikalarının hazırlanması',
+        'VERBİS kaydı ve güncellemesine ilişkin danışmanlık',
+        'Veri ihlali hâlinde Kişisel Verileri Koruma Kurulu’na bildirim süreçleri',
+        'Kişisel Verileri Koruma Kurulu idari para cezalarına karşı itiraz ve iptal davaları',
+        'E-ticaret siteleri için mesafeli satış, ön bilgilendirme, çerez politikası, ETBİS ve İYS uyumu',
+        'Yazılım, SaaS ve alan adı (domain) sözleşmeleri ile bunlardan doğan uyuşmazlıklar',
+      ]),
+    ),
+  },
+  {
+    title: 'Fikri ve Sınai Mülkiyet Hukuku',
+    icon: 'lightbulb',
+    summary: 'Marka, patent ve tasarım tescili, TÜRKPATENT itirazları, taklit ürünlere karşı tedbir ve tazminat davaları, telif hakları ile lisans ve devir sözleşmeleri.',
+    content: doc(
+      p(
+        'Fikri ve sınai mülkiyet hukuku; yaratıcı emek sonucu ortaya çıkan eserler (telif hakları) ile ticari hayatta kullanılan marka, patent, faydalı model, tasarım ve coğrafi işaretler üzerindeki hakların tescilini, korunmasını ve ihlal hâlindeki yaptırımları düzenleyen hukuk dalıdır.',
+      ),
+      p(
+        '6769 sayılı Sınai Mülkiyet Kanunu ile 5846 sayılı Fikir ve Sanat Eserleri Kanunu bu alanın temel mevzuatını oluşturur.',
+      ),
+      h('h2', SERVICES),
+      ul([
+        'Marka, patent, faydalı model ve tasarım tescil süreçlerine ilişkin danışmanlık',
+        'Resmî Marka Bülteni yayınlarına itiraz ve Yeniden İnceleme ve Değerlendirme Kurulu (YİDK) başvuruları',
+        'YİDK kararlarının iptali davaları',
+        'Marka, patent ve tasarım hükümsüzlük davaları',
+        'Marka, patent ve tasarım hakkına tecavüzün tespiti, önlenmesi ve durdurulması davaları',
+        'Taklit ürünlere karşı delil tespiti, ihtiyati tedbir ve el koyma işlemleri',
+        'Fikri ve sınai hak ihlallerinden doğan maddi, manevi ve itibar tazminatı davaları',
+        'Marka hakkına tecavüz suçlarında şikâyet ve dava takibi',
+        'Yazılım, fotoğraf, video, müzik ve metin eserlerine ilişkin telif hakkı davaları',
+        'Marka ve patent lisans, devir ve gizlilik sözleşmelerinin hazırlanması',
+      ]),
+    ),
+  },
+  {
+    title: 'Sağlık ve Tıp Hukuku',
+    icon: 'health',
+    summary: 'Tıbbi uygulama hatası (malpraktis), aydınlatılmış onam, estetik ve diş tedavisi uyuşmazlıklarında tazminat davaları ile sağlık kuruluşlarına hukuki destek.',
+    content: doc(
+      p(
+        'Sağlık ve tıp hukuku; hasta, hekim ve özel ya da kamu sağlık kuruluşları arasındaki hukuki ilişkileri, hasta haklarını, tıbbi müdahalelerin hukuka uygunluk şartlarını ve tıbbi uygulama hatalarından (malpraktis) doğan hukuki, idari ve cezai sorumlulukları inceleyen hukuk dalıdır.',
+      ),
+      h('h2', SERVICES),
+      ul([
+        'Özel hastane ve hekimlerin tıbbi uygulama hatalarından doğan maddi ve manevi tazminat davaları',
+        'Devlet ve üniversite hastanelerindeki hizmet kusuruna dayalı idari başvuru ve tam yargı davaları',
+        'Estetik cerrahi ve diş hekimliği uygulamalarından kaynaklanan uyuşmazlıklar',
+        'Aydınlatılmış onam yükümlülüğünün ihlalinden doğan hukuki süreçler',
+        'Tıbbi müdahale kaynaklı taksirle yaralama veya ölüme sebebiyet verme soruşturma ve davaları',
+        'Mesleki sorumluluk sigortası ve rücu uyuşmazlıkları',
+        'Sağlık kuruluşları için onam formları, sağlık verilerine ilişkin KVKK metinleri ve sözleşmelerin hazırlanması',
+        'Sağlık çalışanları ve kuruluşları hakkında yürütülen idari ve disiplin süreçlerinde hukuki destek',
+      ]),
+    ),
+  },
+  {
+    title: 'Bankacılık ve Finans Hukuku',
+    icon: 'card',
+    summary: 'Mobil bankacılık dolandırıcılığı ve izinsiz işlemler, kredi ve kefalet sözleşmeleri, ipoteğin kaldırılması, hesap kat ihtarı ile leasing ve faktoring uyuşmazlıkları.',
+    content: doc(
+      p(
+        'Bankacılık ve finans hukuku; bankalar, finansal kuruluşlar, ödeme ve elektronik para kuruluşları ile bunların bireysel ve ticari müşterileri arasındaki kredi, mevduat, teminat, kart ve dijital bankacılık ilişkilerini düzenleyen hukuk dalıdır.',
+      ),
+      p(
+        'Dijital bankacılık güvenliği, izinsiz hesap işlemleri ve ticari kredi teminatları bu alandaki uyuşmazlıkların merkezinde yer alır.',
+      ),
+      h('h2', SERVICES),
+      ul([
+        'İnternet ve mobil bankacılık dolandırıcılığı, hesaptan izinsiz para çekilmesi veya kredi kullandırılması davaları',
+        'Kredi kartı ve banka hesabındaki izinsiz harcamalara itiraz ve tazminat süreçleri',
+        'Kredi sözleşmelerinin, genel işlem koşullarının ve faiz, komisyon uygulamalarının incelenmesi',
+        'Kefalet sözleşmesinin geçerliliği ve eş rızasına ilişkin davalar',
+        'İpoteğin kaldırılması (fekki), rehin ve teminat mektubu uyuşmazlıkları',
+        'Hesap kat ihtarına itiraz ve borç yapılandırma görüşmeleri',
+        'Faktoring, finansal kiralama (leasing) ve finansman şirketleriyle yaşanan uyuşmazlıklar',
+        'Ödeme ve elektronik para kuruluşlarıyla yaşanan hesap blokesi ve transfer uyuşmazlıkları',
+      ]),
+    ),
+  },
 ]
 
 const EN_SERVICES = 'Services in this area'
@@ -442,10 +575,13 @@ const EN_SERVICES = 'Services in this area'
 export const PRACTICE_AREAS_EN: AreaText[] = [
   {
     title: 'Real Estate Law',
-    summary: 'Title deed annulment and registration, partition of co-owned property, unlawful occupation, rent determination, eviction and real estate contract disputes.',
+    summary: 'Title deed annulment and registration, partition of co-owned property, unlawful occupation, interference, pre-emption and right of way cases, and real estate contract disputes.',
     content: doc(
       p(
         'Real estate law deals with the rights of the parties, and the limits of those rights, in every kind of transaction involving immovable property. Disputes over houses, land, plots, business premises and construction fall within this area.',
+      ),
+      p(
+        'Disputes arising from leases are covered separately on the Tenancy Law page, and matters of apartment and complex management on the Condominium Law page.',
       ),
       h('h2', EN_SERVICES),
       ul([
@@ -456,8 +592,6 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
         'Pre-emption cases',
         'Actions to annul fraudulent transfers',
         'Receivable claims arising from real estate contracts',
-        'Rent determination, increase and adjustment cases',
-        'Eviction cases',
         'Protection of possession',
         'Mortgage and pledge cases',
         'Right of way cases',
@@ -825,6 +959,126 @@ export const PRACTICE_AREAS_EN: AreaText[] = [
         'Termination or extension of construction servitude',
         'Advice to apartment buildings, residential complexes and management companies',
         'Following every step from a flat-for-land construction contract to condominium registration',
+      ]),
+    ),
+  },
+  {
+    title: 'Tenancy Law',
+    summary: 'Rent determination and adjustment, eviction undertakings, eviction for need or after the ten-year extension, rent arrears and deposit disputes, for landlords and tenants.',
+    content: doc(
+      p(
+        'Tenancy law governs residential, roofed business premises and other leases between landlords and tenants: the parties’ mutual rights and obligations, how the rent is set and when the lease comes to an end, within the framework of the Turkish Code of Obligations No. 6098.',
+      ),
+      p(
+        'Statutory notice periods, the formalities of written warnings and the obligation to apply to a mediator before filing a case are of great importance in tenancy matters; missing a deadline often means losing a right.',
+      ),
+      h('h2', EN_SERVICES),
+      ul([
+        'Drafting and reviewing residential and business premises leases',
+        'Mandatory mediation in tenancy disputes',
+        'Rent determination cases (the five-year rule and comparable rents)',
+        'Rent adjustment cases',
+        'Eviction for the landlord’s need',
+        'Eviction for the need of a new owner',
+        'Enforcement proceedings and eviction cases based on a written eviction undertaking',
+        'Eviction for unpaid rent and for two justified written warnings',
+        'Eviction at the end of the ten-year extension period',
+        'Eviction for reconstruction and renovation',
+        'Return of the deposit and disputes over damage to the property',
+        'Enforcement of rent arrears and compensation for breach of the re-letting ban',
+      ]),
+    ),
+  },
+  {
+    title: 'IT Law & Data Protection',
+    summary: 'Online insults and fraud, content removal and access blocking, KVKK and VERBIS compliance for companies, data breach notifications and e-commerce rules.',
+    content: doc(
+      p(
+        'IT law deals with legal relationships formed online, offences committed over the internet, electronic commerce and the protection of personality rights in the digital environment.',
+      ),
+      p(
+        'Data protection law, under the Personal Data Protection Law No. 6698 (KVKK), protects fundamental rights and freedoms in the processing of personal data and sets out the obligations of those who process it.',
+      ),
+      h('h2', EN_SERVICES),
+      ul([
+        'Criminal complaints and proceedings for insults, threats, blackmail and computer fraud committed online and on social media',
+        'Content removal, access blocking and right-to-be-forgotten requests for websites and search engines',
+        'Lawful preservation of digital evidence (notarial e-Tespit, log records, etc.)',
+        'KVKK compliance for companies and businesses',
+        'Personal data inventories, privacy notices, explicit consent texts and retention and destruction policies',
+        'Advice on VERBIS registration and updates',
+        'Notifying the Personal Data Protection Board after a data breach',
+        'Objections and annulment actions against administrative fines of the Personal Data Protection Board',
+        'Distance sales, pre-contract information, cookie policy, ETBİS and İYS compliance for e-commerce sites',
+        'Software, SaaS and domain name contracts and disputes arising from them',
+      ]),
+    ),
+  },
+  {
+    title: 'Intellectual Property Law',
+    summary: 'Trademark, patent and design registration, oppositions before TÜRKPATENT, injunctions and damages against counterfeits, copyright, and licence and assignment agreements.',
+    content: doc(
+      p(
+        'Intellectual and industrial property law governs the registration and protection of, and remedies for infringement of, rights in creative works (copyright) and in the trademarks, patents, utility models, designs and geographical indications used in commercial life.',
+      ),
+      p(
+        'The Industrial Property Code No. 6769 and the Law on Intellectual and Artistic Works No. 5846 are the main legislation in this area.',
+      ),
+      h('h2', EN_SERVICES),
+      ul([
+        'Advice on trademark, patent, utility model and design registration',
+        'Oppositions to publications in the Official Trademark Bulletin and appeals to the Re-examination and Evaluation Board (YİDK)',
+        'Actions to annul YİDK decisions',
+        'Invalidation actions for trademarks, patents and designs',
+        'Actions to establish, prevent and stop infringement of trademark, patent and design rights',
+        'Evidence preservation, interim injunctions and seizure against counterfeit goods',
+        'Claims for material, moral and reputational damages arising from infringement',
+        'Criminal complaints and proceedings for trademark infringement offences',
+        'Copyright cases concerning software, photographs, videos, music and texts',
+        'Drafting trademark and patent licence, assignment and confidentiality agreements',
+      ]),
+    ),
+  },
+  {
+    title: 'Health & Medical Law',
+    summary: 'Compensation claims for medical malpractice, informed consent, cosmetic surgery and dental treatment disputes, and legal support for healthcare institutions.',
+    content: doc(
+      p(
+        'Health and medical law examines the legal relationships between patients, doctors and private or public healthcare institutions, patient rights, the conditions under which medical interventions are lawful, and the civil, administrative and criminal liability arising from medical malpractice.',
+      ),
+      h('h2', EN_SERVICES),
+      ul([
+        'Claims for material and moral damages arising from malpractice in private hospitals and by doctors',
+        'Administrative applications and full remedy actions for service fault in state and university hospitals',
+        'Disputes arising from cosmetic surgery and dental treatment',
+        'Proceedings arising from breach of the duty to obtain informed consent',
+        'Investigations and trials for negligent injury or death caused by medical intervention',
+        'Professional liability insurance and recourse disputes',
+        'Consent forms, health data privacy texts and contracts for healthcare institutions',
+        'Legal support in administrative and disciplinary proceedings against healthcare workers and institutions',
+      ]),
+    ),
+  },
+  {
+    title: 'Banking & Finance Law',
+    summary: 'Mobile banking fraud and unauthorised transactions, loan and guarantee agreements, release of mortgages, loan acceleration notices, and leasing and factoring disputes.',
+    content: doc(
+      p(
+        'Banking and finance law governs the loan, deposit, security, card and digital banking relationships between banks, financial institutions, payment and electronic money institutions and their individual and commercial customers.',
+      ),
+      p(
+        'Digital banking security, unauthorised account transactions and collateral for commercial loans are at the centre of disputes in this area.',
+      ),
+      h('h2', EN_SERVICES),
+      ul([
+        'Internet and mobile banking fraud, unauthorised withdrawals and loans taken out in the customer’s name',
+        'Disputing unauthorised credit card and bank account transactions, and compensation claims',
+        'Reviewing loan agreements, standard terms, interest and fees',
+        'Cases on the validity of guarantee agreements and spousal consent',
+        'Release of mortgages, pledges and letters of guarantee',
+        'Objections to loan acceleration notices and debt restructuring negotiations',
+        'Disputes with factoring, financial leasing and financing companies',
+        'Account freezes and transfer disputes with payment and electronic money institutions',
       ]),
     ),
   },

@@ -1,9 +1,21 @@
 import * as migration_20261204_192343_initial from './20261204_192343_initial';
+import * as migration_20261206_120413_area_icons from './20261206_120413_area_icons';
+import * as migration_20261206_123134_show_on_home from './20261206_123134_show_on_home';
 
 export const migrations = [
   {
     up: migration_20261204_192343_initial.up,
     down: migration_20261204_192343_initial.down,
-    name: '20261204_192343_initial'
+    name: '20261204_192343_initial',
+  },
+  {
+    up: migration_20261206_120413_area_icons.up,
+    down: migration_20261206_120413_area_icons.down,
+    name: '20261206_120413_area_icons',
+  },
+  {
+    up: migration_20261206_123134_show_on_home.up,
+    down: migration_20261206_123134_show_on_home.down,
+    name: '20261206_123134_show_on_home'
   },
 ];

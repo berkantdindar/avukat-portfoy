@@ -12,9 +12,23 @@ type CareerRow = { year: string; description: string }
 type Profile = { heroText: string; aboutShort: string; about: ReturnType<typeof doc>; career: CareerRow[] }
 
 /** Career years are shared between languages; only the descriptions are translated. */
-const CAREER_YEARS = ['2015 – 2019', '2020 – 2021', '2021 – 2022', '2021 –']
+const CAREER_YEARS = ['2015 – 2019', '2020 – 2021', '2021 – 2022', '2021 –', '2026 –']
 const career = (descriptions: string[]): CareerRow[] =>
   CAREER_YEARS.map((year, i) => ({ year, description: descriptions[i] }))
+
+/** HEMAD role (added Dec 2026); scripts/update-about-hemad.ts adds the same texts to the live site. */
+export const HEMAD = {
+  tr: {
+    paragraph:
+      'Hukuk ve ekonominin kesiştiği alanlarda araştırma ve politika çalışmaları yürütmek amacıyla 2026 yılında Bursa’da kurulan Hukuk ve Ekonomi Araştırmaları Derneği’nin (HEMAD) kurucuları arasında yer alıyorum; derneğin Yönetim Kurulu Başkan Yardımcısı olarak görev yapıyorum.',
+    career: 'Hukuk ve Ekonomi Araştırmaları Derneği (HEMAD), kurucu üye ve Yönetim Kurulu Başkan Yardımcısı',
+  },
+  en: {
+    paragraph:
+      'I am one of the founders of the Law and Economics Research Association (HEMAD), established in Bursa in 2026 to carry out research and policy work where law and economics meet, and I serve as Deputy Chair of its board.',
+    career: 'Law and Economics Research Association (HEMAD), founding member and Deputy Chair of the board',
+  },
+}
 
 export const PROFILE: Record<Locale, Profile> = {
   tr: {
@@ -30,6 +44,7 @@ export const PROFILE: Record<Locale, Profile> = {
       p(
         'Mart 2021’den bu yana Bursa Barosu’na kayıtlı olarak avukatlık yapıyorum. 2021–2022 yıllarında vatani görevimi Turhal, Erbaa (Tokat) ve Yıldızeli (Sivas) ilçelerinde garnizon komutanı olarak, hukuk subayı sıfatıyla yerine getirdim. İyi düzeyde İngilizce biliyorum.',
       ),
+      p(HEMAD.tr.paragraph),
       p(
         'Çalışmalarımı analitik düşünme, güncel içtihat takibi ve şeffaf iletişim ilkeleri üzerine kuruyorum. Her uyuşmazlığın kendine özgü dinamikleri olduğu bilinciyle, standart yaklaşımlar yerine dosyaya özgü stratejiler geliştiriyorum. Karmaşık görünen hukuki süreçleri müvekkillerim için anlaşılır, öngörülebilir ve yönetilebilir hâle getirmek temel önceliğim. Dava öncesi risk analizinden arabuluculuk görüşmelerine, yargılama aşamasından kararın icrasına kadar her adımda titiz bir evrak ve süreç takibi yürütüyorum.',
       ),
@@ -49,6 +64,7 @@ export const PROFILE: Record<Locale, Profile> = {
       'Avukatlık stajı, Meysun Güler Avukatlık Ortaklığı',
       'Vatani görev: hukuk subayı ve garnizon komutanı (Tokat, Sivas)',
       'Bursa Barosu’na kayıtlı avukat',
+      HEMAD.tr.career,
     ]),
   },
   en: {
@@ -64,6 +80,7 @@ export const PROFILE: Record<Locale, Profile> = {
       p(
         'I have been a member of the Bursa Bar Association since March 2021. In 2021–2022 I completed my military service as a legal officer and garrison commander in Turhal and Erbaa (Tokat) and Yıldızeli (Sivas). I speak English at a good level.',
       ),
+      p(HEMAD.en.paragraph),
       p(
         'I base my practice on analytical thinking, close attention to current case law and transparent communication. Knowing that every dispute has its own dynamics, I develop strategies specific to each case rather than relying on standard templates. My first priority is to make proceedings that seem complex clear, predictable and manageable for my clients. From pre-litigation risk analysis to mediation, and from trial to enforcement of the judgment, I keep careful track of every document and every step.',
       ),
@@ -83,6 +100,7 @@ export const PROFILE: Record<Locale, Profile> = {
       'Legal internship, Meysun Güler Law Partnership',
       'Military service: legal officer and garrison commander (Tokat, Sivas)',
       'Member of the Bursa Bar Association',
+      HEMAD.en.career,
     ]),
   },
 }

@@ -1,5 +1,6 @@
 import type { CollectionConfig } from 'payload'
 
+import { showOnHome } from '../fields/showOnHome'
 import { revalidateHooks } from '../hooks/revalidateSite'
 
 /** News articles published about the lawyer in external media ("Basında"). */
@@ -9,7 +10,7 @@ export const Press: CollectionConfig = {
   hooks: revalidateHooks,
   admin: {
     useAsTitle: 'title',
-    defaultColumns: ['title', 'outlet', 'publishedAt'],
+    defaultColumns: ['title', 'outlet', 'publishedAt', 'showOnHome'],
     group: 'Yayınlar',
     description: 'Hakkınızda basında çıkan haberler. Her kayıt haberin kendi sitesine bağlantı verir.',
   },
@@ -64,5 +65,8 @@ export const Press: CollectionConfig = {
       label: 'Görsel',
       admin: { description: 'Yayın organının logosu veya haber görseli (isteğe bağlı).' },
     },
+    showOnHome(
+      'Ana sayfada en fazla 3 haber gösterilir; işaretlediğiniz haberler en yenisinden başlayarak önce gelir. Hiç haber işaretlemezseniz ya da 3’ten az işaretlerseniz kalan yerler en yeni haberlerle doldurulur; aynı günlerde çıkan haberlerden yalnızca en yenisi alınır.',
+    ),
   ],
 }

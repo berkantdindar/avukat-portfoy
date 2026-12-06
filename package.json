@@ -16,6 +16,7 @@
     "seed": "cross-env NODE_OPTIONS=--no-deprecation payload run src/seed.ts",
     "tunel": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/tunel.ps1",
     "neon-aktar": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/neon-aktar.ps1",
+    "canli-guncelle": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/canli-guncelle.ps1",
     "start": "cross-env NODE_OPTIONS=--no-deprecation next start",
     "test": "pnpm run test:int && pnpm run test:e2e",
     "test:e2e": "cross-env NODE_OPTIONS=\"--no-deprecation --import=tsx/esm\" playwright test --config=playwright.config.ts",

@@ -171,6 +171,10 @@ export interface Post {
   category?: (number | null) | Category;
   publishedAt?: string | null;
   /**
+   * Ana sayfada en yeni yazılar gösterilir (basında haberi varsa 2, yoksa 3 yazı). İşaretlediğiniz yazılar en yenisinden başlayarak önce gelir; kalan yerler en yeni yazılarla doldurulur.
+   */
+  showOnHome?: boolean | null;
+  /**
    * Bu bölüm, yazının Google aramalarında nasıl görüneceğini belirler. Doldurmak zorunlu değildir: boş bırakırsanız başlık ve özet kullanılır. Yine de kısa, açık ve insanların arayacağı kelimeleri içeren bir başlık ve açıklama, yazınızın aramalarda bulunmasını ve tıklanmasını kolaylaştırır. Avukatlık meslek kuralları gereği "uzman", "en iyi", "garantili sonuç" gibi ifadeler kullanmayın.
    */
   seo?: {
@@ -264,6 +268,10 @@ export interface Press {
    * Yayın organının logosu veya haber görseli (isteğe bağlı).
    */
   image?: (number | null) | Media;
+  /**
+   * Ana sayfada en fazla 3 haber gösterilir; işaretlediğiniz haberler en yenisinden başlayarak önce gelir. Hiç haber işaretlemezseniz ya da 3’ten az işaretlerseniz kalan yerler en yeni haberlerle doldurulur; aynı günlerde çıkan haberlerden yalnızca en yenisi alınır.
+   */
+  showOnHome?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -307,6 +315,10 @@ export interface PracticeArea {
         | 'car'
         | 'health'
         | 'globe'
+        | 'key'
+        | 'laptop'
+        | 'lightbulb'
+        | 'card'
       )
     | null;
   content?: {
@@ -362,6 +374,10 @@ export interface Faq {
    * Küçük sayı önce gösterilir.
    */
   order?: number | null;
+  /**
+   * Ana sayfada en fazla 5 soru gösterilir; işaretlediğiniz sorular Sıra değerine göre önce gelir. Hiç soru işaretlemezseniz ya da 5’ten az işaretlerseniz kalan yerler kendiliğinden doldurulur (önce genel sorular, sonra her çalışma alanının ilk sorusu).
+   */
+  showOnHome?: boolean | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -501,6 +517,7 @@ export interface PostsSelect<T extends boolean = true> {
   type?: T;
   category?: T;
   publishedAt?: T;
+  showOnHome?: T;
   seo?:
     | T
     | {
@@ -522,6 +539,7 @@ export interface PressSelect<T extends boolean = true> {
   url?: T;
   excerpt?: T;
   image?: T;
+  showOnHome?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -561,6 +579,7 @@ export interface FaqsSelect<T extends boolean = true> {
   answer?: T;
   practiceArea?: T;
   order?: T;
+  showOnHome?: T;
   updatedAt?: T;
   createdAt?: T;
 }

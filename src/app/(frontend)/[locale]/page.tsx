@@ -15,7 +15,7 @@ import { AppointmentStrip } from '@/components/AppointmentStrip'
 import { PostCard, PracticeAreaGrid } from '@/components/Cards'
 import { ContactBand } from '@/components/ContactBand'
 import { FaqList } from '@/components/FaqList'
-import type { Faq } from '@/payload-types'
+import type { Faq, Press } from '@/payload-types'
 import { PressHeadlines } from '@/components/PressList'
 import { LadyJustice, Ornament } from '@/components/Ornaments'
 import { FramedPortrait, HeroPortrait } from '@/components/Portrait'
@@ -43,7 +43,20 @@ type Props = { params: Promise<{ locale: string }> }
 /** Practice-area cards on the home page; the remaining areas are listed as links below them. */
 const HOME_AREA_CARDS = 6
 
-/** Two general questions, then the first question of each practice area: five in all. */
+/*
+ * Home page sections: items ticked "Ana sayfada göster" in the panel come first; the remaining
+ * places are filled by the rules below, so with nothing ticked the sections fill themselves.
+ */
+const HOME_FAQS = 5
+const HOME_PRESS = 3
+/** News published this close to an already chosen item is taken to cover the same event. */
+const SAME_EVENT_DAYS = 5
+
+/** Ticked items first, then the automatic choice (without repeats), cut to the section size. */
+const ticked = <T extends { id: number }>(selected: T[], automatic: T[], count: number) =>
+  [...selected, ...automatic.filter((item) => !selected.some((s) => s.id === item.id))].slice(0, count)
+
+/** Questions: ticked ones (in their order), then two general ones and the first question of each area. */
 const pickHomeFaqs = (faqs: Faq[]) => {
   const seenAreas = new Set<number>()
   const perArea = faqs.filter((faq) => {
@@ -52,7 +65,20 @@ const pickHomeFaqs = (faqs: Faq[]) => {
     seenAreas.add(areaId)
     return true
   })
-  return [...faqs.filter((faq) => !faq.practiceArea).slice(0, 2), ...perArea].slice(0, 5)
+  const automatic = [...faqs.filter((faq) => !faq.practiceArea).slice(0, 2), ...perArea]
+  return ticked(faqs.filter((faq) => faq.showOnHome), automatic, HOME_FAQS)
+}
+
+/** News: ticked ones, then the newest, taking only the newest of the items about the same event. */
+const pickHomePress = (selected: Press[], recent: Press[]) => {
+  const chosen = [...selected]
+  const days = (a: Press, b: Press) => Math.abs(Date.parse(a.publishedAt) - Date.parse(b.publishedAt)) / 86_400_000
+  for (const item of recent) {
+    if (chosen.length >= HOME_PRESS) break
+    if (chosen.some((c) => c.id === item.id || days(c, item) < SAME_EVENT_DAYS)) continue
+    chosen.push(item)
+  }
+  return chosen.slice(0, HOME_PRESS)
 }
 
 export async function generateMetadata({ params }: Props) {
@@ -63,15 +89,18 @@ export async function generateMetadata({ params }: Props) {
 export default async function HomePage({ params }: Props) {
   await resolveLocale(params)
   const t = getT()
-  const [settings, practiceAreas, latestPosts, press, faqs] = await Promise.all([
+  const [settings, practiceAreas, latestPosts, homePosts, recentPress, homePress, faqs] = await Promise.all([
     getSiteSettings(),
     getPracticeAreas(),
     getPosts({ limit: 3 }).then((r) => r.docs),
-    getPress({ limit: 3 }).then((r) => r.docs),
+    getPosts({ limit: 3, onHome: true }).then((r) => r.docs),
+    getPress({ limit: 20 }).then((r) => r.docs),
+    getPress({ limit: HOME_PRESS, onHome: true }).then((r) => r.docs),
     getFaqs().then(pickHomeFaqs),
   ])
+  const press = pickHomePress(homePress, recentPress)
   // with press coverage the section is split: two articles on the left, headlines on the right
-  const posts = press.length > 0 ? latestPosts.slice(0, 2) : latestPosts
+  const posts = ticked(homePosts, latestPosts, press.length > 0 ? 2 : 3)
 
   const principles = settings.principles ?? []
   const career = settings.career?.slice(0, 4) ?? []

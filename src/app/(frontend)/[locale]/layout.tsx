@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import { Cormorant_Garamond, Montserrat } from 'next/font/google'
 import React from 'react'
 
+import { A11Y_INIT_SCRIPT, AccessibilityMenu } from '@/components/AccessibilityMenu'
 import { ActionBar } from '@/components/ActionBar'
 import { Footer } from '@/components/Footer'
 import { Header } from '@/components/Header'
@@ -68,10 +69,11 @@ export default async function RootLayout({ children, params }: Props) {
   const [settings, practiceAreas] = await Promise.all([getSiteSettings(), getPracticeAreas()])
 
   return (
-    // data-theme is set by the inline script before React hydrates
+    // data-theme and the data-a11y-* settings are set by the inline scripts before React hydrates
     <html lang={HTML_LANG[locale]} className={`${display.variable} ${sans.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <script dangerouslySetInnerHTML={{ __html: A11Y_INIT_SCRIPT }} />
       </head>
       <body>
         <SiteJsonLd settings={settings} practiceAreas={practiceAreas} />
@@ -83,6 +85,7 @@ export default async function RootLayout({ children, params }: Props) {
         <Footer settings={settings} practiceAreas={practiceAreas} />
         <ActionBar settings={settings} />
         <WhatsAppButton settings={settings} />
+        <AccessibilityMenu labels={t.a11y} />
         {/* site-wide Lady Justice watermark: fixed, very faint, only noticeable on light sections */}
         <LadyJustice className="site-watermark" />
         <ScrollReveal />

@@ -97,15 +97,16 @@ export const getPracticeArea = cache(
   }),
 )
 
-type PostQuery = { type?: Post['type']; page?: number; limit?: number; excludeId?: number }
+type PostQuery = { type?: Post['type']; page?: number; limit?: number; excludeId?: number; onHome?: boolean }
 
 export const getPosts = cachedQuery(
   'posts',
-  async ({ type, page = 1, limit = 9, excludeId }: PostQuery = {}) => {
+  async ({ type, page = 1, limit = 9, excludeId, onHome }: PostQuery = {}) => {
     const payload = await getPayloadClient()
     const and: Where[] = [{ _status: { equals: 'published' } }, ...translatedOnly()]
     if (type) and.push({ type: { equals: type } })
     if (excludeId) and.push({ id: { not_equals: excludeId } })
+    if (onHome) and.push({ showOnHome: { equals: true } })
 
     const result = await payload.find({
       collection: 'posts',
@@ -161,12 +162,12 @@ export const getFaqs = cachedQuery(
 
 export const getPress = cachedQuery(
   'press',
-  async ({ page = 1, limit = 12 }: { page?: number; limit?: number } = {}) => {
+  async ({ page = 1, limit = 12, onHome }: { page?: number; limit?: number; onHome?: boolean } = {}) => {
     const payload = await getPayloadClient()
     const result = await payload.find({
       collection: 'press',
       ...listLocale(),
-      where: { and: translatedOnly() },
+      where: { and: [...translatedOnly(), ...(onHome ? [{ showOnHome: { equals: true } }] : [])] },
       sort: '-publishedAt',
       page,
       limit,
