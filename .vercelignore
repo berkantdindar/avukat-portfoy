@@ -1,0 +1,14 @@
+# Files never uploaded when the site is published with the Vercel CLI
+# (GitHub Actions or `npx vercel deploy` from this computer).
+# Secrets: live values are set in Vercel > Settings > Environment Variables instead.
+.env
+.env.*
+!.env.example
+test.env
+# local-only folders
+/node_modules
+/.next
+/media
+/test-results
+/playwright-report
+/.claude
