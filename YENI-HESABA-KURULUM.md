@@ -188,3 +188,25 @@ olmadan silmeyin.
 Alan adı (`berkaydincersenyol.av.tr`) ve e-posta kayıtları **yeni hesabın** **Domains** sayfasına
 eklenir (YAYINA-ALMA.md, 7. bölüm). Alan adı eklendikten sonra 6. adımdaki iki ortam değişkeni
 yeni adreslerle güncellenir ve GitHub **Actions** → **Run workflow** ile yeniden yayınlanır.
+
+## 11. Veritabanını başka bir Neon hesabına taşıma
+
+Veritabanı birebir kopyalanır; eski veritabanında hiçbir şey değişmez.
+
+1. **Yeni Neon hesabında boş proje açın:** ad `avukat-portfoy`, bölge **AWS Europe Central 1
+   (Frankfurt)**, PostgreSQL sürümü eski projeyle aynı (eski proje → **Settings** → **General**'da yazar).
+2. **Docker Desktop'ı açın** ve "Engine running" yazmasını bekleyin.
+3. **Panelde değişiklik yapmayı bırakın.** 5. maddedeki yayın bitene kadar yapılan değişiklikler eski
+   veritabanına yazılır ve yeniye geçmez.
+4. Proje klasöründe:
+
+   ```powershell
+   npm run neon-tasi
+   ```
+
+   Önce **eski**, sonra **yeni** hesabın bağlantı adresini sorar (Neon → proje → **Connect** → kopyala).
+   Yeni veritabanı boş değilse durur. Sonunda her tablodaki kayıt sayılarını karşılaştırır.
+5. Vercel → proje → **Settings → Environment Variables** → `DATABASE_URL` → **Edit** → yeni hesabın
+   adresi (**Connection pooling** açık) → **Save**. Sonra GitHub **Actions** → **Vercel'e yayınla** →
+   **Run workflow**.
+6. Sitede içerik ve panel girişi çalışıyorsa taşıma bitmiştir. Eski Neon projesini bir hafta sonra silin.
