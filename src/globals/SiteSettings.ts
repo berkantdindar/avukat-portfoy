@@ -46,6 +46,7 @@ export const SiteSettings: GlobalConfig = {
               fields: [
                 { name: 'bar', type: 'text', localized: true, label: 'Kayıtlı olduğu baro' },
                 { name: 'registrationNo', type: 'text', label: 'Baro sicil no' },
+                { name: 'tbbRegistrationNo', type: 'text', label: 'TBB sicil no' },
               ],
             },
             { name: 'city', type: 'text', label: 'Şehir', admin: { placeholder: 'Bursa' } },

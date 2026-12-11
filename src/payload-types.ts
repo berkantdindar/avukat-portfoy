@@ -195,6 +195,7 @@ export interface Media {
    * Görselde ne olduğunu bir cümleyle yazın (örnek: "Bursa Adliyesi binasının dış cephesi"). Görme engelli ziyaretçilerin kullandığı ekran okuyucular bu metni sesli okur, Google da görselin ne olduğunu bu metinden anlar. Başına "resim" veya "görsel" yazmanıza gerek yok.
    */
   alt: string;
+  _objectKey?: string | null;
   updatedAt: string;
   createdAt: string;
   url?: string | null;
@@ -589,6 +590,7 @@ export interface FaqsSelect<T extends boolean = true> {
  */
 export interface MediaSelect<T extends boolean = true> {
   alt?: T;
+  _objectKey?: T;
   updatedAt?: T;
   createdAt?: T;
   url?: T;
@@ -713,6 +715,7 @@ export interface SiteSetting {
   lastName: string;
   bar?: string | null;
   registrationNo?: string | null;
+  tbbRegistrationNo?: string | null;
   city?: string | null;
   heroText?: string | null;
   approachTitle?: string | null;
@@ -796,6 +799,7 @@ export interface SiteSettingsSelect<T extends boolean = true> {
   lastName?: T;
   bar?: T;
   registrationNo?: T;
+  tbbRegistrationNo?: T;
   city?: T;
   heroText?: T;
   approachTitle?: T;

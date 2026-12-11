@@ -570,7 +570,7 @@ export const ARTICLES: Article[] = [
 
       h('h2', 'Ayıplı Hizmet Halinde Zamanaşımı'),
       p(
-        '“Kanunlarda veya taraflar arasındaki sözleşmede daha uzun bir süre belirlenmediği takdirde, ayıplı hizmetten sorumluluk, ayıp daha sonra ortaya çıkmış olsa bile, hizmetin ifası tarihinden itibaren iki yıllık zamanaşımına tabidir.” (TKHK m.16/1) Bu hususta, sürenin başlangıç tarihine dikkat edilmelidir. Zamanaşımı süresi, ayıbın ortaya çıktığı tarihten itibaren başlayacaktır. Yani, bu süre geçtikten sonra bir ayıp ortaya çıktığı takdirde, sağlayıcının sorumluluğuna gidilemeyecektir.',
+        '“Kanunlarda veya taraflar arasındaki sözleşmede daha uzun bir süre belirlenmediği takdirde, ayıplı hizmetten sorumluluk, ayıp daha sonra ortaya çıkmış olsa bile, hizmetin ifası tarihinden itibaren iki yıllık zamanaşımına tabidir.” (TKHK m.16/1) Bu hususta, sürenin başlangıç tarihine dikkat edilmelidir. Zamanaşımı süresi, hizmetin ifası tarihinden itibaren başlayacaktır. Yani, bu süre geçtikten sonra bir ayıp ortaya çıktığı takdirde, sağlayıcının sorumluluğuna gidilemeyecektir.',
       ),
       p(
         '“Ayıp, ağır kusur ya da hile ile gizlenmişse zamanaşımı hükümleri uygulanmaz.” (TKHK m.16/2) Bu hükümle, ayıplı hizmet söz konusu olduğunda sağlayıcının ağır kusurunun yahut hilesinin söz konusu olduğu durumlar zamanaşımı kapsamına sokulmamıştır. Dolayısıyla bu durumlarda, herhangi bir süre sınırı olmaksızın sağlayıcının ayıplı hizmetten sorumluluğuna gidilebilecektir.',
@@ -595,7 +595,7 @@ export const ARTICLES: Article[] = [
 
       h('h2', 'Tüketici Hakem Heyeti Başvuru Usulü'),
       p(
-        '2023 yılı için yapılacak başvurularda değeri 66.000 TL (altmış altı bin) Türk Lirasının altında bulunan uyuşmazlıklarda, İl veya İlçe Tüketici Hakem Heyetleri görevlidir.',
+        'Değeri her yıl belirlenen parasal sınırın altında bulunan uyuşmazlıklarda İl veya İlçe Tüketici Hakem Heyetleri görevlidir.',
       ),
       p(
         'İl Tüketici Hakem Heyetleri il sınırları içinde, İlçe Tüketici Hakem Heyetleri ise ilçe sınırları içinde yetkilidir. Tüketici Hakem Heyeti kurulmayan ilçelerde Bakanlıkça o ilçe için belirlenen Tüketici Hakem Heyeti yetkilidir. Başvurular, tüketicinin yerleşim yerinin bulunduğu veya tüketici işleminin yapıldığı yerdeki Tüketici Hakem Heyetine yapılabilir. Başvuru yapılabilecek ilçede Tüketici Hakem Heyetinin kurulmamış olması halinde, başvurular o ilçe kaymakamlığına yapılabilir.',
@@ -604,7 +604,7 @@ export const ARTICLES: Article[] = [
         'Başvurular elden veya posta yoluyla yapılabildiği gibi elektronik ortamdan da E-Devlet & TÜBİS (Tüketici Bilgi Sistemi) aracılığıyla yapılabilmektedir.',
       ),
       p(
-        'Tarafların, İcra ve İflas Kanunundaki hakları saklı kalmak kaydıyla; değeri 66.000 TL (altmış altı bin) Türk Lirasının altında bulunan uyuşmazlıklarda tüketici hakem heyetlerine başvuru usulen zorunludur. Bu değerin altındaki olaylar için dava yoluna direkt gidilemez. Bu değer ve üzerindeki uyuşmazlıklar için tüketici hakem heyetlerine başvuru yapılamaz. Direkt dava yoluna gidilmelidir. Tüketici hakem heyetine yapılacak başvurularda, başvuru tarihindeki parasal sınır dikkate alınır.',
+        'Tarafların, İcra ve İflas Kanunundaki hakları saklı kalmak kaydıyla; değeri her yıl belirlenen parasal sınırın altında bulunan uyuşmazlıklarda tüketici hakem heyetlerine başvuru usulen zorunludur. Bu değerin altındaki olaylar için dava yoluna direkt gidilemez. Bu değer ve üzerindeki uyuşmazlıklar için tüketici hakem heyetlerine başvuru yapılamaz. Direkt dava yoluna gidilmelidir. Tüketici hakem heyetine yapılacak başvurularda, başvuru tarihindeki parasal sınır dikkate alınır.',
       ),
       p(
         'Tüketici hakem heyetinin verdiği karar İİK (İcra İflas Kanunu) hükümleri uyarınca ilam niteliğindedir. Karşı tarafça yerine getirilmesi zorunludur, icrası gerekir. İtiraz, icrayı kural olarak durdurmaz ancak itiraz edilirken bu hususta karar verilmesi tedbiren istenebilir.',

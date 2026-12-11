@@ -106,6 +106,8 @@ export function LegalPage({ title, description, sections }: Props) {
 export const legalContext = (s: SiteSetting): LegalContext => ({
   controller: lawyerTitle(s),
   bar: s.bar,
+  registrationNo: s.registrationNo,
+  tbbRegistrationNo: s.tbbRegistrationNo,
   address: s.address,
   email: s.email,
   phone: s.phone,

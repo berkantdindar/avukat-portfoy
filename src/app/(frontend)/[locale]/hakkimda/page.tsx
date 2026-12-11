@@ -30,6 +30,7 @@ export default async function AboutPage({ params }: Props) {
   const credentials = [
     settings.bar,
     settings.registrationNo && `${t.common.registrationNo} ${settings.registrationNo}`,
+    settings.tbbRegistrationNo && `${t.common.tbbRegistrationNo} ${settings.tbbRegistrationNo}`,
   ]
     .filter(Boolean)
     .join(' · ')

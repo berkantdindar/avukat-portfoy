@@ -99,16 +99,19 @@ export function weekdayHours(text: string | null | undefined) {
   ]
 }
 
+/** True for a link to an actual profile, not just the network's home page (e.g. https://x.com/). */
+export const isProfileUrl = (url: string | null | undefined): url is string => {
+  if (!url) return false
+  try {
+    return new URL(url).pathname.replace(/\/+$/, '') !== ''
+  } catch {
+    return false
+  }
+}
+
 /** Social profile links that point to an actual profile, not just the network's home page. */
 export const profileLinks = (s: Pick<SiteSetting, 'linkedin' | 'instagram' | 'x'>) =>
-  [s.linkedin, s.instagram, s.x].filter((url): url is string => {
-    if (!url) return false
-    try {
-      return new URL(url).pathname.replace(/\/+$/, '') !== ''
-    } catch {
-      return false
-    }
-  })
+  [s.linkedin, s.instagram, s.x].filter(isProfileUrl)
 
 export const OFFICE_ID = `${SITE_URL}/#office`
 export const PERSON_ID = `${SITE_URL}/#lawyer`

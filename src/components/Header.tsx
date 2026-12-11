@@ -3,6 +3,7 @@ import { Clock, Mail, MapPin, Phone } from 'lucide-react'
 import { getLocale, getT, href } from '@/i18n/server'
 import type { SiteSetting } from '@/payload-types'
 import { mapsPlaceUrl, officeArea, telHref } from '@/lib/payload'
+import { isProfileUrl } from '@/lib/seo'
 
 import { Brand } from './Brand'
 import { LanguageSwitcher } from './LanguageSwitcher'
@@ -18,7 +19,8 @@ export function Header({ settings }: { settings: SiteSetting }) {
     { href: linkedin, label: 'LinkedIn', Icon: LinkedinIcon },
     { href: instagram, label: 'Instagram', Icon: InstagramIcon },
     { href: x, label: 'X', Icon: XIcon },
-  ].filter((s) => s.href)
+    // a placeholder such as https://x.com/ is not shown
+  ].filter((s) => isProfileUrl(s.href))
   const city = officeArea(address)
   const mapUrl = mapsPlaceUrl(settings)
   const t = getT()

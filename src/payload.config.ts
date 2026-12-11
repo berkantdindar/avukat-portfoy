@@ -88,6 +88,8 @@ export default buildConfig({
     // On Vercel, uploads go to Vercel Blob when BLOB_READ_WRITE_TOKEN is set.
     // Locally (no token) they are stored in the /media folder.
     vercelBlobStorage({
+      // With a token the plugin adds a hidden media._objectkey column. Create migrations
+      // (payload migrate:create) with a Blob token in .env so they match the live tables.
       enabled: Boolean(process.env.BLOB_READ_WRITE_TOKEN),
       collections: { media: true },
       token: process.env.BLOB_READ_WRITE_TOKEN,
