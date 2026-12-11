@@ -4402,6 +4402,9 @@ fieldset.field {
   padding-top: 22px;
   padding-bottom: 24px;
 }
+.footer .footer__credential {
+  white-space: nowrap;
+}
 .footer .footer__legal {
   display: flex;
   flex-wrap: wrap;

@@ -1,5 +1,6 @@
 import { CalendarCheck, Clock, Mail, MapPin, Phone } from 'lucide-react'
 import Link from 'next/link'
+import { Fragment } from 'react'
 
 import { getT, href } from '@/i18n/server'
 import type { PracticeArea, SiteSetting } from '@/payload-types'
@@ -119,7 +120,13 @@ export function Footer({ settings, practiceAreas }: Props) {
         <div className="container">
           <span>
             © {new Date().getFullYear()} {lawyerTitle(settings)}
-            {credentialParts(settings, t.common).map((part) => ` · ${part}`)}
+            {/* each part stays on one line; small screens wrap between the parts */}
+            {credentialParts(settings, t.common).map((part) => (
+              <Fragment key={part}>
+                {' · '}
+                <span className="footer__credential">{part}</span>
+              </Fragment>
+            ))}
           </span>
           <ul className="footer__legal" aria-label={t.legal.label}>
             <li>
