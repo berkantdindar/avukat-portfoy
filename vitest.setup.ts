@@ -2,3 +2,7 @@
 
 // Load .env files
 import 'dotenv/config'
+
+import { assertLocalDatabase } from './tests/helpers/localDbOnly'
+
+assertLocalDatabase()

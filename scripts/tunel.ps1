@@ -22,9 +22,16 @@ if ($cloudflared) { $cloudflared = $cloudflared.Source }
 elseif (Test-Path 'C:\Program Files (x86)\cloudflared\cloudflared.exe') { $cloudflared = 'C:\Program Files (x86)\cloudflared\cloudflared.exe' }
 else { throw 'cloudflared bulunamadı. Kurmak için: winget install --id Cloudflare.cloudflared' }
 
-Write-Host '1/3  Veritabanı başlatılıyor (Docker Desktop açık olmalı)...' -ForegroundColor Cyan
-docker compose up -d | Out-Null
-if ($LASTEXITCODE -ne 0) { throw 'Veritabanı başlatılamadı. Docker Desktop açık mı?' }
+# .env yerel Docker veritabanını gösteriyorsa onu başlatır; canlı veritabanında (npm run yerel-canli)
+# Docker gerekmez
+$dbLine = Select-String -Path '.env' -Pattern '^DATABASE_URL=' | Select-Object -First 1
+if ($dbLine -and $dbLine.Line -match '@(127\.0\.0\.1|localhost)[:/]') {
+  Write-Host '1/3  Veritabanı başlatılıyor (Docker Desktop açık olmalı)...' -ForegroundColor Cyan
+  docker compose up -d | Out-Null
+  if ($LASTEXITCODE -ne 0) { throw 'Veritabanı başlatılamadı. Docker Desktop açık mı?' }
+} else {
+  Write-Host '1/3  Canlı veritabanı kullanılıyor (Docker gerekmez).' -ForegroundColor Cyan
+}
 
 if ($Build -or -not (Test-Path '.next\BUILD_ID')) {
   Write-Host '2/3  Site derleniyor (birkaç dakika sürebilir)...' -ForegroundColor Cyan

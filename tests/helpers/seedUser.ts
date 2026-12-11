@@ -1,5 +1,6 @@
 import { getPayload } from 'payload'
 import config from '../../src/payload.config.js'
+import { assertLocalDatabase } from './localDbOnly.js'
 
 export const testUser = {
   username: 'dev',
@@ -10,6 +11,7 @@ export const testUser = {
  * Seeds a test user for e2e admin tests.
  */
 export async function seedTestUser(): Promise<void> {
+  assertLocalDatabase()
   const payload = await getPayload({ config })
 
   // Delete existing test user if any
@@ -33,6 +35,7 @@ export async function seedTestUser(): Promise<void> {
  * Cleans up test user after tests
  */
 export async function cleanupTestUser(): Promise<void> {
+  assertLocalDatabase()
   const payload = await getPayload({ config })
 
   await payload.delete({

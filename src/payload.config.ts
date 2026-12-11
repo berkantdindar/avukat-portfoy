@@ -14,6 +14,7 @@ import { Posts } from './collections/Posts'
 import { PracticeAreas } from './collections/PracticeAreas'
 import { Press } from './collections/Press'
 import { Users } from './collections/Users'
+import { revalidateSiteEndpoint } from './endpoints/revalidateSite'
 import { PANEL_TRANSLATIONS_TR } from './i18n/panelTranslations'
 import { FAVICON_SVG, svgDataUri } from './lib/favicon'
 import { SiteSettings } from './globals/SiteSettings'
@@ -67,6 +68,7 @@ export default buildConfig({
   },
   collections: [Posts, Press, Categories, PracticeAreas, FAQs, Media, Users],
   globals: [SiteSettings],
+  endpoints: [revalidateSiteEndpoint],
   editor: lexicalEditor(),
   secret: process.env.PAYLOAD_SECRET || '',
   typescript: {
