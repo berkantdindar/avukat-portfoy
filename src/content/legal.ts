@@ -189,7 +189,7 @@ export function privacyNotice(locale: Locale, c: LegalContext): LegalSection[] {
     {
       heading: '1. Veri sorumlusu',
       body: [
-        `6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla ${c.controller}${credentials(c, { bar: 'sicil no', tbb: 'TBB sicil no' })} tarafından aşağıda açıklanan kapsamda işlenmektedir.`,
+        `6698 sayılı Kişisel Verilerin Korunması Kanunu (“KVKK”) uyarınca kişisel verileriniz, veri sorumlusu sıfatıyla ${c.controller}${credentials(c, { bar: 'sicil no', tbb: 'Türkiye Barolar Birliği sicil no' })} tarafından aşağıda açıklanan kapsamda işlenmektedir.`,
         contactLines({ address: 'Adres', email: 'E-posta', phone: 'Telefon' }),
         'Kişisel Verileri Koruma Kurulu’nun 02.04.2018 tarihli ve 2018/32 sayılı kararı uyarınca avukatlar, Veri Sorumluları Siciline (VERBİS) kayıt yükümlülüğünden istisna tutulmuştur. Bu istisna, aydınlatma ve veri güvenliği gibi KVKK’dan doğan diğer yükümlülükleri ortadan kaldırmaz.',
       ],

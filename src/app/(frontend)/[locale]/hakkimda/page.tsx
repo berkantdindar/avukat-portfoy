@@ -5,6 +5,7 @@ import { PageHero } from '@/components/PageHero'
 import { FramedPortrait } from '@/components/Portrait'
 import { RichText } from '@/components/RichText'
 import { alternates, getT, resolveLocale } from '@/i18n/server'
+import { credentialParts } from '@/lib/credentials'
 import { getSiteSettings, lawyerTitle } from '@/lib/payload'
 import { clipDescription } from '@/lib/seo'
 
@@ -27,13 +28,7 @@ export default async function AboutPage({ params }: Props) {
   const t = getT()
   const settings = await getSiteSettings()
   const career = settings.career ?? []
-  const credentials = [
-    settings.bar,
-    settings.registrationNo && `${t.common.registrationNo} ${settings.registrationNo}`,
-    settings.tbbRegistrationNo && `${t.common.tbbRegistrationNo} ${settings.tbbRegistrationNo}`,
-  ]
-    .filter(Boolean)
-    .join(' · ')
+  const credentials = credentialParts(settings, t.common).join(' · ')
 
   return (
     <>

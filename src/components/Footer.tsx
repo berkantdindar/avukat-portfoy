@@ -3,6 +3,7 @@ import Link from 'next/link'
 
 import { getT, href } from '@/i18n/server'
 import type { PracticeArea, SiteSetting } from '@/payload-types'
+import { credentialParts } from '@/lib/credentials'
 import { lawyerTitle, mapsPlaceUrl, telHref } from '@/lib/payload'
 import { isProfileUrl } from '@/lib/seo'
 
@@ -118,9 +119,7 @@ export function Footer({ settings, practiceAreas }: Props) {
         <div className="container">
           <span>
             © {new Date().getFullYear()} {lawyerTitle(settings)}
-            {settings.bar ? ` · ${settings.bar}` : ''}
-            {settings.registrationNo ? ` · ${t.common.registrationNo} ${settings.registrationNo}` : ''}
-            {settings.tbbRegistrationNo ? ` · ${t.common.tbbRegistrationNo} ${settings.tbbRegistrationNo}` : ''}
+            {credentialParts(settings, t.common).map((part) => ` · ${part}`)}
           </span>
           <ul className="footer__legal" aria-label={t.legal.label}>
             <li>
