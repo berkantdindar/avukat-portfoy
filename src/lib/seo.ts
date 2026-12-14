@@ -84,19 +84,43 @@ export function postalAddress(address: string | null | undefined, city: string |
   }
 }
 
-/** "Hafta içi 09:00 – 18:00" / "Weekdays 9:00–18:00" → Monday–Friday opening hours. */
-export function weekdayHours(text: string | null | undefined) {
-  const times = (text ?? '').match(/\b(\d{1,2})[:.](\d{2})\b/g)
-  if (!times || times.length < 2 || !/hafta ?i[çc]i|weekday|pazartesi|monday/i.test(text ?? '')) return undefined
+const WEEK = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday']
+/** Day names as written in the panel (Turkish and English, full or short), in week order. */
+const DAY_NAMES = [
+  /pazartesi|\bpzt\b|monday|\bmon\b/i,
+  /\bsal[ıi]\b|tuesday|\btue\b/i,
+  /çarşamba|carsamba|\bçar\b|wednesday|\bwed\b/i,
+  /perşembe|persembe|\bper\b|thursday|\bthu\b/i,
+  /\bcuma\b|friday|\bfri\b/i,
+  /cumartesi|\bcmt\b|saturday|\bsat\b/i,
+  /pazar\b(?!tesi)|\bpaz\b|sunday|\bsun\b/i,
+]
+
+/**
+ * Working hours text → opening hours for search engines. Understands "Hafta içi 09:00 – 18:00",
+ * "Weekdays 9:00–18:00" and day ranges such as "Pazartesi – Cumartesi 09.00 – 19.00".
+ */
+export function openingHours(text: string | null | undefined) {
+  const value = text ?? ''
+  const times = value.match(/\b(\d{1,2})[:.](\d{2})\b/g)
+  if (!times || times.length < 2) return undefined
+  const named = DAY_NAMES.flatMap((pattern, day) => {
+    const at = value.search(pattern)
+    return at < 0 ? [] : [{ day, at }]
+  }).sort((a, b) => a.at - b.at)
+  let days: string[]
+  if (named.length >= 2) {
+    // "Pazartesi – Cumartesi": every day from the first named to the second
+    const [from, to] = [named[0].day, named[1].day]
+    days = from <= to ? WEEK.slice(from, to + 1) : []
+  } else if (/hafta ?i[çc]i|weekday/i.test(value)) {
+    days = WEEK.slice(0, 5)
+  } else {
+    days = []
+  }
+  if (!days.length) return undefined
   const pad = (t: string) => t.replace('.', ':').padStart(5, '0')
-  return [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'],
-      opens: pad(times[0]),
-      closes: pad(times[1]),
-    },
-  ]
+  return [{ '@type': 'OpeningHoursSpecification', dayOfWeek: days, opens: pad(times[0]), closes: pad(times[1]) }]
 }
 
 /** True for a link to an actual profile, not just the network's home page (e.g. https://x.com/). */

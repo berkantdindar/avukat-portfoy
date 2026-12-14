@@ -10,5 +10,10 @@ export const showOnHome = (description: string): CheckboxField => ({
   label: 'Ana sayfada göster',
   defaultValue: false,
   index: true,
-  admin: { position: 'sidebar', description },
+  admin: {
+    position: 'sidebar',
+    description,
+    // list column shows Evet / Hayır instead of true / false
+    components: { Cell: '/components/admin/YesNoCell#YesNoCell' },
+  },
 })

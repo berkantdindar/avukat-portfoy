@@ -216,7 +216,7 @@ await payload.updateGlobal({
     // directions resolve to the same listing (pin at 40.21033, 29.01966)
     mapUrl: 'https://maps.app.goo.gl/jSKA68EsaLVnyCbN7',
     mapQuery: 'AVUKAT BERKAY DİNÇER ŞENYOL - HUKUK & DANIŞMANLIK, Oulu Cd. No:31, Osmangazi/Bursa',
-    workingHours: 'Hafta içi 09:00 – 18:00',
+    workingHours: 'Pazartesi – Cumartesi 09:00 – 19:00',
     // placeholder profile links — replace with the real accounts
     linkedin: 'https://www.linkedin.com/',
     instagram: 'https://www.instagram.com/',
@@ -239,7 +239,7 @@ await payload.updateGlobal({
     principles: (saved.principles ?? []).map((row, i) => ({ ...row, ...APPROACH.en.principles[i] })),
     career: (saved.career ?? []).map((row, i) => ({ ...row, description: PROFILE.en.career[i]?.description ?? row.description })),
     whatsappMessage: 'Hello, I would like to book an appointment.',
-    workingHours: 'Weekdays 09:00 – 18:00',
+    workingHours: 'Monday – Saturday 09:00 – 19:00',
   },
 })
 

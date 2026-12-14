@@ -199,7 +199,7 @@ export const SiteSettings: GlobalConfig = {
               type: 'text',
               localized: true,
               label: 'Çalışma saatleri',
-              admin: { placeholder: 'Hafta içi 09:00 – 18:00' },
+              admin: { placeholder: 'Pazartesi – Cumartesi 09:00 – 19:00' },
             },
           ],
         },

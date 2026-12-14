@@ -12,7 +12,7 @@ import {
   PERSON_ID,
   postalAddress,
   profileLinks,
-  weekdayHours,
+  openingHours,
   WEBSITE_ID,
 } from '@/lib/seo'
 import type { Post, PracticeArea, SiteSetting } from '@/payload-types'
@@ -41,7 +41,7 @@ export function SiteJsonLd({ settings, practiceAreas }: { settings: SiteSetting;
     address: postalAddress(settings.address, settings.city),
     ...(settings.city && { areaServed: { '@type': 'City', name: settings.city } }),
     ...(settings.mapUrl && { hasMap: settings.mapUrl }),
-    openingHoursSpecification: weekdayHours(settings.workingHours),
+    openingHoursSpecification: openingHours(settings.workingHours),
     knowsAbout: practiceAreas.map((a) => a.title),
     founder: { '@id': PERSON_ID },
     ...(sameAs.length && { sameAs }),

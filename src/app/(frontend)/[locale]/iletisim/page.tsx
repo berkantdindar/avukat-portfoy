@@ -1,4 +1,4 @@
-import { ArrowUpRight, Clock, ExternalLink, Mail, MapPin, Navigation, Phone, Signpost } from 'lucide-react'
+import { ArrowUpRight, Clock, ExternalLink, Mail, MapPin, MessageCircle, Navigation, Phone, Signpost } from 'lucide-react'
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
 
@@ -139,6 +139,15 @@ export default async function ContactPage({ params }: Props) {
                   </div>
                 )}
               </dl>
+            )}
+            {s.workingHours && (
+              <p className="contact-panel__note">
+                <MessageCircle size={18} aria-hidden="true" />
+                <span>
+                  <strong>{t.contact.anytimeTitle}</strong>
+                  {t.contact.anytime}
+                </span>
+              </p>
             )}
           </aside>
 

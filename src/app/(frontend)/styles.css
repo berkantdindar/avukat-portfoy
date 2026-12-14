@@ -3628,6 +3628,31 @@ a.cta__item:hover {
   font-size: 14.5px;
   color: rgba(255, 255, 255, 0.84);
 }
+.contact-panel__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border: 1px solid rgba(212, 185, 132, 0.45);
+  border-left: 3px solid var(--gold-light);
+  background: rgba(212, 185, 132, 0.1);
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+}
+.contact-panel__note svg {
+  flex: none;
+  margin-top: 2px;
+  color: var(--gold-light);
+}
+.contact-panel__note strong {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+}
 .contact-panel__meta a {
   white-space: nowrap;
   color: var(--gold-light);
