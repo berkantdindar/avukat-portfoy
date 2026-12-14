@@ -33,7 +33,13 @@ export function Header({ settings }: { settings: SiteSetting }) {
             {socials.length > 0 && (
               <span className="topbar__social">
                 {socials.map(({ href, label, Icon }) => (
-                  <a key={label} href={href!} target="_blank" rel="noopener noreferrer" aria-label={label}>
+                  <a
+                    key={label}
+                    href={href!}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={label}
+                  >
                     <Icon size={13} />
                   </a>
                 ))}
@@ -46,9 +52,14 @@ export function Header({ settings }: { settings: SiteSetting }) {
               </span>
             )}
             {city && mapUrl && (
-              <a className="topbar__item topbar__hide-md" href={mapUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                className="topbar__item topbar__hide-md"
+                href={mapUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <MapPin size={14} aria-hidden="true" />
-                {city}
+                {t.contact.mapTitle}
               </a>
             )}
           </div>

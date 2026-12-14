@@ -137,7 +137,8 @@ const tr = {
   },
   press: {
     metaTitle: 'Basında',
-    metaDescription: '{name} hakkında basında yer alan haberler, röportajlar ve hukuki konulardaki görüşleri.',
+    metaDescription:
+      '{name} hakkında basında yer alan haberler, röportajlar ve hukuki konulardaki görüşleri.',
     label: 'Basında',
     title: 'Basında yer alan haberler',
     description: 'Hakkımda çıkan haber, röportaj ve görüş yazıları.',
@@ -157,7 +158,8 @@ const tr = {
     search: 'Sorularda ara',
     searchPlaceholder: 'Örneğin: kira, boşanma, miras',
     clearSearch: 'Aramayı temizle',
-    noResults: 'Aramanızla eşleşen bir soru bulunamadı. Farklı bir kelime deneyebilir veya doğrudan iletişime geçebilirsiniz.',
+    noResults:
+      'Aramanızla eşleşen bir soru bulunamadı. Farklı bir kelime deneyebilir veya doğrudan iletişime geçebilirsiniz.',
     toArea: 'Çalışma alanı',
     indexTitle: 'Aradığınız soruyu bulun',
     indexLead: 'Bir kelime yazın ya da aşağıdan konunuzu seçin.',
@@ -180,13 +182,15 @@ const tr = {
       '{name}: {city} ofis adresi, telefon, e-posta, çalışma saatleri ve yol tarifi. Randevu talebi için iletişim bilgileri.',
     label: 'İletişim',
     title: 'İletişim bilgileri',
-    description: 'Görüşme talebiniz veya sorularınız için telefon, WhatsApp ya da aşağıdaki form üzerinden bana ulaşabilirsiniz.',
+    description:
+      'Görüşme talebiniz veya sorularınız için telefon, WhatsApp ya da aşağıdaki form üzerinden bana ulaşabilirsiniz.',
     address: 'Adres',
     hours: 'Çalışma saatleri',
     empty: 'İletişim bilgileri yakında eklenecek.',
     locationOverline: 'Ofise ulaşım',
     locationTitle: 'Ofis adresi',
     mapTitle: 'Ofis konumu — Google Haritalar',
+    location: 'Konum',
     emailAppointment: 'E-posta ile randevu',
     emailSubject: 'Randevu talebi',
     directOverline: 'Doğrudan iletişim',
@@ -206,8 +210,10 @@ const tr = {
       messagePlaceholder: 'Durumunuzu kısaca anlatın…',
       submit: 'WhatsApp’ta gönder',
       submitEmail: 'E-posta ile gönder',
-      privacy: 'Mesajınız WhatsApp’ta hazır olarak açılır, göndermeden önce düzenleyebilirsiniz. Bu sitede hiçbir bilgi kaydedilmez.',
-      privacyEmail: 'Mesajınız e-posta uygulamanızda hazır olarak açılır. Bu sitede hiçbir bilgi kaydedilmez.',
+      privacy:
+        'Mesajınız WhatsApp’ta hazır olarak açılır, göndermeden önce düzenleyebilirsiniz. Bu sitede hiçbir bilgi kaydedilmez.',
+      privacyEmail:
+        'Mesajınız e-posta uygulamanızda hazır olarak açılır. Bu sitede hiçbir bilgi kaydedilmez.',
       greeting: 'Merhaba, web sitenizdeki form üzerinden yazıyorum.',
       privacyLink: 'KVKK Aydınlatma Metni',
     },
@@ -219,13 +225,15 @@ const tr = {
       metaTitle: 'KVKK Aydınlatma Metni',
       metaDescription: 'Kişisel verilerin işlenmesine ilişkin aydınlatma metni.',
       title: 'KVKK Aydınlatma Metni',
-      description: 'Kişisel verilerinizin hangi amaçla ve nasıl işlendiği, haklarınız ve başvuru yolu.',
+      description:
+        'Kişisel verilerinizin hangi amaçla ve nasıl işlendiği, haklarınız ve başvuru yolu.',
     },
     cookies: {
       metaTitle: 'Çerez politikası',
       metaDescription: 'Bu sitede kullanılan çerezler ve benzeri teknolojiler.',
       title: 'Çerez politikası',
-      description: 'Bu sitede hangi çerezlerin kullanıldığı ve tercihlerinizi nasıl yönetebileceğiniz.',
+      description:
+        'Bu sitede hangi çerezlerin kullanıldığı ve tercihlerinizi nasıl yönetebileceğiniz.',
     },
     translationNote: '',
   },
@@ -233,7 +241,8 @@ const tr = {
     pages: 'Sayfalar',
     areas: 'Çalışma alanları',
     contact: 'İletişim',
-    disclaimer: 'Bu sitedeki içerikler genel bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez.',
+    disclaimer:
+      'Bu sitedeki içerikler genel bilgilendirme amaçlıdır, hukuki danışmanlık yerine geçmez.',
   },
   notFound: {
     title: 'Sayfa bulunamadı',
@@ -341,7 +350,8 @@ const en: Dictionary = {
   },
   areas: {
     metaTitle: 'Practice areas',
-    metaDescription: 'Areas of law in which legal advice and litigation services are provided {inCity}: {areas}.',
+    metaDescription:
+      'Areas of law in which legal advice and litigation services are provided {inCity}: {areas}.',
     label: 'Services',
     title: 'Practice areas',
     description: 'The main areas of law in which I provide legal advice and represent clients.',
@@ -420,12 +430,14 @@ const en: Dictionary = {
       '{name}: office address in {city}, phone, email, office hours and directions for booking a consultation.',
     label: 'Contact',
     title: 'Contact details',
-    description: 'For an appointment or any questions, reach me by phone, WhatsApp or the form below.',
+    description:
+      'For an appointment or any questions, reach me by phone, WhatsApp or the form below.',
     address: 'Address',
     hours: 'Office hours',
     empty: 'Contact details will be added soon.',
     locationOverline: 'Getting here',
     locationTitle: 'Office address',
+    location: 'Location',
     mapTitle: 'Office location — Google Maps',
     emailAppointment: 'Book by email',
     emailSubject: 'Appointment request',
@@ -446,8 +458,10 @@ const en: Dictionary = {
       messagePlaceholder: 'Briefly describe your situation…',
       submit: 'Send on WhatsApp',
       submitEmail: 'Send by email',
-      privacy: 'Your message opens in WhatsApp, ready to edit before you send it. Nothing is stored on this site.',
-      privacyEmail: 'Your message opens in your email app, ready to send. Nothing is stored on this site.',
+      privacy:
+        'Your message opens in WhatsApp, ready to edit before you send it. Nothing is stored on this site.',
+      privacyEmail:
+        'Your message opens in your email app, ready to send. Nothing is stored on this site.',
       greeting: 'Hello, I am writing through the form on your website.',
       privacyLink: 'Privacy notice',
     },
@@ -457,9 +471,11 @@ const en: Dictionary = {
     updated: 'Last updated',
     privacy: {
       metaTitle: 'Privacy notice',
-      metaDescription: 'Notice on the processing of personal data under the Turkish data protection law (KVKK).',
+      metaDescription:
+        'Notice on the processing of personal data under the Turkish data protection law (KVKK).',
       title: 'Privacy notice',
-      description: 'How and why your personal data is processed, your rights and how to exercise them.',
+      description:
+        'How and why your personal data is processed, your rights and how to exercise them.',
     },
     cookies: {
       metaTitle: 'Cookie policy',
@@ -467,13 +483,15 @@ const en: Dictionary = {
       title: 'Cookie policy',
       description: 'Which cookies this website uses and how you can manage them.',
     },
-    translationNote: 'This English version is provided for information. In case of any discrepancy, the Turkish version prevails.',
+    translationNote:
+      'This English version is provided for information. In case of any discrepancy, the Turkish version prevails.',
   },
   footer: {
     pages: 'Pages',
     areas: 'Practice areas',
     contact: 'Contact',
-    disclaimer: 'The content of this website is for general information only and is not a substitute for legal advice.',
+    disclaimer:
+      'The content of this website is for general information only and is not a substitute for legal advice.',
   },
   notFound: {
     title: 'Page not found',

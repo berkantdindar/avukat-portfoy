@@ -54,7 +54,10 @@ const SAME_EVENT_DAYS = 5
 
 /** Ticked items first, then the automatic choice (without repeats), cut to the section size. */
 const ticked = <T extends { id: number }>(selected: T[], automatic: T[], count: number) =>
-  [...selected, ...automatic.filter((item) => !selected.some((s) => s.id === item.id))].slice(0, count)
+  [...selected, ...automatic.filter((item) => !selected.some((s) => s.id === item.id))].slice(
+    0,
+    count,
+  )
 
 /** Questions: ticked ones (in their order), then two general ones and the first question of each area. */
 const pickHomeFaqs = (faqs: Faq[]) => {
@@ -66,13 +69,18 @@ const pickHomeFaqs = (faqs: Faq[]) => {
     return true
   })
   const automatic = [...faqs.filter((faq) => !faq.practiceArea).slice(0, 2), ...perArea]
-  return ticked(faqs.filter((faq) => faq.showOnHome), automatic, HOME_FAQS)
+  return ticked(
+    faqs.filter((faq) => faq.showOnHome),
+    automatic,
+    HOME_FAQS,
+  )
 }
 
 /** News: ticked ones, then the newest, taking only the newest of the items about the same event. */
 const pickHomePress = (selected: Press[], recent: Press[]) => {
   const chosen = [...selected]
-  const days = (a: Press, b: Press) => Math.abs(Date.parse(a.publishedAt) - Date.parse(b.publishedAt)) / 86_400_000
+  const days = (a: Press, b: Press) =>
+    Math.abs(Date.parse(a.publishedAt) - Date.parse(b.publishedAt)) / 86_400_000
   for (const item of recent) {
     if (chosen.length >= HOME_PRESS) break
     if (chosen.some((c) => c.id === item.id || days(c, item) < SAME_EVENT_DAYS)) continue
@@ -89,15 +97,16 @@ export async function generateMetadata({ params }: Props) {
 export default async function HomePage({ params }: Props) {
   await resolveLocale(params)
   const t = getT()
-  const [settings, practiceAreas, latestPosts, homePosts, recentPress, homePress, faqs] = await Promise.all([
-    getSiteSettings(),
-    getPracticeAreas(),
-    getPosts({ limit: 3 }).then((r) => r.docs),
-    getPosts({ limit: 3, onHome: true }).then((r) => r.docs),
-    getPress({ limit: 20 }).then((r) => r.docs),
-    getPress({ limit: HOME_PRESS, onHome: true }).then((r) => r.docs),
-    getFaqs().then(pickHomeFaqs),
-  ])
+  const [settings, practiceAreas, latestPosts, homePosts, recentPress, homePress, faqs] =
+    await Promise.all([
+      getSiteSettings(),
+      getPracticeAreas(),
+      getPosts({ limit: 3 }).then((r) => r.docs),
+      getPosts({ limit: 3, onHome: true }).then((r) => r.docs),
+      getPress({ limit: 20 }).then((r) => r.docs),
+      getPress({ limit: HOME_PRESS, onHome: true }).then((r) => r.docs),
+      getFaqs().then(pickHomeFaqs),
+    ])
   const press = pickHomePress(homePress, recentPress)
   // with press coverage the section is split: two articles on the left, headlines on the right
   const posts = ticked(homePosts, latestPosts, press.length > 0 ? 2 : 3)
@@ -139,7 +148,7 @@ export default async function HomePage({ params }: Props) {
                     <MapPin size={16} aria-hidden="true" />
                     {mapUrl ? (
                       <a href={mapUrl} target="_blank" rel="noopener noreferrer">
-                        {officeCity}
+                        {t.contact.mapTitle}
                       </a>
                     ) : (
                       officeCity
@@ -184,7 +193,8 @@ export default async function HomePage({ params }: Props) {
                   ))}
                   <li className="areas-more__all">
                     <Link href={href('/calisma-alanlari')} className="text-link">
-                      {t.areas.allAreas} ({practiceAreas.length}) <ArrowRight size={15} aria-hidden="true" />
+                      {t.areas.allAreas} ({practiceAreas.length}){' '}
+                      <ArrowRight size={15} aria-hidden="true" />
                     </Link>
                   </li>
                 </ul>
@@ -244,7 +254,9 @@ export default async function HomePage({ params }: Props) {
             <LadyJustice className="approach__watermark" />
             <div>
               <span className="overline">{t.home.approachOverline}</span>
-              {settings.approachTitle && <h2 className="approach__title">{settings.approachTitle}</h2>}
+              {settings.approachTitle && (
+                <h2 className="approach__title">{settings.approachTitle}</h2>
+              )}
               <Ornament />
               {settings.statement && <p className="approach__text">{settings.statement}</p>}
               <Link href={href('/iletisim')} className="btn btn--outline-gold approach__cta">
@@ -276,7 +288,9 @@ export default async function HomePage({ params }: Props) {
       {/* ------------------------------------------- Publications and press */}
       {(posts.length > 0 || press.length > 0) && (
         <section className="section section--paper">
-          <div className={`container media-split${posts.length > 0 && press.length > 0 ? '' : ' media-split--single'}`}>
+          <div
+            className={`container media-split${posts.length > 0 && press.length > 0 ? '' : ' media-split--single'}`}
+          >
             {posts.length > 0 && (
               <div className="media-split__posts">
                 <div className="section-head">

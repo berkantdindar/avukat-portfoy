@@ -19,7 +19,7 @@
 #>
 param(
   [switch]$Docker,
-  [string]$PanelUrl = 'https://panel-avukat-portfoy.vercel.app'
+  [string]$PanelUrl = 'https://panel.berkaydincersenyol.av.tr'
 )
 
 $ErrorActionPreference = 'Stop'
