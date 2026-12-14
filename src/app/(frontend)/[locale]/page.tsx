@@ -76,12 +76,25 @@ const pickHomeFaqs = (faqs: Faq[]) => {
   )
 }
 
-/** News: ticked ones, then the newest, taking only the newest of the items about the same event. */
-const pickHomePress = (selected: Press[], recent: Press[]) => {
+/** "ŞENYOL", "Şenyol", "Senyol" → "senyol", so the lawyer's name is found however it is written. */
+const plain = (text: string | null | undefined) =>
+  (text ?? '').toLocaleLowerCase('tr').normalize('NFD').replace(/\p{M}/gu, '').replace(/ı/g, 'i')
+
+/**
+ * News: ticked ones first. The remaining places go to news about the lawyer personally — his
+ * surname in the headline first (an interview, a programme he was the guest of), then in the
+ * summary — and only then to other news, newest first within each group. Of the items about the
+ * same event only one is taken.
+ */
+const pickHomePress = (selected: Press[], recent: Press[], lastName: string | null | undefined) => {
+  const surname = plain(lastName)
+  const rank = (item: Press) =>
+    !surname ? 2 : plain(item.title).includes(surname) ? 0 : plain(item.excerpt).includes(surname) ? 1 : 2
+  const byRank = [...recent].sort((a, b) => rank(a) - rank(b)) // stable: newest first within a group
   const chosen = [...selected]
   const days = (a: Press, b: Press) =>
     Math.abs(Date.parse(a.publishedAt) - Date.parse(b.publishedAt)) / 86_400_000
-  for (const item of recent) {
+  for (const item of byRank) {
     if (chosen.length >= HOME_PRESS) break
     if (chosen.some((c) => c.id === item.id || days(c, item) < SAME_EVENT_DAYS)) continue
     chosen.push(item)
@@ -107,7 +120,7 @@ export default async function HomePage({ params }: Props) {
       getPress({ limit: HOME_PRESS, onHome: true }).then((r) => r.docs),
       getFaqs().then(pickHomeFaqs),
     ])
-  const press = pickHomePress(homePress, recentPress)
+  const press = pickHomePress(homePress, recentPress, settings.lastName)
   // with press coverage the section is split: two articles on the left, headlines on the right
   const posts = ticked(homePosts, latestPosts, press.length > 0 ? 2 : 3)
 

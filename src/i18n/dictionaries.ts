@@ -95,7 +95,7 @@ const tr = {
   contactBand: {
     overline: 'İletişim',
     title: 'Hukuki süreçlerinizde güvenilir bir rehberlik',
-    text: 'Görüşme talebiniz veya sorularınız için aşağıdaki kanallardan bana ulaşabilirsiniz.',
+    text: 'Görüşme talebiniz veya sorularınız için aşağıdaki kanallardan tarafıma ulaşabilirsiniz.',
   },
   areas: {
     metaTitle: 'Çalışma alanları',
@@ -183,7 +183,7 @@ const tr = {
     label: 'İletişim',
     title: 'İletişim bilgileri',
     description:
-      'Görüşme talebiniz veya sorularınız için telefon, WhatsApp ya da aşağıdaki form üzerinden bana ulaşabilirsiniz.',
+      'Görüşme talebiniz veya sorularınız için telefon, WhatsApp ya da aşağıdaki form üzerinden tarafıma ulaşabilirsiniz.',
     address: 'Adres',
     hours: 'Çalışma saatleri',
     anytimeTitle: 'Mesajınızı 7/24 iletebilirsiniz',
@@ -196,7 +196,7 @@ const tr = {
     emailAppointment: 'E-posta ile randevu',
     emailSubject: 'Randevu talebi',
     directOverline: 'Doğrudan iletişim',
-    directTitle: 'Bana doğrudan ulaşın',
+    directTitle: 'Doğrudan tarafıma ulaşın',
     showOnMap: 'Haritada gör',
     form: {
       title: 'WhatsApp ile mesaj gönderin',

@@ -66,7 +66,7 @@ export const Press: CollectionConfig = {
       admin: { description: 'Yayın organının logosu veya haber görseli (isteğe bağlı).' },
     },
     showOnHome(
-      'Ana sayfada en fazla 3 haber gösterilir; işaretlediğiniz haberler en yenisinden başlayarak önce gelir. Hiç haber işaretlemezseniz ya da 3’ten az işaretlerseniz kalan yerler en yeni haberlerle doldurulur; aynı günlerde çıkan haberlerden yalnızca en yenisi alınır.',
+      'Ana sayfada en fazla 3 haber gösterilir; işaretlediğiniz haberler en yenisinden başlayarak önce gelir. Hiç haber işaretlemezseniz ya da 3’ten az işaretlerseniz kalan yerler önce başlığında, sonra özetinde adınız geçen haberlerle, ardından diğer yeni haberlerle doldurulur; aynı günlerde çıkan haberlerden yalnızca biri alınır.',
     ),
   ],
 }
